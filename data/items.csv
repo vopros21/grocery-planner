@@ -1492,3 +1492,4 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-29,Lidl,Mercearia Salgada,SAL GROSSO,1.0,1,0.29,0.29,0.0,B
 2026-11-29,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
 2026-11-29,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
+2026-11-29,Lidl,Soft Drinks,Coca Cola Regular,1.0,1,1.49,1.49,0.0,A
