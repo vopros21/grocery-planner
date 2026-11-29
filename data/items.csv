@@ -123,7 +123,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-06-22,Continente,Vinho e Espirituosas,"6,00% 1,21 0,07",1.0,,1.28,1.28,0.0,A
 2026-06-22,Continente,Vinho e Espirituosas,"13,00% 3,53 0,46",1.0,,3.99,3.99,0.0,B
 2026-06-22,Continente,Vinho e Espirituosas,"23,00% 0,72 0,17",1.0,,0.89,0.89,0.0,C
-2026-07-03,Lidl,,BATATA CONSER VERMELHA 3 KG,1.0,,3.59,3.59,0.0,B
+2026-07-03,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,3,3.59,3.59,0.0,B
 2026-07-03,Lidl,,"PAO DE QUEIJO 0,23 x12",1.0,,2.76,2.76,0.0,A
 2026-07-03,Lidl,,BEBIDAS BAHAMAS,1.0,,1.49,1.49,0.0,A
 2026-07-03,Lidl,,CEBOLA 2 KG,1.0,,2.45,2.45,0.0,B
@@ -240,7 +240,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-06-19,Lidl,Soft Drinks,Coca Cola Regular,1.0,1,1.49,1.49,0.0,A
 2026-06-19,Lidl,Frutas e Legumes,BANANA,1.0,,1.09,1.09,0.0,B
 2026-06-19,Lidl,Mercearia Salgada,MASSA FOLHADA FORMA RECTAN.,1.0,,0.99,0.99,0.0,A
-2026-06-19,Lidl,Frutas e Legumes,BATATA CONSER VERMELHA 5 KG,1.0,,5.39,5.39,0.0,B
+2026-06-19,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,5,5.39,5.39,0.0,B
 2026-07-05,Lidl,Soft Drinks,BEBIDAS BAHAMAS,1.0,,1.49,1.49,0.0,A
 2026-07-05,Lidl,Soft Drinks,COMPAL CLASS.LARANJ ALGARVE,1.0,,1.99,1.99,0.0,B
 2026-07-05,Lidl,Congelados,GELADO SANDWICH,2.0,,3.19,6.38,0.0,A
@@ -466,7 +466,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-01,Continente,Frutas e Legumes,"CEBOLA CNT EMB. 1,5 KG",1.0,1.5,2.79,2.79,0.0,A
 2026-08-01,Continente,Frutas e Legumes,CEBOLA ROXA CNT EMB.500GR,1.0,0.5,1.99,1.99,0.0,A
 2026-08-01,Continente,Frutas e Legumes,BATATA ASSAR EMB. 2 KG,1.0,2,2.79,2.79,0.0,A
-2026-08-01,Continente,Frutas e Legumes,BATATA VERMELHA EMB:. 5 KG,1.0,5,5.49,5.49,0.0,A
+2026-08-01,Continente,Frutas e Legumes,BATATA CONS VERMELHA,1.0,5,5.49,5.49,0.0,A
 2026-08-01,Continente,Padaria,CROUTONS C.AZ/ALHO/SALSA CONTIN,2.0,,0.78,1.56,0.0,A
 2026-08-01,Continente,Vinho e Espirituosas,VB CAPOTE VELHO PREM LISB 7,1.0,,4.19,4.19,6.4,B
 2026-08-01,Continente,Vinho e Espirituosas,VB COTTO PREMIU,1.0,,3.99,3.99,9.5,B
@@ -659,7 +659,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-23,Lidl,Laticinios/Beb. Veg.,Iogurte Liq. Frutas Morango,1.0,,1.29,1.29,0.06,B
 2026-08-23,Lidl,Frutas e Legumes,PEPINO,1.0,1.066,1.59,1.59,0.0,B
 2026-08-23,Lidl,Charcutaria&Queijos,BACON EM PEDACOS,1.0,,2.19,2.19,0.0,A
-2026-08-23,Lidl,Frutas e Legumes,BATATA CONSERVACAO VERMELHA,1.0,2.426,2.16,2.16,1.21,B
+2026-08-23,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,2.426,2.16,2.16,1.21,B
 2026-08-23,Continente,Mercearia Salgada,SNACKS BAT LONG CHIPS NATAS&CEB,1.0,,1.59,1.59,0.0,C
 2026-08-23,Continente,Mercearia Salgada,PRINGLES SMOKY BBQ 165G,1.0,,1.99,1.99,1.26,C
 2026-08-23,Continente,Charcutaria&Queijos,FUET EXT CNT UN,1.0,,2.05,2.05,0.0,C
@@ -668,7 +668,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-23,Continente,Casa-Cozinha/Lavand,SACO PLAS RE CNT,1.0,,0.1,0.1,0.0,C
 2026-08-24,Lidl,Charcutaria&Queijos,CHOURICAO EXTRA FATIADO PIC,1.0,,2.15,2.15,0.0,A
 2026-08-24,Lidl,Soft Drinks,Strongbeer,1.0,,0.89,0.89,0.1,A
-2026-08-24,Lidl,Frutas e Legumes,BATATA CONSERVACAO VERMELHA,1.0,2.188,1.95,1.95,1.09,B
+2026-08-24,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,2.188,1.95,1.95,1.09,B
 2026-08-24,Lidl,Laticinios/Beb. Veg.,OVOS GALINHAS CRIADAS AR LI,1.0,,3.45,3.45,0.1,B
 2026-08-24,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-08-24,Lidl,Frutas e Legumes,ALFACE FRISADA,1.0,0.51,0.86,0.86,0.0,B
@@ -827,7 +827,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-09,Lidl,Laticinios/Beb. Veg.,IOGURTE LIQ. MORANGO,1.0,,1.55,1.55,0.0,B
 2026-09-09,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
 2026-09-10,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.74,1.74,0.0,A
-2026-09-10,Lidl,Frutas e Legumes,BATATA CONS VERMELHA 4.5 KG,1.0,4.5,4.59,4.59,0.0,B
+2026-09-10,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,4.5,4.59,4.59,0.0,B
 2026-09-10,Lidl,Frutas e Legumes,CENOURA 1 KG,1.0,1,1.09,1.09,0.0,B
 2026-09-10,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO MORANGO,1.0,,2.35,2.35,0.0,B
 2026-09-10,Lidl,Soft Drinks,PATRONUS DE TRIGO,2.0,,0.89,1.78,0.0,A
@@ -1070,7 +1070,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-03,Continente,Frutas e Legumes,PAPAIA FRACIONADA KG,1.0,0.252,1.21,1.21,0.0,A
 2026-10-03,Continente,Frutas e Legumes,COUVE BRANCA FR CNT KG,1.0,0.566,0.81,0.81,0.0,A
 2026-10-03,Continente,Frutas e Legumes,MELAO BRANCO FRAC,1.0,1.542,2.61,2.61,0.0,A
-2026-10-03,Continente,Frutas e Legumes,BATATA VERMELHA,1.0,5,5.49,5.49,0.0,A
+2026-10-03,Continente,Frutas e Legumes,BATATA CONS VERMELHA,1.0,5,5.49,5.49,0.0,A
 2026-10-03,Continente,Padaria,CROUTONS C.AZ/ALHO/SALSA CONTIN,2.0,,0.78,1.56,0.0,A
 2026-10-03,Continente,Vinho e Espirituosas,VT PATRIA SELEC ALENT 75 CL,1.0,,4.18,4.18,6.31,B
 2026-10-03,Continente,Vinho e Espirituosas,VT ROBOREDO SIGN DOU 75CL,1.0,,6.49,6.49,11.0,B
@@ -1223,7 +1223,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-23,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
 2026-10-25,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
 2026-10-25,Lidl,Charcutaria&Queijos,BACON FATIADO FAMILIAR,1.0,,2.79,2.79,0.0,A
-2026-10-25,Lidl,Frutas e Legumes,BATATA CONSER VERMELHA 3 KG,1.0,3,3.55,3.55,0.0,B
+2026-10-25,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,3,3.55,3.55,0.0,B
 2026-10-25,Lidl,Charcutaria&Queijos,Queijo Ralado Emmental,1.0,0.25,1.69,1.69,0.0,B
 2026-10-25,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-10-25,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,,0.99,0.99,0.0,B
@@ -1383,7 +1383,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-09,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
 2026-11-09,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-11-09,Lidl,Pequeno Almoco,NUTELLA CREME AVELAS,1.0,,3.29,3.29,1.2,A
-2026-11-09,Lidl,Frutas e Legumes,BATATA VERMELHA,1.0,4.5,4.49,4.49,0.0,B
+2026-11-09,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,4.5,4.49,4.49,0.0,B
 2026-11-09,Lidl,Frutas e Legumes,ALHO SECO NACIONAL,1.0,0.288,1.44,1.44,0.49,B
 2026-11-09,Lidl,Frutas e Legumes,PEPINO,1.0,0.668,1.24,1.24,0.0,B
 2026-11-09,Lidl,Padaria,CROISSANT BRIOCHE,2.0,,0.59,1.18,0.0,A
