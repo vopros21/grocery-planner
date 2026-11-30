@@ -1498,3 +1498,5 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-29,Lidl,Frutas e Legumes,MACA GALA,1.0,0.812,1.62,1.62,0.0,B
 2026-11-29,Lidl,Frutas e Legumes,LIMAO,1.0,0.33,0.82,0.82,0.0,B
 2026-11-29,Lidl,Mercearia Salgada,BATATAS FRITAS CAMPONESAS,1.0,,1.35,1.35,0.0,A
+2026-11-30,Lidl,Mercearia Doce,PROFITEROLES,1.0,,3.99,3.99,0.0,A
+2026-11-30,Lidl,Soft Drinks,Coca Cola Zero,1.0,3.5,3.69,3.69,0.0,A
