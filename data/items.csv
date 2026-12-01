@@ -1501,3 +1501,9 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-30,Lidl,Laticinios/Beb. Veg.,Iogurte Liquido Sabores Bol,1.0,,1.28,1.28,0.0,B
 2026-11-30,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-11-30,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
+2026-12-01,Lidl,Mercearia Salgada,PEPINOS AGRIDOCE,2.0,,1.49,2.98,0.0,A
+2026-12-01,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
+2026-12-01,Lidl,Mercearia Doce,JELLY BEANS DOCES,1.0,,1.69,1.69,0.0,A
+2026-12-01,Lidl,Charcutaria&Queijos,Queijo Ralado Emmental,1.0,,1.69,1.69,0.0,B
+2026-12-01,Lidl,Charcutaria&Queijos,BACON FATIADO FAMILIAR,1.0,,2.79,2.79,0.0,A
+2026-12-01,Lidl,Charcutaria&Queijos,SALAME EXTRA FATIADO,1.0,,1.35,1.35,0.0,A
