@@ -1522,3 +1522,5 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-03,Lidl,Padaria,PIZZA FIAMBRE E QUEIJO,1.0,,1.59,1.59,0.0,A
 2026-12-03,Lidl,Frutas e Legumes,TOMATE CACHO,1.0,0.488,1.22,1.22,0.0,B
 2026-12-03,Lidl,Frutas e Legumes,DIOSPIROS,1.0,0.76,1.71,1.71,0.0,B
+2026-12-03,Continente,Take Away,SALSICHA CHURRASCO UN,2.0,,0.99,1.98,0.0,B
+2026-12-03,Continente,Take Away,ARROZ DE CENOURA,1.0,,1.01,1.01,0.0,B
