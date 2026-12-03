@@ -1513,3 +1513,12 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-03,Lidl,Congelados,MOCHI COCO,2.0,,2.89,5.78,0.0,A
 2026-12-03,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
 2026-12-03,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
+2026-12-03,Lidl,Padaria,"BAGUETE DE ALHO E ERVAS,95",2.0,,0.95,1.9,0.0,B
+2026-12-03,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
+2026-12-03,Lidl,Charcutaria&Queijos,QUEIJO MOZZARELLA RALADO,1.0,0.5,3.79,3.79,0.0,B
+2026-12-03,Lidl,Charcutaria&Queijos,SALAME EXTRA FATIADO,1.0,,1.35,1.35,0.0,A
+2026-12-03,Lidl,Charcutaria&Queijos,QUEIJO MOZZARELLA EM FATIAS,1.0,,1.35,1.35,0.0,B
+2026-12-03,Lidl,Frutas e Legumes,BANANA,1.0,0.858,0.95,0.95,0.0,B
+2026-12-03,Lidl,Padaria,PIZZA FIAMBRE E QUEIJO,1.0,,1.59,1.59,0.0,A
+2026-12-03,Lidl,Frutas e Legumes,TOMATE CACHO,1.0,0.488,1.22,1.22,0.0,B
+2026-12-03,Lidl,Frutas e Legumes,DIOSPIROS,1.0,0.76,1.71,1.71,0.0,B
