@@ -1507,3 +1507,9 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-01,Lidl,Charcutaria&Queijos,Queijo Ralado Emmental,1.0,,1.69,1.69,0.0,B
 2026-12-01,Lidl,Charcutaria&Queijos,BACON FATIADO FAMILIAR,1.0,,2.79,2.79,0.0,A
 2026-12-01,Lidl,Charcutaria&Queijos,SALAME EXTRA FATIADO,1.0,,1.35,1.35,0.0,A
+2026-12-03,Lidl,Laticinios/Beb. Veg.,OVOSM GALINHAS CRIADAS SOLO,1.0,,5.75,5.75,0.0,B
+2026-12-03,Lidl,Bens Essenciais,ACUCAR MASCAVADO,1.0,1,2.29,2.29,0.0,A
+2026-12-03,Lidl,Peixaria,SALMAO FUMADO,1.0,0.2,5.99,5.99,0.0,A
+2026-12-03,Lidl,Congelados,MOCHI COCO,2.0,,2.89,5.78,0.0,A
+2026-12-03,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
+2026-12-03,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
