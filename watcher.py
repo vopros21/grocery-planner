@@ -19,9 +19,6 @@ import json
 from pathlib import Path
 from datetime import datetime
 
-from watchdog.observers import Observer
-from watchdog.events import FileSystemEventHandler
-
 from parse_receipt import parse_receipt
 from store import add_pending_receipt
 
@@ -36,6 +33,7 @@ UI_PORT = os.environ.get("GROCER_UI_PORT", "5001")
 UI_URL  = f"http://localhost:{UI_PORT}"
 
 RECEIPT_EXTENSIONS = {".pdf", ".png", ".jpg", ".jpeg"}
+POLL_SECONDS = 2
 
 
 def link(url: str, text: str | None = None) -> str:
@@ -46,9 +44,7 @@ def link(url: str, text: str | None = None) -> str:
 
 
 def process_receipt(path: Path):
-    # macOS can fire multiple filesystem events for a single drop/move.
-    # If a prior event already moved this file to processed/, bail out
-    # quietly instead of failing on a missing file.
+    # The file may have been removed since the scan that found it.
     if not path.exists():
         return
 
@@ -91,44 +87,62 @@ def process_receipt(path: Path):
     print(f"  → Open {link(UI_URL)} to review")
 
 
-class InboxHandler(FileSystemEventHandler):
-    def on_created(self, event):
-        if event.is_directory:
-            return
-        path = Path(event.src_path)
-        if path.suffix.lower() in RECEIPT_EXTENSIONS:
-            # Small delay — wait for file to finish copying
-            time.sleep(0.5)
-            process_receipt(path)
+class InboxPoller:
+    """Find receipts by listing inbox/ rather than relying on filesystem
+    events: the FSEvents listener thread can die silently while the process
+    stays alive, so launchd never restarts it and receipts are missed."""
 
-    def on_moved(self, event):
-        # Handles drag-and-drop on macOS which fires moved, not created
-        if event.is_directory:
-            return
-        path = Path(event.dest_path)
-        if path.suffix.lower() in RECEIPT_EXTENSIONS:
-            time.sleep(0.5)
-            process_receipt(path)
+    def __init__(self):
+        self.seen = {}       # path -> (size, mtime_ns) at the previous scan
+        self.attempted = {}  # path -> signature already tried (don't retry)
+
+    def scan(self):
+        current = {}
+        for path in INBOX.iterdir():
+            if path.name.startswith(".") or path.suffix.lower() not in RECEIPT_EXTENSIONS:
+                continue
+            try:
+                st = path.stat()
+            except FileNotFoundError:
+                continue
+            current[path] = (st.st_size, st.st_mtime_ns)
+
+        # Forget files that left inbox/, so dropping one again works.
+        self.attempted = {p: s for p, s in self.attempted.items() if p in current}
+
+        for path, sig in sorted(current.items()):
+            # Unchanged across two scans = finished copying. A file that
+            # failed is retried only if it changes (or on restart).
+            if sig[0] == 0 or self.seen.get(path) != sig or self.attempted.get(path) == sig:
+                continue
+            self.attempted[path] = sig
+            try:
+                process_receipt(path)
+            except Exception as e:
+                print(f"  ✗ Processing {path.name} failed: {e}")
+            if not path.exists():
+                self.attempted.pop(path, None)
+
+        self.seen = current
 
 
 def main():
-    # Also process any receipts already sitting in inbox (e.g. on restart)
-    existing = [p for p in INBOX.iterdir() if p.suffix.lower() in RECEIPT_EXTENSIONS]
-    if existing:
-        print(f"Found {len(existing)} existing receipt(s) in inbox — processing...")
-        for receipt in existing:
-            process_receipt(receipt)
-
-    observer = Observer()
-    observer.schedule(InboxHandler(), str(INBOX), recursive=False)
-    observer.start()
+    poller = InboxPoller()
     print(f"Watching {INBOX} for new receipts (PDF/PNG/JPG)… (Ctrl+C to stop)")
+    last_error = None
     try:
         while True:
-            time.sleep(1)
+            try:
+                poller.scan()
+                last_error = None
+            except Exception as e:
+                # Log once per distinct error and keep polling.
+                if str(e) != last_error:
+                    print(f"  ✗ Inbox scan failed: {e}")
+                    last_error = str(e)
+            time.sleep(POLL_SECONDS)
     except KeyboardInterrupt:
-        observer.stop()
-    observer.join()
+        pass
 
 
 if __name__ == "__main__":
