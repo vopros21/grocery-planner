@@ -5,7 +5,7 @@ Automatically extracts grocery items from Continente/Lidl PDF/PNG receipts into 
 ## Setup (once)
 
 ```bash
-pip install pdfplumber watchdog flask
+pip install pdfplumber flask
 ```
 
 ## File layout
