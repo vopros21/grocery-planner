@@ -1526,3 +1526,6 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-03,Continente,Take Away,ARROZ DE CENOURA,1.0,,1.01,1.01,0.0,B
 2026-12-04,Lidl,Higiene,GEL DE BANHO FRUTAL,1.0,,0.99,0.99,0.0,A
 2026-12-04,Lidl,Casa-Cozinha/Lavand,"Sanitas Capa Aquec 60W4,99070x 2",2.0,,24.99,49.98,0.0,A
+2026-12-04,Lidl,Congelados,GELADO REMOINHO MORANGO IOG,1.0,,2.79,2.79,0.0,A
+2026-12-04,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO FRAMBOESA,1.0,,2.35,2.35,0.0,B
+2026-12-04,Lidl,Congelados,Gelado Double Caramelo,1.0,,2.99,2.99,0.0,A
