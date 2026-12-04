@@ -1529,3 +1529,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-04,Lidl,Congelados,GELADO REMOINHO MORANGO IOG,1.0,,2.79,2.79,0.0,A
 2026-12-04,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO FRAMBOESA,1.0,,2.35,2.35,0.0,B
 2026-12-04,Lidl,Congelados,Gelado Double Caramelo,1.0,,2.99,2.99,0.0,A
+2026-12-04,Lidl,Soft Drinks,Coca Cola Regular,2.0,0.66,0.9,1.8,0.0,A
+2026-12-04,Lidl,Soft Drinks,Coca Cola Zero,1.0,0.33,0.9,0.9,0.0,A
+2026-12-04,Lidl,Padaria,PIZZA FIAMBRE E QUEIJO,1.0,,1.59,1.59,0.0,A
+2026-12-04,Lidl,Padaria,CROISSANT BRIOCHE,2.0,,0.59,1.18,0.0,A
