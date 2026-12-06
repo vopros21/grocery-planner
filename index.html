@@ -106,7 +106,7 @@
 </style>
 </head>
 <body>
-<div class="version-tag">v20261125-1</div>
+<div class="version-tag">v20261206-1</div>
 
 <dialog id="historyDialog" class="history">
   <div class="history-inner">
@@ -725,9 +725,9 @@ function renderHistory(h) {
       label: store || "(unknown store)",
       data: points
         .filter(r => r.store === store)
-        // Round away float noise from total/weight division (0.32999999999999996
-        // vs 0.33), which otherwise makes Chart.js zoom the axis onto a 1e-17 gap.
-        .map(r => ({ x: Date.parse(r.date), y: Math.round(r.price * 1e4) / 1e4 }))
+        // Round to cents, like the table: total/weight division leaves noise
+        // (0.32999999999999996, 9.9869 vs 9.9886) that isn't a real price change.
+        .map(r => ({ x: Date.parse(r.date), y: Math.round(r.price * 100) / 100 }))
         .sort((a, b) => a.x - b.x),
       borderColor: color,
       backgroundColor: color,
@@ -735,6 +735,11 @@ function renderHistory(h) {
       pointRadius: 3,
     };
   });
+  // Keep the y-axis at least ±5% (min €0.05) around the prices, so per-kg
+  // rounding noise (€9.9869 vs €9.9886) doesn't get zoomed into a steep line.
+  const ys = datasets.flatMap(d => d.data.map(p => p.y));
+  const yLo = Math.min(...ys), yHi = Math.max(...ys), yMid = (yLo + yHi) / 2;
+  const yHalf = Math.max((yHi - yLo) / 2, yMid * 0.05, 0.05);
   const fmtDate = (ms) => new Date(ms).toISOString().slice(0, 10);
   historyChart = new Chart(document.getElementById("historyChart"), {
     type: "line",
@@ -746,7 +751,9 @@ function renderHistory(h) {
         x: { type: "linear", ticks: { callback: fmtDate, maxRotation: 0, autoSkipPadding: 16 } },
         y: {
           title: { display: true, text: s.price_unit === "kg" ? "EUR / kg" : "EUR / item" },
-          ticks: { callback: (v) => "€" + +v.toFixed(4) },
+          ticks: { callback: (v) => "€" + v.toFixed(2) },
+          suggestedMin: Math.max(0, yMid - yHalf),
+          suggestedMax: yMid + yHalf,
         },
       },
       plugins: {
