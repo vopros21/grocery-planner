@@ -24,6 +24,10 @@ from analysis import (
 )
 
 app = Flask(__name__)
+# Re-read templates when they change on disk. With debug=False Flask caches
+# them for the life of the process, so template fixes never showed up until
+# the server was restarted.
+app.config["TEMPLATES_AUTO_RELOAD"] = True
 app.register_blueprint(planner_bp)
 
 # ── HTML template ────────────────────────────────────────────────────
