@@ -1564,3 +1564,5 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-08,Lidl,Charcutaria&Queijos,FIAMBRE PERNA EXTRA FAMILIA,1.0,,2.59,2.59,0.0,A
 2026-12-08,Lidl,Padaria,BAGUETE RUSTICA,1.0,,0.59,0.59,0.0,B
 2026-12-08,Lidl,Mercearia Salgada,Torreense Batata Frita Chur,1.0,,1.99,1.99,0.0,A
+2026-12-08,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
+2026-12-08,Lidl,Mercearia Salgada,Takis Dracula,1.0,,1.19,1.19,0.0,A
