@@ -1581,3 +1581,6 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-10,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-12-10,Lidl,Charcutaria&Queijos,MORTADELA FATIADA,1.0,,0.99,0.99,0.0,A
 2026-12-10,Lidl,Mercearia Salgada,Maxi Wraps,1.0,,2.99,2.99,0.0,A
+2026-12-12,Lidl,Pequeno Almoco,Nestle Kitkat Cereais,1.0,,2.94,2.94,0.0,A
+2026-12-12,Lidl,Padaria,DELICIA DE MACA,2.0,,0.75,1.5,0.0,A
+2026-12-12,Lidl,Bens Essenciais,ACUCAR MASCAVADO,1.0,1,2.29,2.29,0.0,A
