@@ -1643,3 +1643,5 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-15,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
 2026-12-15,Lidl,Take Away,Pizza Barbecue,2.0,,2.89,5.78,0.0,A
 2026-12-15,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,4.5,4.49,4.49,0.0,B
+2026-12-14,Lidl,Mercearia Doce,GOMAS ACIDAS LINGUAS MULTIC,1.0,,0.79,0.79,0.0,A
+2026-12-14,Lidl,Padaria,PIZZA FIAMBRE E QUEIJO,1.0,,1.59,1.59,0.0,A
