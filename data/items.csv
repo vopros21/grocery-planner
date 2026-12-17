@@ -1649,3 +1649,6 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-17,Lidl,Frutas e Legumes,CEBOLA,1.0,1.526,2.43,2.43,0.0,B
 2026-12-17,Lidl,Mercearia Salgada,Maxi Wraps,1.0,,2.99,2.99,0.0,A
 2026-12-16,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
+2026-12-17,Lidl,Frutas e Legumes,PEPINO,1.0,0.776,1.44,1.44,0.0,B
+2026-12-17,Lidl,Soft Drinks,Cerveja de trigo 5%,1.0,,0.79,0.79,0.0,A
+2026-12-17,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,,0.99,0.99,0.0,A
