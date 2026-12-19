@@ -1669,3 +1669,11 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-18,Continente,Casa-Cozinha/Lavand,SACO PLAS RE CNT,1.0,,0.1,0.1,0.0,C
 2026-12-18,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,,1.99,1.99,0.0,B
 2026-12-18,Lidl,Soft Drinks,Coca Cola Regular,1.0,1,1.49,1.49,0.0,A
+2026-12-19,Lidl,Peixaria,SALMAO FUMADO,1.0,0.2,3.59,3.59,2.4,A
+2026-12-19,Lidl,Charcutaria&Queijos,QUEIJO MOZZARELLA RALADO,1.0,0.5,3.79,3.79,0.0,B
+2026-12-19,Lidl,Mercearia Salgada,ESPECIARIAS SALADA,1.0,,1.49,1.49,0.0,A
+2026-12-19,Lidl,Frutas e Legumes,BANANA,1.0,1.346,1.49,1.49,0.0,B
+2026-12-19,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
+2026-12-19,Lidl,Vinho e Espirituosas,VB CATARINA REG SETUB,1.0,,4.99,4.99,0.0,C
+2026-12-19,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO NATURAL,1.0,,2.25,2.25,0.0,B
+2026-12-19,Lidl,Mercearia Salgada,BATATAS FRITAS CAMPONESAS,1.0,,1.35,1.35,0.0,A
