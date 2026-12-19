@@ -74,7 +74,7 @@ df[df["name"].str.contains("FRANGO")][["date","name","total_price"]]
 
 ## Sync to the family bot
 
-`family_sync.py` sends purchases (date, item name, category, nothing else) to the family bot on the Raspberry Pi, where
+`family_sync.py` sends purchases (date, item name, category, quantity and weight, nothing else) to the family bot on the Raspberry Pi, where
 `/tonight` uses them to suggest meals. launchd runs it every hour at :07, at login, and after waking if a run was missed.
 Outbound only, no AI. If the Pi can't be reached it logs one line and tries again next time.
 

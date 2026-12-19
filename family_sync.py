@@ -1,5 +1,5 @@
 """
-family_sync.py — sends purchases (date, item, category) to the family bot's
+family_sync.py — sends purchases (date, item, category, amount) to the family bot's
 meal adviser on the Raspberry Pi. Run hourly by launchd, see
 launchd/eu.singledev.grocer-family-sync.plist. Outbound only, no AI.
 
@@ -76,8 +76,21 @@ def settings(env=os.environ, env_file: Path = ENV_FILE) -> tuple[str, str]:
 
 # ── What to send ─────────────────────────────────────────────────────
 
+def number(raw) -> float | None:
+    try:
+        n = float(raw)
+    except (TypeError, ValueError):
+        return None
+    return n if 0 < n < 100000 else None
+
+
+def fingerprint(item: dict) -> str:
+    """Everything about a receipt line that can be corrected later."""
+    return f"{item['category']}|{item['qty']}|{item['weight_kg']}"
+
+
 def purchases(rows: list[dict], overrides: dict) -> dict[str, dict]:
-    """{uid: {uid, date, name, category}}. The uid is the receipt line:
+    """{uid: {uid, date, name, category, qty, weight_kg}}. The uid is the receipt line:
     date, store, name, and a counter for the same item bought twice that day."""
     out, seen = {}, Counter()
     for r in rows:
@@ -92,13 +105,14 @@ def purchases(rows: list[dict], overrides: dict) -> dict[str, dict]:
         seen[line] += 1
         uid = hashlib.sha256("|".join([*line, str(seen[line])]).encode()).hexdigest()[:24]
         category = overrides.get(name) or (r.get("category") or "").strip()
-        out[uid] = {"uid": uid, "date": day, "name": name[:200], "category": category[:100]}
+        out[uid] = {"uid": uid, "date": day, "name": name[:200], "category": category[:100],
+                    "qty": number(r.get("qty")), "weight_kg": number(r.get("weight_kg"))}
     return out
 
 
 def changes(current: dict[str, dict], confirmed: dict[str, str]) -> tuple[list[dict], list[str]]:
-    """(new or recategorized items, uids that are gone), against {uid: category} the bot has confirmed."""
-    return ([i for uid, i in current.items() if confirmed.get(uid) != i["category"]],
+    """(new or corrected items, uids that are gone), against {uid: fingerprint} the bot has confirmed."""
+    return ([i for uid, i in current.items() if confirmed.get(uid) != fingerprint(i)],
             [uid for uid in confirmed if uid not in current])
 
 
@@ -112,7 +126,7 @@ def load_state() -> dict[str, str]:
 def save_state(current: dict[str, dict]):
     tmp = STATE.with_suffix(".tmp")
     tmp.write_text(json.dumps({"synced_at": datetime.now().isoformat(timespec="seconds"),
-                               "confirmed": {uid: i["category"] for uid, i in current.items()}}), encoding="utf-8")
+                               "confirmed": {uid: fingerprint(i) for uid, i in current.items()}}), encoding="utf-8")
     tmp.replace(STATE)
 
 

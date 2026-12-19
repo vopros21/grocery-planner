@@ -29,12 +29,20 @@ class Export(unittest.TestCase):
 
     def test_only_the_difference_goes_out(self):
         old = fs.purchases([row("a"), row("b")], {})
-        confirmed = {u: i["category"] for u, i in old.items()}
+        confirmed = {u: fs.fingerprint(i) for u, i in old.items()}
         self.assertEqual(fs.changes(old, confirmed), ([], []))
         now = fs.purchases([row("a", category="Talho"), row("late", day="2026-01-01")], {})
         items, removed = fs.changes(now, confirmed)
         self.assertEqual({i["name"] for i in items}, {"a", "late"})  # recategorized, and an old date
         self.assertEqual(len(removed), 1)
+
+
+    def test_amounts_go_along_and_a_corrected_weight_is_sent_again(self):
+        r = {**row("a"), "qty": "2.0", "weight_kg": ""}
+        (old,) = fs.purchases([r], {}).values()
+        self.assertEqual((old["qty"], old["weight_kg"]), (2.0, None))
+        now = fs.purchases([{**r, "weight_kg": "1.5"}], {})
+        self.assertEqual(len(fs.changes(now, {old["uid"]: fs.fingerprint(old)})[0]), 1)
 
 
 class Run(unittest.TestCase):
