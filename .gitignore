@@ -7,3 +7,5 @@ screenshots/
 Shopping Planner.html
 !inbox/.gitkeep
 !processed/.gitkeep
+data/family_sync_state.json
+data/family_sync_state.tmp

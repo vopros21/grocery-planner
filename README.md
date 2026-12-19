@@ -71,3 +71,17 @@ df.groupby("category")["total_price"].sum().sort_values(ascending=False)
 # Price history of a product
 df[df["name"].str.contains("FRANGO")][["date","name","total_price"]]
 ```
+
+## Sync to the family bot
+
+`family_sync.py` sends purchases (date, item name, category, nothing else) to the family bot on the Raspberry Pi, where
+`/tonight` uses them to suggest meals. launchd runs it every hour at :07, at login, and after waking if a run was missed.
+Outbound only, no AI. If the Pi can't be reached it logs one line and tries again next time.
+
+- **Settings:** `~/.config/grocer/family-bot.env` (mode 600, never in this repo): `FAMILY_BOT_URL`, `FAMILY_BOT_SECRET`
+- **Log:** `~/Library/Logs/grocer-family-sync.log`
+- **Run now:** `launchctl kickstart gui/$(id -u)/eu.singledev.grocer-family-sync`
+- **What would be sent:** `venv/bin/python family_sync.py --dry-run`
+- **Send everything again:** delete `data/family_sync_state.json`
+- **Install:** `cp launchd/eu.singledev.grocer-family-sync.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/eu.singledev.grocer-family-sync.plist`
+- **Tests:** `venv/bin/python -m unittest test_family_sync`
