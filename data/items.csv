@@ -31,7 +31,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-06-27,Continente,Mercearia Doce,SNACK KINDER DELICE CACAU 390G,1.0,,6.79,6.79,0.0,C
 2026-06-27,Continente,Mercearia Doce,GOMAS FINI LAPIS BRILHO 90G,1.0,,1.29,1.29,0.0,C
 2026-06-27,Continente,Soft Drinks,COMPAL FAMILIA LARANJA/TANG 1L,1.0,,1.29,1.29,0.0,A
-2026-06-27,Continente,Soft Drinks,NECT.CONTINENTE LARANJA 1L,1.0,,1.19,1.19,0.0,A
+2026-06-27,Continente,Soft Drinks,NECTAR DE LARANJA,1.0,,1.19,1.19,0.0,A
 2026-06-27,Continente,Soft Drinks,MONCHIQUE AGUA ALCALINA,5.0,25,1.65,8.25,0.0,B
 2026-06-27,Continente,Higiene,DEO ROLL ON MEN 50ML,1.0,,2.69,2.69,1.8,C
 2026-06-27,Continente,Higiene,PASTA AQUA PROTECAO CARIES 75ML,1.0,,1.86,1.86,0.63,C
@@ -55,9 +55,9 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-06-27,Continente,Laticinios/Beb. Veg.,IOG SOL PROTEICO FRAMBOESA LIND,2.0,,1.09,2.18,1.22,A
 2026-06-27,Continente,Laticinios/Beb. Veg.,IOG PROTEICO SOLIDO STRACCIATEL,4.0,,1.19,4.76,2.04,A
 2026-06-27,Continente,Laticinios/Beb. Veg.,LINDAHLS SOL ANANAS COCO 1X160G,2.0,,1.09,2.18,1.22,A
-2026-06-27,Continente,Laticinios/Beb. Veg.,OVOS M DONA GEMA 2DZ,1.0,,5.99,5.99,0.0,A
-2026-06-27,Continente,Laticinios/Beb. Veg.,LEITE GORDO CONTINENTE 6*1L (R),1.0,,5.94,5.94,0.0,A
-2026-06-27,Continente,Laticinios/Beb. Veg.,MANTEIGA S/ SAL CNT 250G,3.0,,1.99,5.97,0.0,A
+2026-06-27,Continente,Laticinios/Beb. Veg.,OVOS,1.0,,5.99,5.99,0.0,A
+2026-06-27,Continente,Laticinios/Beb. Veg.,LEITE GORDO,1.0,6,5.94,5.94,0.0,A
+2026-06-27,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,3.0,0.75,1.99,5.97,0.0,A
 2026-06-27,Continente,Laticinios/Beb. Veg.,NATA UHT PARMAL 2X200ML,1.0,,2.1,2.1,0.28,A
 2026-06-27,Continente,Bens Essenciais,MASSA CANNELLONI MILANEZA 250G,1.0,,1.33,1.33,0.45,A
 2026-06-27,Continente,Bens Essenciais,MASS COTOVELOS GROSSOS CNT 500G,1.0,,0.79,0.79,0.0,A
@@ -70,8 +70,8 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-06-27,Continente,Talho,PORCO ENTRECOSTO PARA GRELHAR,1.0,,3.57,3.57,0.0,A
 2026-06-27,Continente,Talho,NOVILHO JARDINEIRA NAC CNT LS,1.0,0.7,7.97,7.97,0.0,A
 2026-06-27,Continente,Talho,NOVILHO JARDINEIRA NAC CNT LS,1.0,0.75,8.55,8.55,0.0,A
-2026-06-27,Continente,Talho,PEITO FRANGO FAMILIAR CNT LS,1.0,1.3,8.56,8.56,0.0,A
-2026-06-27,Continente,Talho,PEITO FRANGO FAMILIAR CNT LS,1.0,1.33,8.97,8.97,0.0,A
+2026-06-27,Continente,Talho,PEITO FRANGO,1.0,1.3,8.56,8.56,0.0,A
+2026-06-27,Continente,Talho,PEITO FRANGO,1.0,1.33,8.97,8.97,0.0,A
 2026-06-27,Continente,Talho,ASAS DE FRANGO EMB. FAM. LS,1.0,1.0,2.71,2.71,0.0,A
 2026-06-27,Continente,Talho,ASAS DE FRANGO EMB. FAM. LS,1.0,0.97,2.24,2.24,0.0,A
 2026-06-27,Continente,Talho,FRANGO COMPLETO PEDACOS LS,1.0,1.0,5.75,5.75,0.0,A
@@ -88,15 +88,15 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-06-27,Continente,Charcutaria&Queijos,QJ VACA AMANTEIGADO CNT UN,1.0,,4.49,4.49,0.0,A
 2026-06-27,Continente,Charcutaria&Queijos,QJ COTTAGE PHILADELPHIA 175G,1.0,,1.89,1.89,0.0,A
 2026-06-27,Continente,Pequeno Almoco,CEREAIS MUESLI CNT FRUTOS 500G,1.0,,2.29,2.29,0.0,C
-2026-06-27,Continente,Frutas e Legumes,PEPINO CNT KG,1.0,0.5,0.96,0.96,0.0,A
+2026-06-27,Continente,Frutas e Legumes,PEPINO,1.0,0.5,0.96,0.96,0.0,A
 2026-06-27,Continente,Frutas e Legumes,MELAO BRANCO,1.0,,7.59,7.59,0.0,A
 2026-06-27,Continente,Padaria,CROUTONS C.AZ/ALHO/SALSA CONTIN,3.0,,0.78,2.34,0.0,A
 2026-06-27,Continente,Vinho e Espirituosas,CREME DE PASTEL DE NATA 35 70CL,1.0,,13.19,13.19,1.0,C
 2026-06-27,Continente,Vinho e Espirituosas,VVR ALBEN JARDI,1.0,,3.89,3.89,0.0,B
 2026-06-27,Continente,Vinho e Espirituosas,VB COTTO PREMIU,1.0,,3.99,3.99,9.5,B
 2026-06-27,Continente,Vinho e Espirituosas,GINJA OBIDOS MARIQUINHAS,1.0,,16.99,16.99,0.0,C
-2026-06-27,Continente,Take Away,PIZZA BARBECUE CNT 400G,3.0,,2.89,8.67,0.0,B
-2026-06-27,Continente,Take Away,PIZZA PEPPERONI CNT 410G,3.0,,2.89,8.67,0.0,B
+2026-06-27,Continente,Take Away,PIZZA BARBECUE,3.0,,2.89,8.67,0.0,B
+2026-06-27,Continente,Take Away,PIZZA PEPPERONI,3.0,,2.89,8.67,0.0,B
 2026-06-27,Continente,DIY,DESENTUPIDOR ENERGY 1LT UHU,1.0,,4.81,4.81,0.98,C
 2026-06-27,Continente,Casa-Cozinha/Lavand,FRIGIDEIRA ALUMINIO 28CM LEVE,1.0,,16.0,16.0,0.0,C
 2026-06-27,Continente,Casa-Mesa/Mobiliario,CJ. 6 CALICES VINHO 46CL BAGA,1.0,,8.1,8.1,0.0,C
@@ -107,10 +107,10 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-06-20,Continente,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,B
 2026-06-20,Continente,Soft Drinks,CERV C/ALC PERONI NASTRO AZZURR,2.0,,1.99,3.98,0.0,C
 2026-06-20,Continente,Laticinios/Beb. Veg.,LEIT UHT INTEIRO CNT 1L,1.0,,0.99,0.99,0.0,A
-2026-06-20,Continente,Laticinios/Beb. Veg.,OVOS M DONA GEMA 2DZ,1.0,,5.99,5.99,0.0,A
+2026-06-20,Continente,Laticinios/Beb. Veg.,OVOS,1.0,,5.99,5.99,0.0,A
 2026-06-20,Continente,Bens Essenciais,OLEO ALIMENTAR FULA SUPER 5 3L,1.0,,5.73,5.73,2.46,B
 2026-06-20,Continente,Bens Essenciais,FARINHA TRIGO S/F CNT T55 1KG,1.0,,0.59,0.59,0.0,A
-2026-06-20,Continente,Frutas e Legumes,SALADA CAMPONESA CNT 250GR,1.0,,1.29,1.29,0.0,A
+2026-06-20,Continente,Frutas e Legumes,SALADA CAMPONESA,1.0,0.25,1.29,1.29,0.0,A
 2026-06-20,Continente,Vinho e Espirituosas,VB COTTO PREMIU,1.0,,3.99,3.99,9.5,B
 2026-06-20,Continente,Casa-Cozinha/Lavand,SACO PLAS RE CNT,1.0,,0.1,0.1,0.0,C
 2026-06-22,Continente,Mercearia Salgada,SAL GROSSO CONTINENTE 1KG,1.0,,0.29,0.29,0.0,A
@@ -120,7 +120,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-03,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,3,3.59,3.59,0.0,B
 2026-07-03,Lidl,,"PAO DE QUEIJO 0,23 x12",1.0,,2.76,2.76,0.0,A
 2026-07-03,Lidl,,BEBIDAS BAHAMAS,1.0,,1.49,1.49,0.0,A
-2026-07-03,Lidl,,CEBOLA 2 KG,1.0,,2.45,2.45,0.0,B
+2026-07-03,Lidl,,CEBOLA,1.0,2,2.45,2.45,0.0,B
 2026-07-03,Lidl,,GELADO SANDWICH,1.0,,3.19,3.19,0.0,A
 2026-07-03,Lidl,,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-07-03,Lidl,,"CROQUETE DE CARNE 0,85 x 4",1.0,,3.4,3.4,0.0,A
@@ -135,10 +135,10 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-06-26,Lidl,,Strongbeer,1.0,,0.99,0.99,0.0,A
 2026-06-26,Lidl,Soft Drinks,Bourbon Cola 5%,2.0,,1.49,2.98,0.0,A
 2026-06-26,Lidl,,BACON FATIADO FAMILIAR,1.0,,2.79,2.79,0.0,A
-2026-06-26,Lidl,,SALADA CAMPONESA,1.0,,1.19,1.19,0.0,B
+2026-06-26,Lidl,,SALADA CAMPONESA,1.0,0.25,1.19,1.19,0.0,B
 2026-06-26,Lidl,,TOMATE REDONDO,1.0,,1.67,1.67,0.0,B
 2026-06-26,Lidl,,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
-2026-06-24,Lidl,Take Away,Pizza Barbecue,2.0,,2.89,5.78,0.0,A
+2026-06-24,Lidl,Take Away,PIZZA BARBECUE,2.0,,2.89,5.78,0.0,A
 2026-06-24,Lidl,,BEBIDAS BAHAMAS,1.0,,1.49,1.49,0.0,A
 2026-06-24,Lidl,,IOGURTE GREGO MORANGO,1.0,,2.35,2.35,0.0,B
 2026-06-24,Lidl,,GELADO TRES SABORES,1.0,,3.69,3.69,0.0,A
@@ -152,14 +152,14 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-05-10,Continente,Mercearia Doce,DRAGEIAS M&MS AMENDOIM 330,1.0,,3.49,3.49,3.5,C
 2026-05-10,Continente,Mercearia Doce,DRAGEIAS CHOCO M&M S 330G,1.0,,3.49,3.49,3.5,C
 2026-05-10,Continente,Soft Drinks,NECTAR COMPAL PERA 1L,1.0,,1.59,1.59,0.0,A
-2026-05-10,Continente,Soft Drinks,NECTAR COMPAL CL LAR.ALGARVE 1L,1.0,,1.69,1.69,0.3,A
-2026-05-10,Continente,Soft Drinks,NECTAR LARANJA ALGARVE CNT 1L,1.0,,1.39,1.39,0.0,A
+2026-05-10,Continente,Soft Drinks,NECTAR DE LARANJA,1.0,,1.69,1.69,0.3,A
+2026-05-10,Continente,Soft Drinks,NECTAR DE LARANJA,1.0,,1.39,1.39,0.0,A
 2026-05-10,Continente,Higiene,PASTA AQUA WH REVER 7 5ML,1.0,,1.98,1.98,0.67,C
-2026-05-10,Continente,Laticinios/Beb. Veg.,OVOS M DONA GEMA 2DZ,1.0,,5.99,5.99,0.0,A
+2026-05-10,Continente,Laticinios/Beb. Veg.,OVOS,1.0,,5.99,5.99,0.0,A
 2026-05-10,Continente,Bens Essenciais,ESPIRAIS CNT PACK POUPANCA 1KG,1.0,,1.29,1.29,0.0,A
 2026-05-10,Continente,Charcutaria&Queijos,QJ COTTAGE PHILADELPHIA 175G,1.0,,1.89,1.89,0.0,A
 2026-05-10,Continente,Charcutaria&Queijos,QJ FRESCO P/ BARRAR PHILADEL SA,1.0,,1.86,1.86,0.63,A
-2026-05-10,Continente,Frutas e Legumes,SALADA CAMPONESA CNT 250GR,1.0,,1.29,1.29,0.0,A
+2026-05-10,Continente,Frutas e Legumes,SALADA CAMPONESA,1.0,0.25,1.29,1.29,0.0,A
 2026-05-10,Continente,Cultura,CAD MUSICA NOTE! A5 20F 60G,1.0,,1.49,1.49,0.0,C
 2026-05-10,Continente,Casa-Cozinha/Lavand,SACO PLAS RE CNT,1.0,,0.1,0.1,0.0,C
 2026-05-02,Continente,Mercearia Salgada,PAPRIKA MARGAO SAQ. 35G,1.0,,1.44,1.44,0.0,C
@@ -177,7 +177,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-05-02,Continente,Limpeza do Lar,BLOCO BREF PODER ATIVO EUCALIPT,1.0,,4.39,4.39,4.39,C
 2026-05-02,Continente,Limpeza do Lar,SURF LIQUIDO EXTRA EFICACIA 84D,1.0,,9.99,9.99,10.0,C
 2026-05-02,Continente,Congelados,MISTURA COGUMELOS CONTINENTE,2.0,,1.89,3.78,0.0,A
-2026-05-02,Continente,Laticinios/Beb. Veg.,MANTEIGA S/ SAL CNT 250G,3.0,,1.99,5.97,0.0,A
+2026-05-02,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,3.0,0.75,1.99,5.97,0.0,A
 2026-05-02,Continente,Laticinios/Beb. Veg.,NATA UHT PARMALAT 3 QUEIJ 200ML,2.0,,1.35,2.7,0.0,A
 2026-05-02,Continente,Beleza,GEL BARBEAR MYLABEL 200ML,1.0,,1.59,1.59,0.0,C
 2026-05-02,Continente,Beleza,APAR ELE VEET MEN PEL SENS 400M,1.0,,8.99,8.99,9.0,C
@@ -190,10 +190,10 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-05-02,Continente,Bens Essenciais,MASSA PENNE CONTINENTE 500G,1.0,,0.79,0.79,0.0,A
 2026-05-02,Continente,Talho,PORCO PA C/ OSSO,1.0,,10.19,10.19,0.0,A
 2026-05-02,Continente,Talho,NOVILHO ESTUFAR NACIONAL CNT LS,1.0,1.0,11.12,11.12,0.0,A
-2026-05-02,Continente,Talho,PEITO FRANGO CONTINENTE LS,1.0,1.0,4.13,4.13,0.0,A
-2026-05-02,Continente,Talho,PEITO FRANGO CONTINENTE LS,1.0,1.2,5.33,5.33,0.0,A
-2026-05-02,Continente,Talho,COXAS FRANGO EMB. FAMILIAR LS,1.0,0.9,3.51,3.51,0.0,A
-2026-05-02,Continente,Talho,COXAS FRANGO EMB. FAMILIAR LS,1.0,0.9,3.65,3.65,0.0,A
+2026-05-02,Continente,Talho,PEITO FRANGO,1.0,1.0,4.13,4.13,0.0,A
+2026-05-02,Continente,Talho,PEITO FRANGO,1.0,1.2,5.33,5.33,0.0,A
+2026-05-02,Continente,Talho,COXA FRANGO,1.0,0.9,3.51,3.51,0.0,A
+2026-05-02,Continente,Talho,COXA FRANGO,1.0,0.9,3.65,3.65,0.0,A
 2026-05-02,Continente,Talho,ASAS DE FRANGO EMB. FAM. LS,1.0,1.0,2.58,2.58,0.0,A
 2026-05-02,Continente,Talho,ASAS DE FRANGO EMB. FAM. LS,1.0,1.0,2.42,2.42,0.0,A
 2026-05-02,Continente,Talho,ESCALOPES PERU EXTRAF. EMB FAM,1.0,,7.68,7.68,0.0,A
@@ -215,9 +215,9 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-05-02,Continente,Pequeno Almoco,CHA VERDE CONTINENTE 25SAQ,2.0,,0.99,1.98,0.0,C
 2026-05-02,Continente,Padaria,CROUTONS C.AZ/ALHO/SALSA CONTIN,2.0,,0.78,1.56,0.0,A
 2026-05-02,Continente,Vinho e Espirituosas,VT COTTO PREMIU,1.0,,3.99,3.99,9.5,B
-2026-05-02,Continente,Take Away,PIZZA BARBECUE CNT 400G,2.0,,2.89,5.78,0.0,B
-2026-05-02,Continente,Take Away,PIZZA PEPPERONI CNT 410G,1.0,,2.89,2.89,0.0,B
-2026-05-02,Continente,Take Away,PIZZA PEPPERONI CZ CNT 430G,1.0,,3.99,3.99,0.0,B
+2026-05-02,Continente,Take Away,PIZZA BARBECUE,2.0,,2.89,5.78,0.0,B
+2026-05-02,Continente,Take Away,PIZZA PEPPERONI,1.0,,2.89,2.89,0.0,B
+2026-05-02,Continente,Take Away,PIZZA PEPPERONI,1.0,,3.99,3.99,0.0,B
 2026-05-02,Continente,Cultura,ESF RETRATIL AZUL,1.0,,1.99,1.99,0.0,C
 2026-05-02,Continente,Cultura,TRANSFERIDOR 180 10CM NOTE!,1.0,,1.19,1.19,0.0,C
 2026-05-02,Continente,DIY,CONJ 4 PILHAS A,1.0,,2.29,2.29,0.0,C
@@ -255,17 +255,17 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-05,Continente,Pequeno Almoco,CAF BRAS CAFE DELTA BRASILDELTA,1.0,,3.89,3.89,2.1,C
 2026-07-05,Continente,Pequeno Almoco,CAFE DELTA COLOMBIA UNIVER 220G,1.0,,3.89,3.89,2.1,C
 2026-07-05,Continente,Pequeno Almoco,CAF TIMO DELTACAFE DELTA TIMOR,1.0,,3.89,3.89,2.1,C
-2026-07-05,Continente,Frutas e Legumes,BETERRABA SEM RAMA,1.0,,0.6,0.6,0.0,A
+2026-07-05,Continente,Frutas e Legumes,BETERRABA,1.0,,0.6,0.6,0.0,A
 2026-07-05,Continente,Frutas e Legumes,TOMATE CNT KG,1.0,0.8,1.59,1.59,0.0,A
 2026-07-05,Continente,Frutas e Legumes,PIMENTO VERMELHO CNT KG,1.0,0.254,0.76,0.76,0.0,A
 2026-07-05,Continente,Frutas e Legumes,CEBOLA ROXA,1.0,,0.62,0.62,0.0,A
 2026-07-05,Continente,Frutas e Legumes,MELAO BRANCO FRAC,1.0,1.268,1.89,1.89,0.0,A
-2026-07-05,Continente,Frutas e Legumes,SALADA CAMPONESA CNT 250GR,1.0,,1.29,1.29,0.0,A
+2026-07-05,Continente,Frutas e Legumes,SALADA CAMPONESA,1.0,0.25,1.29,1.29,0.0,A
 2026-07-05,Continente,Padaria,PK POUPANCA MERENDA MISTA(AB),1.0,,3.35,3.35,0.0,C
 2026-07-05,Continente,Vinho e Espirituosas,LECOQ BLUE LAGOON 33CL,1.0,,1.99,1.99,0.0,C
 2026-07-05,Continente,Vinho e Espirituosas,LECOQ COCKT MARGARITA 33CL,1.0,,1.99,1.99,0.0,C
 2026-07-05,Continente,Vinho e Espirituosas,VT VALE DE MONCORVO DOURO,1.0,,2.99,2.99,7.0,B
-2026-07-05,Continente,Take Away,PIZZA BARBECUE CNT 400G,2.0,,2.89,5.78,0.0,B
+2026-07-05,Continente,Take Away,PIZZA BARBECUE,2.0,,2.89,5.78,0.0,B
 2026-07-05,Continente,Casa-Cozinha/Lavand,GARRAFA PLAST/S,1.0,,6.0,6.0,0.0,C
 2026-07-05,Continente,Brand Marketing,"FRASCO TERMICO DUPLO 500ML 4,99",1.0,,4.99,4.99,0.0,C
 2026-07-06,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
@@ -300,11 +300,11 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-10,Continente,Congelados,GEL BAUNA/CHOCO E CONTINENTE 2L,2.0,,3.29,6.58,0.0,C
 2026-07-10,Continente,Congelados,"CARTE D OR BAUNILHA 1,3L",1.0,,2.99,2.99,2.0,C
 2026-07-10,Continente,Laticinios/Beb. Veg.,LEIT UHT INTEIRO CNT 1L,2.0,,0.99,1.98,0.0,A
-2026-07-10,Continente,Laticinios/Beb. Veg.,OVOS M DONA GEMA 2DZ,1.0,,5.99,5.99,0.0,A
-2026-07-10,Continente,Laticinios/Beb. Veg.,MANTEIGA S/ SAL CNT 250G,5.0,,1.99,9.95,0.0,A
+2026-07-10,Continente,Laticinios/Beb. Veg.,OVOS,1.0,,5.99,5.99,0.0,A
+2026-07-10,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,5.0,1.25,1.99,9.95,0.0,A
 2026-07-10,Continente,Vinho e Espirituosas,VB COTTO PREMIU,1.0,,3.99,3.99,9.5,B
-2026-07-10,Continente,Take Away,PIZZA BARBECUE CNT 400G,2.0,,2.89,5.78,0.0,B
-2026-07-10,Continente,Take Away,PIZZA PEPPERONI CNT 410G,1.0,,2.89,2.89,0.0,B
+2026-07-10,Continente,Take Away,PIZZA BARBECUE,2.0,,2.89,5.78,0.0,B
+2026-07-10,Continente,Take Away,PIZZA PEPPERONI,1.0,,2.89,2.89,0.0,B
 2026-07-11,Lidl,Mercearia Salgada,PEPINOS AGRIDOCE,1.0,,1.49,1.49,0.0,A
 2026-07-11,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-07-11,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
@@ -348,7 +348,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-18,Lidl,Mercearia Salgada,PRINGLES NATAS&CEBOLA 165G,1.0,,2.35,2.35,0.0,A
 2026-07-19,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
 2026-07-19,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
-2026-07-19,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.74,1.74,0.0,A
+2026-07-19,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
 2026-07-19,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.79,1.58,0.4,A
 2026-07-19,Lidl,Mercearia Salgada,BATATA FRITA OND KETCHUP,1.0,,1.29,1.29,0.0,A
 2026-07-19,Lidl,Soft Drinks,HEINEKEN LATA,2.0,,1.39,2.78,0.0,A
@@ -361,7 +361,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-23,Continente,Soft Drinks,Coca Cola Regular,1.0,3.5,4.29,4.29,0.49,C
 2026-07-23,Continente,Soft Drinks,REF C/ GAS ZERO BAUNILHA COCACO,1.0,,1.39,1.39,0.0,C
 2026-07-23,Continente,Soft Drinks,CERV.C/ALC.SAGRES RADLER 6*33,1.0,,4.99,4.99,2.0,C
-2026-07-23,Continente,Laticinios/Beb. Veg.,OVOS M DONA GEMA 2DZ,1.0,,5.99,5.99,0.0,A
+2026-07-23,Continente,Laticinios/Beb. Veg.,OVOS,1.0,,5.99,5.99,0.0,A
 2026-07-23,Continente,Vinho e Espirituosas,VT PEDRA CAVADA TN RES DOU,1.0,,4.49,4.49,4.5,B
 2026-07-23,Continente,Casa-Cozinha/Lavand,SACO PLAS RE CNT,1.0,,0.1,0.1,0.0,C
 2026-07-24,Lidl,Charcutaria&Queijos,FUET EXTRA,1.0,,2.19,2.19,0.0,A
@@ -377,10 +377,10 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-26,Lidl,Charcutaria&Queijos,Queijo Fatiado Burguer,2.0,,1.29,2.58,0.0,B
 2026-07-26,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-07-26,Continente,Mercearia Salgada,WRAPS MEXIFOODS 6 UN 370G,1.0,,2.19,2.19,0.7,C
-2026-07-26,Continente,Soft Drinks,MONSTER VIKING BERRY LT 50CL,1.0,,1.39,1.39,0.35,C
+2026-07-26,Continente,Soft Drinks,MONSTER VIKING BERRY,1.0,,1.39,1.39,0.35,C
 2026-07-26,Continente,Soft Drinks,"SIDRA SOMERS MOR/LIM 0,0% LAT 3",1.0,,0.99,0.99,0.25,C
 2026-07-26,Continente,Frutas e Legumes,CURGETE VERDE,1.0,0.974,1.4,1.4,0.0,A
-2026-07-26,Continente,Frutas e Legumes,PEPINO CNT KG,1.0,0.912,1.17,1.17,0.0,A
+2026-07-26,Continente,Frutas e Legumes,PEPINO,1.0,0.912,1.17,1.17,0.0,A
 2026-07-26,Continente,Frutas e Legumes,BANANA,1.0,1.338,1.73,1.73,0.0,A
 2026-07-26,Continente,Frutas e Legumes,TOMATE KUMATO,1.0,0.33,0.99,0.99,0.0,A
 2026-07-26,Continente,Frutas e Legumes,PAPAIA FRACIONADA KG,1.0,0.336,1.4,1.4,0.0,A
@@ -398,7 +398,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-27,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-07-28,Lidl,Vinho e Espirituosas,TINTO DAO DOC RSV,1.0,,2.99,2.99,0.0,C
 2026-07-28,Lidl,Soft Drinks,SUMO PESSEGO E UVA,1.0,,1.29,1.29,0.2,B
-2026-07-28,Lidl,Laticinios/Beb. Veg.,OVOSM GALINHAS CRIADAS SOLO,1.0,,5.75,5.75,0.0,B
+2026-07-28,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,5.75,5.75,0.0,B
 2026-07-28,Lidl,Congelados,GELADO SANDWICH,1.0,,3.19,3.19,0.0,A
 2026-07-28,Lidl,Charcutaria&Queijos,Queijo Fatiado Burguer,1.0,,1.29,1.29,0.0,B
 2026-07-28,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
@@ -414,7 +414,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-30,Lidl,Charcutaria&Queijos,MORTADELA FATIADA,1.0,,0.99,0.99,0.0,A
 2026-07-30,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-07-30,Lidl,Mercearia Salgada,BATATAS FRITAS CAMPONESAS,1.0,,1.19,1.19,0.2,A
-2026-07-30,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.74,1.74,0.0,A
+2026-07-30,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
 2026-07-30,Lidl,Soft Drinks,SCHWEPPES AGUA TONICA,1.0,,2.15,2.15,0.0,A
 2026-07-31,Lidl,Charcutaria&Queijos,SALSICHAS ESTALADICAS,1.0,,3.99,3.99,1.0,A
 2026-07-31,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
@@ -426,7 +426,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-31,Lidl,Mercearia Salgada,MAXI WRAPS,1.0,,2.99,2.99,0.0,A
 2026-08-01,Continente,Mercearia Salgada,MILHO DOCE BONDUELLE 3*140G,1.0,,2.59,2.59,1.4,C
 2026-08-01,Continente,Mercearia Salgada,TORTILHA TRIGO WRAP CNT 370G,2.0,,1.59,3.18,0.0,C
-2026-08-01,Continente,Soft Drinks,MONSTER VIKING BERRY LT 50CL,1.0,,1.74,1.74,0.0,C
+2026-08-01,Continente,Soft Drinks,MONSTER VIKING BERRY,1.0,,1.74,1.74,0.0,C
 2026-08-01,Continente,Soft Drinks,MONCHIQUE AGUA ALCALINA,5.0,25,1.65,8.25,0.0,B
 2026-08-01,Continente,Higiene,PASTA AQUA WH REVER 7 5ML,1.0,,1.98,1.98,0.67,C
 2026-08-01,Continente,Higiene,GEL DE BANHO 2EM1 400ML,1.0,,1.39,1.39,0.0,C
@@ -451,13 +451,13 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-01,Continente,Charcutaria&Queijos,PATE C/ERVAS FINAS CAPDEVILA 55,1.0,,0.99,0.99,0.2,C
 2026-08-01,Continente,Charcutaria&Queijos,PATE DE COGUMELOS MORTIER 150G,1.0,,1.94,1.94,0.0,C
 2026-08-01,Continente,Pequeno Almoco,INFUSAO LIPTON CAMOMILA 20PYR,1.0,,2.47,2.47,0.0,A
-2026-08-01,Continente,Frutas e Legumes,PEPINO CNT KG,1.0,0.86,1.28,1.28,0.0,A
+2026-08-01,Continente,Frutas e Legumes,PEPINO,1.0,0.86,1.28,1.28,0.0,A
 2026-08-01,Continente,Frutas e Legumes,LIMAO,1.0,0.55,1.53,1.53,0.0,A
 2026-08-01,Continente,Frutas e Legumes,MELAO BRANCO,1.0,,4.87,4.87,0.0,A
 2026-08-01,Continente,Frutas e Legumes,PIMENTO VERMELHO CNT KG,1.0,1.036,3.41,3.41,0.0,A
-2026-08-01,Continente,Frutas e Legumes,CENOURA KG,1.0,0.764,0.83,0.83,0.0,A
+2026-08-01,Continente,Frutas e Legumes,CENOURA,1.0,0.764,0.83,0.83,0.0,A
 2026-08-01,Continente,Frutas e Legumes,MELANCIA P/ SEM FRAC KG,1.0,4.182,4.14,4.14,0.0,A
-2026-08-01,Continente,Frutas e Legumes,"CEBOLA CNT EMB. 1,5 KG",1.0,1.5,2.79,2.79,0.0,A
+2026-08-01,Continente,Frutas e Legumes,CEBOLA,1.0,1.5,2.79,2.79,0.0,A
 2026-08-01,Continente,Frutas e Legumes,CEBOLA ROXA CNT EMB.500GR,1.0,0.5,1.99,1.99,0.0,A
 2026-08-01,Continente,Frutas e Legumes,BATATA ASSAR EMB. 2 KG,1.0,2,2.79,2.79,0.0,A
 2026-08-01,Continente,Frutas e Legumes,BATATA CONS VERMELHA,1.0,5,5.49,5.49,0.0,A
@@ -497,7 +497,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-07,Lidl,Mercearia Salgada,BATATAS FRITAS OBATZADA,1.0,,1.38,1.38,0.61,A
 2026-08-08,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-08-08,Lidl,Soft Drinks,SUMOL LARANJA,1.0,,1.29,1.29,0.0,A
-2026-08-08,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.74,1.74,0.0,A
+2026-08-08,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
 2026-08-09,Continente,Mercearia Salgada,ALHO MOIDO MARGAO SAQ 80G,1.0,,1.49,1.49,0.5,C
 2026-08-09,Continente,Mercearia Salgada,POLPA DE TOMATE CONTINENTE 500G,1.0,,0.99,0.99,0.0,C
 2026-08-09,Continente,Mercearia Salgada,MILHO DOCE CONTINENTE 3*140G,2.0,,1.99,3.98,0.0,C
@@ -505,7 +505,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-09,Continente,Mercearia Salgada,SARDINHA OLEO VEGETAL CNT 85G,3.0,,1.19,3.57,0.0,A
 2026-08-09,Continente,Mercearia Salgada,COG. LAMINADOS CNT POUPANCA 420,1.0,,2.19,2.19,0.0,C
 2026-08-09,Continente,Mercearia Doce,PAST TRIDEN LONG LAST STRAWB 68,1.0,,3.49,3.49,0.0,C
-2026-08-09,Continente,Laticinios/Beb. Veg.,MANTEIGA S/ SAL CNT 250G,1.0,,1.99,1.99,0.0,A
+2026-08-09,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,0.25,1.99,1.99,0.0,A
 2026-08-09,Continente,Laticinios/Beb. Veg.,NATA UHT PARMALAT 3 QUEIJ 200ML,1.0,,1.38,1.38,0.0,A
 2026-08-09,Continente,Bens Essenciais,MASSA COTOVELINHOS CNT 500G,1.0,,0.79,0.79,0.0,A
 2026-08-09,Continente,Bens Essenciais,MASSA ESPIRAIS CONTINENTE 500G,1.0,,0.69,0.69,0.0,A
@@ -517,20 +517,20 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-09,Continente,Pequeno Almoco,CAFE DELTA COLOMBIA UNIVER 220G,1.0,,3.89,3.89,2.1,C
 2026-08-09,Continente,Frutas e Legumes,PAPAIA,1.0,,5.32,5.32,0.0,A
 2026-08-09,Continente,Frutas e Legumes,MANGA,1.0,,2.03,2.03,0.0,A
-2026-08-09,Continente,Frutas e Legumes,PEPINO CNT KG,1.0,1.19,1.54,1.54,0.0,A
+2026-08-09,Continente,Frutas e Legumes,PEPINO,1.0,1.19,1.54,1.54,0.0,A
 2026-08-09,Continente,Frutas e Legumes,TOMATE CNT KG,1.0,1.018,1.42,1.42,0.0,A
 2026-08-09,Continente,Frutas e Legumes,MELANCIA RISC P/ SEM FRAC KG,1.0,3.994,4.75,4.75,0.0,A
 2026-08-09,Continente,Frutas e Legumes,MELAO BRANCO FRAC,1.0,1.756,2.44,2.44,0.0,A
 2026-08-09,Continente,Frutas e Legumes,NECTARINA,1.0,,1.82,1.82,0.0,A
-2026-08-09,Continente,Frutas e Legumes,SALADA CAMPONESA CNT 250GR,1.0,,1.39,1.39,0.0,A
+2026-08-09,Continente,Frutas e Legumes,SALADA CAMPONESA,1.0,0.25,1.39,1.39,0.0,A
 2026-08-09,Continente,Padaria,CROUTONS C.AZ/ALHO/SALSA CONTIN,2.0,,0.78,1.56,0.0,A
 2026-08-09,Continente,Vinho e Espirituosas,RUM BREEZER LARANJA 27.5CL,1.0,,1.99,1.99,0.5,C
 2026-08-09,Continente,Vinho e Espirituosas,RUM BREEZER MELANCIA 27.5CL,1.0,,1.99,1.99,0.5,C
 2026-08-09,Continente,Vinho e Espirituosas,VT ROVISCO PAIS,1.0,,4.19,4.19,9.8,B
-2026-08-09,Continente,Take Away,PIZZA BARBECUE CNT 400G,4.0,,2.89,11.56,0.0,B
-2026-08-09,Continente,Take Away,PIZZA PEPPERONI CNT 410G,4.0,,2.89,11.56,0.0,B
+2026-08-09,Continente,Take Away,PIZZA BARBECUE,4.0,,2.89,11.56,0.0,B
+2026-08-09,Continente,Take Away,PIZZA PEPPERONI,4.0,,2.89,11.56,0.0,B
 2026-08-09,Lidl,Soft Drinks,BEBIDAS BAHAMAS,1.0,,1.49,1.49,0.0,A
-2026-08-09,Lidl,Soft Drinks,NECTAR LARANJA ALGARVE,1.0,,1.29,1.29,0.0,B
+2026-08-09,Lidl,Soft Drinks,NECTAR DE LARANJA,1.0,,1.29,1.29,0.0,B
 2026-08-10,Lidl,Mercearia Salgada,BATATA FRITA OND KETCHUP,1.0,,1.29,1.29,0.0,A
 2026-08-10,Lidl,Soft Drinks,NECTAR DE LARANJA,1.0,,0.89,0.89,0.2,B
 2026-08-11,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
@@ -546,7 +546,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-11,Lidl,Charcutaria&Queijos,QUEIJO MOZZARELLA RALADO,1.0,,3.79,3.79,0.1,B
 2026-08-11,Lidl,Frutas e Legumes,ALFACE FRISADA,1.0,0.258,0.44,0.44,0.0,B
 2026-08-12,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
-2026-08-12,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.74,1.74,0.0,A
+2026-08-12,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
 2026-08-13,Lidl,Charcutaria&Queijos,BACON FATIADO FAMILIAR,1.0,,2.79,2.79,0.0,A
 2026-08-13,Lidl,Laticinios/Beb. Veg.,IOG LIQ ANANAS COCO,1.0,,1.55,1.55,0.0,B
 2026-08-13,Lidl,Mercearia Salgada,MAIONESE ERVAS REMOULADE,1.0,,1.89,1.89,0.0,A
@@ -559,7 +559,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-13,Lidl,Mercearia Salgada,BATATA FRITA EM AZEITE,1.0,,1.45,1.45,0.0,A
 2026-08-13,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
 2026-08-14,Lidl,Soft Drinks,BEBIDAS BAHAMAS,1.0,,1.49,1.49,0.0,A
-2026-08-14,Lidl,Laticinios/Beb. Veg.,OVOS M/L GALINH CRIAD SOLO,1.0,,4.95,4.95,0.94,B
+2026-08-14,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,4.95,4.95,0.94,B
 2026-08-14,Lidl,Congelados,MOCHI COCO,1.0,,2.89,2.89,0.06,A
 2026-08-14,Lidl,Soft Drinks,Bourbon Cola 5%,1.0,,1.49,1.49,0.0,A
 2026-08-14,Lidl,Congelados,GELADO MINI MIX AMENDOA,1.0,,4.59,4.59,0.0,A
@@ -569,7 +569,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-15,Continente,Mercearia Doce,GELATINA PO GLOBO NEUTRA 70G,1.0,,1.69,1.69,0.0,C
 2026-08-15,Continente,Congelados,GEL COCOS CNT 2X180ML,1.0,,2.79,2.79,0.0,C
 2026-08-15,Continente,Laticinios/Beb. Veg.,LEIT UHT INTEIRO CNT 1L,2.0,,0.99,1.98,0.0,A
-2026-08-15,Continente,Laticinios/Beb. Veg.,MANTEIGA S/ SAL CNT 250G,2.0,,1.99,3.98,0.0,A
+2026-08-15,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,2.0,0.5,1.99,3.98,0.0,A
 2026-08-15,Continente,Bens Essenciais,FARINHA TRIGO S/F CNT T55 1KG,1.0,,0.59,0.59,0.0,A
 2026-08-15,Continente,Bens Essenciais,ACUCAR MASCAVADO,1.0,1,2.39,2.39,0.0,C
 2026-08-15,Continente,Pequeno Almoco,CAFE DELTA PORTUGAL MU 220G,1.0,,3.54,3.54,1.95,C
@@ -584,7 +584,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-16,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-08-17,Continente,Congelados,GEL BAUN/MORA E CONTINENTE 2LT,1.0,,3.29,3.29,0.0,C
 2026-08-17,Continente,Casa-Cozinha/Lavand,SACO PLAS RE CNT,1.0,,0.1,0.1,0.0,C
-2026-08-18,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,2.0,,1.74,3.48,0.0,A
+2026-08-18,Lidl,Soft Drinks,MONSTER ULTRA WHITE,2.0,,1.74,3.48,0.0,A
 2026-08-18,Lidl,Mercearia Salgada,CIGALA BANZAI NOODLES CARNE,1.0,,1.25,1.25,0.0,A
 2026-08-18,Lidl,Mercearia Doce,GOMAS TIRAS REGALIZ ACIDAS,1.0,,0.99,0.99,0.2,A
 2026-08-18,Lidl,Casa-Cozinha/Lavand,Martelo Perfur Buril 1-0515809,1.0,,54.99,54.99,0.0,A
@@ -604,11 +604,11 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-19,Lidl,Padaria,BAGUETE RUSTICA,1.0,,0.59,0.59,0.0,B
 2026-08-19,Lidl,Mercearia Salgada,CHEESEBURGUER DE PORCO,1.0,,2.79,2.79,0.0,A
 2026-08-19,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
-2026-08-19,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.74,1.74,0.0,A
+2026-08-19,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
 2026-08-19,Lidl,Congelados,MOCHI COCO,1.0,,2.89,2.89,0.06,A
 2026-08-20,Lidl,Mercearia Salgada,BATATAS FRITAS CAMPONESAS,1.0,,1.39,1.39,0.0,A
 2026-08-20,Lidl,Soft Drinks,SUMOL ANANAS,1.0,,2.89,2.89,0.0,A
-2026-08-20,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.74,1.74,0.0,A
+2026-08-20,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
 2026-08-20,Lidl,Mercearia Doce,GOMAS ACIDAS LINGUAS MULTIC,1.0,,1.58,1.58,0.0,A
 2026-08-20,Continente,Mercearia Salgada,PIMENTA PRETA MOIDA MARGAO SAQ,1.0,,1.84,1.84,0.0,C
 2026-08-20,Continente,Mercearia Salgada,PAPRIKA FUMADA MARGAO SAQ 35G,1.0,,1.59,1.59,0.0,C
@@ -620,21 +620,21 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-20,Continente,Limpeza do Lar,PH RENOVA GRAND ROYAL 32R 4F,1.0,,19.95,19.95,9.63,C
 2026-08-20,Continente,Laticinios/Beb. Veg.,BIFCREMOSO ACTIVIA COCO 4*115G,1.0,,1.99,1.99,0.5,A
 2026-08-20,Continente,Laticinios/Beb. Veg.,LEIT UHT INTEIRO CNT 1L,6.0,,0.99,5.94,0.0,A
-2026-08-20,Continente,Laticinios/Beb. Veg.,OVOS M DONA GEMA 2DZ,1.0,,5.99,5.99,0.0,A
-2026-08-20,Continente,Laticinios/Beb. Veg.,MANTEIGA S/ SAL CNT 250G,4.0,,1.99,7.96,0.0,A
+2026-08-20,Continente,Laticinios/Beb. Veg.,OVOS,1.0,,5.99,5.99,0.0,A
+2026-08-20,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,4.0,1,1.99,7.96,0.0,A
 2026-08-20,Continente,Charcutaria&Queijos,QJ FRES P/BAR S/LACT PHILAD 150,1.0,,1.86,1.86,0.63,A
 2026-08-20,Continente,Charcutaria&Queijos,QJ FRESCO P/ BARRAR PHILADEL SA,1.0,,1.86,1.86,0.63,A
 2026-08-20,Continente,Pequeno Almoco,INFUSAO LIPTON CAMOMILA 20PYR,1.0,,1.69,1.69,0.78,A
 2026-08-20,Continente,Frutas e Legumes,COUVE BROCOLO,1.0,0.376,1.05,1.05,0.0,A
 2026-08-20,Continente,Frutas e Legumes,TOMATE CACHO,1.0,0.764,1.11,1.11,0.0,A
-2026-08-20,Continente,Frutas e Legumes,CEBOLA NOVA,1.0,1.328,2.06,2.06,0.0,A
+2026-08-20,Continente,Frutas e Legumes,CEBOLA,1.0,1.328,2.06,2.06,0.0,A
 2026-08-20,Continente,Frutas e Legumes,PAPAIA FRACIONADA KG,1.0,0.278,1.16,1.16,0.0,A
 2026-08-20,Continente,Frutas e Legumes,ESPINAFRE BABY LEAF CNT EMB.170,1.0,,1.29,1.29,0.0,A
 2026-08-20,Continente,Frutas e Legumes,TOMATE CHERRY CHUCHA SANTA RITA,1.0,,1.79,1.79,0.0,A
 2026-08-20,Continente,DIY,CONJ 2 CAIXAS MULTIUSOS 36L,1.0,,14.99,14.99,0.0,C
 2026-08-20,Continente,Brand Marketing,"GARRAFA XL 980ML 3,99+25S",1.0,,3.99,3.99,0.0,C
 2026-08-21,Lidl,Mercearia Doce,JELLY BEANS DOCES,1.0,,1.69,1.69,0.0,A
-2026-08-21,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.74,1.74,0.0,A
+2026-08-21,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
 2026-08-21,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-08-21,Lidl,Mercearia Salgada,PRINGLES NATAS&CEBOLA 165G,1.0,,2.35,2.35,0.0,A
 2026-08-21,Lidl,Soft Drinks,AGUA COM GAS,1.0,,1.69,1.69,0.0,C
@@ -663,7 +663,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-24,Lidl,Charcutaria&Queijos,CHOURICAO EXTRA FATIADO PIC,1.0,,2.15,2.15,0.0,A
 2026-08-24,Lidl,Soft Drinks,Strongbeer,1.0,,0.89,0.89,0.1,A
 2026-08-24,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,2.188,1.95,1.95,1.09,B
-2026-08-24,Lidl,Laticinios/Beb. Veg.,OVOS GALINHAS CRIADAS AR LI,1.0,,3.45,3.45,0.1,B
+2026-08-24,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,3.45,3.45,0.1,B
 2026-08-24,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-08-24,Lidl,Frutas e Legumes,ALFACE FRISADA,1.0,0.51,0.86,0.86,0.0,B
 2026-08-25,Lidl,Mercearia Salgada,SNACK BATATA NATAS E CEBOLA,1.0,,1.99,1.99,0.0,A
@@ -686,12 +686,12 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-27,Continente,Soft Drinks,CERVEJA SAN MIGUEL LATA 50C,1.0,,0.89,0.89,0.7,C
 2026-08-27,Continente,Congelados,GEL COCOS CNT 2X180ML,1.0,,2.79,2.79,0.0,C
 2026-08-27,Continente,Laticinios/Beb. Veg.,IOG AROMA MULTISAB CNT 16*125G,1.0,,2.49,2.49,0.0,A
-2026-08-27,Continente,Laticinios/Beb. Veg.,OVOS M DONA GEMA 2DZ,1.0,,5.99,5.99,0.0,A
+2026-08-27,Continente,Laticinios/Beb. Veg.,OVOS,1.0,,5.99,5.99,0.0,A
 2026-08-27,Continente,Charcutaria&Queijos,QUEIJO BRIE PRESIDENT KG,1.0,0.234,4.4,4.4,0.0,A
 2026-08-27,Continente,Pequeno Almoco,CAFE DELTA PORTUGAL MU 220G,1.0,,3.55,3.55,1.94,C
 2026-08-27,Continente,Pequeno Almoco,MEL DE FLORES TOP DOWN CNT 500G,1.0,,3.09,3.09,0.0,A
 2026-08-27,Continente,Frutas e Legumes,COUVE CORACAO,1.0,0.782,1.32,1.32,0.0,A
-2026-08-27,Continente,Frutas e Legumes,PEPINO CNT KG,1.0,1.164,1.73,1.73,0.0,A
+2026-08-27,Continente,Frutas e Legumes,PEPINO,1.0,1.164,1.73,1.73,0.0,A
 2026-08-27,Continente,Frutas e Legumes,TOMATE CNT KG,1.0,1.14,2.04,2.04,0.0,A
 2026-08-27,Continente,Frutas e Legumes,PESSEGO POLPA BRANCA KG,1.0,0.914,2.28,2.28,0.0,A
 2026-08-27,Continente,Take Away,HAMB. PORCO C/ QJ GOUDA,1.0,,2.49,2.49,0.0,B
@@ -710,7 +710,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-29,Lidl,Soft Drinks,SUMOL LARANJA,1.0,,1.29,1.29,0.0,A
 2026-08-29,Lidl,Bens Essenciais,FARINHA DE TRIGO,2.0,,0.59,1.18,0.0,B
 2026-08-29,Lidl,Soft Drinks,SCHWEPPES AGUA TONICA,1.0,,1.55,1.55,0.6,A
-2026-08-29,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.74,1.74,0.0,A
+2026-08-29,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
 2026-08-29,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,
 2026-08-30,Lidl,Casa-Cozinha/Lavand,Ferramenta Multif 310W-0500083,1.0,,17.6,17.6,10.39,A
 2026-08-30,Lidl,Casa-Cozinha/Lavand,Silicone Anti Fungos B-0514973,1.0,,2.39,2.39,0.6,A
@@ -720,11 +720,11 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-30,Lidl,Soft Drinks,CERVEJA MEXICANA,6.0,,4.74,4.74,1.2,A
 2026-08-30,Lidl,Bens Essenciais,ACUCAR MASCAVADO,1.0,1,2.29,2.29,0.0,A
 2026-08-30,Lidl,Mercearia Doce,CHOCOLATE DE LEITE,2.0,0.2,0.95,1.9,0.0,A
-2026-08-31,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.74,1.74,0.0,A
+2026-08-31,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
 2026-08-31,Lidl,Charcutaria&Queijos,SALSICHAS ESTALADICAS,1.0,,2.49,2.49,2.5,A
 2026-08-31,Lidl,Congelados,GELADO TRES SABORES,1.0,,3.69,3.69,0.0,A
 2026-08-31,Lidl,Frutas e Legumes,CEBOLA ROXA,1.0,0.588,1.46,1.46,0.0,B
-2026-08-31,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,2.0,,1.49,2.98,1.0,B
+2026-08-31,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,2.0,0.5,1.49,2.98,1.0,B
 2026-08-31,Lidl,Frutas e Legumes,BATATA BRANCA PARA ASSAR,1.0,,2.59,2.59,0.0,B
 2026-08-31,Lidl,Frutas e Legumes,BANANA,1.0,1.278,1.27,1.27,0.25,B
 2026-08-31,Lidl,Mercearia Doce,CHOCOLATE DE LEITE,2.0,0.2,0.95,1.9,0.0,A
@@ -734,7 +734,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-01,Continente,Frutas e Legumes,LIMAO,1.0,0.624,1.23,1.23,0.0,A
 2026-09-01,Continente,Frutas e Legumes,ROMA,1.0,0.756,3.02,3.02,0.0,A
 2026-09-01,Continente,Frutas e Legumes,PESSEGO VERMELHO,1.0,0.624,1.55,1.55,0.0,A
-2026-09-01,Continente,Frutas e Legumes,NECTARINA CNT CAL A/AA KG,1.0,0.968,2.41,2.41,0.0,A
+2026-09-01,Continente,Frutas e Legumes,NECTARINA,1.0,0.968,2.41,2.41,0.0,A
 2026-09-01,Continente,Padaria,BOLO RED VELVET 500G,1.0,,8.19,8.19,0.0,C
 2026-09-01,Continente,Casa-Cozinha/Lavand,SACO PLAS RE CNT,1.0,,0.1,0.1,0.0,C
 2026-09-02,Lidl,Charcutaria&Queijos,QUEIJO EMMENTAL,1.0,,3.39,3.39,0.0,B
@@ -762,15 +762,15 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-05,Continente,Limpeza do Lar,ROLO COZ MEGA ROLO MULT 1R 2F,1.0,,3.35,3.35,0.0,C
 2026-09-05,Continente,Congelados,MISTURA COGUMELOS CONTINENTE,2.0,,1.89,3.78,0.0,A
 2026-09-05,Continente,Laticinios/Beb. Veg.,IOG PROTEICO LIQ LINDAHLS STRAC,4.0,,1.99,7.96,3.4,A
-2026-09-05,Continente,Laticinios/Beb. Veg.,OVOS M DONA GEMA 2DZ,1.0,,5.99,5.99,0.0,A
-2026-09-05,Continente,Laticinios/Beb. Veg.,LEITE GORDO CONTINENTE 6*1L (R),1.0,,5.94,5.94,0.0,A
+2026-09-05,Continente,Laticinios/Beb. Veg.,OVOS,1.0,,5.99,5.99,0.0,A
+2026-09-05,Continente,Laticinios/Beb. Veg.,LEITE GORDO,1.0,6,5.94,5.94,0.0,A
 2026-09-05,Continente,Laticinios/Beb. Veg.,IOG PROT LIQ MIM FRT. TROP 250G,1.0,,1.69,1.69,0.7,A
 2026-09-05,Continente,Laticinios/Beb. Veg.,IOG PROT LIQ MIM MOR/BAN 250G,2.0,,1.69,3.38,1.4,A
 2026-09-05,Continente,Bens Essenciais,MASS COTOVELOS GR RISC CNT 500G,1.0,,0.79,0.79,0.0,A
 2026-09-05,Continente,Bens Essenciais,ACUCAR MASCAVADO,1.0,1,2.39,2.39,0.0,C
 2026-09-05,Continente,Bens Essenciais,ESPIRAIS CNT PACK POUPANCA 1KG,1.0,,1.39,1.39,0.0,A
 2026-09-05,Continente,Talho,NOVILHO JARDINEIRA NAC CNT LS,1.0,0.702,9.47,9.47,0.0,A
-2026-09-05,Continente,Talho,PEITO FRANGO FAMILIAR CNT LS,1.0,1.05,6.81,6.81,0.0,A
+2026-09-05,Continente,Talho,PEITO FRANGO,1.0,1.05,6.81,6.81,0.0,A
 2026-09-05,Continente,Talho,FRANGO PARA CHURRASCO CNT LS,1.0,0.633,2.15,2.15,0.0,A
 2026-09-05,Continente,Talho,FIGADOS FRANGO CONTINENTE LS,1.0,0.626,1.56,1.56,0.0,A
 2026-09-05,Continente,Talho,FIGADOS FRANGO CONTINENTE LS,1.0,0.639,1.59,1.59,0.0,A
@@ -792,11 +792,11 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-05,Continente,Pequeno Almoco,CHA VERDE CONTINENTE 25SAQ,1.0,,0.99,0.99,0.0,C
 2026-09-05,Continente,Frutas e Legumes,TOMATE CNT KG,1.0,0.726,1.08,1.08,0.0,A
 2026-09-05,Continente,Frutas e Legumes,PIMENTO VERMELHO CNT KG,1.0,0.832,2.74,2.74,0.0,A
-2026-09-05,Continente,Frutas e Legumes,CEBOLA NOVA,1.0,1.192,2.13,2.13,0.0,A
+2026-09-05,Continente,Frutas e Legumes,CEBOLA,1.0,1.192,2.13,2.13,0.0,A
 2026-09-05,Continente,Frutas e Legumes,MAMAO FRACIONADO,1.0,0.612,2.5,2.5,0.0,A
 2026-09-05,Continente,Padaria,CROUTONS C.AZ/ALHO/SALSA CONTIN,3.0,,0.78,2.34,0.0,A
-2026-09-05,Continente,Take Away,PIZZA BARBECUE CNT 400G,2.0,,2.89,5.78,0.0,B
-2026-09-05,Continente,Take Away,PIZZA PEPPERONI CNT 410G,1.0,,2.89,2.89,0.0,B
+2026-09-05,Continente,Take Away,PIZZA BARBECUE,2.0,,2.89,5.78,0.0,B
+2026-09-05,Continente,Take Away,PIZZA PEPPERONI,1.0,,2.89,2.89,0.0,B
 2026-09-05,Lidl,Charcutaria&Queijos,BACON FATIADO FINISSIMO,1.0,,0.99,0.99,1.0,A
 2026-09-05,Lidl,Congelados,GELADO TRES SABORES,1.0,,3.69,3.69,0.0,A
 2026-09-05,Lidl,Soft Drinks,PATRONUS DE TRIGO,1.0,,0.89,0.89,0.0,A
@@ -820,9 +820,9 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-09,Lidl,Mercearia Salgada,PRINGLES NATAS&CEBOLA 165G,1.0,,2.35,2.35,0.0,A
 2026-09-09,Lidl,Laticinios/Beb. Veg.,IOGURTE LIQ. MORANGO,1.0,,1.55,1.55,0.0,B
 2026-09-09,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
-2026-09-10,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.74,1.74,0.0,A
+2026-09-10,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
 2026-09-10,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,4.5,4.59,4.59,0.0,B
-2026-09-10,Lidl,Frutas e Legumes,CENOURA 1 KG,1.0,1,1.09,1.09,0.0,B
+2026-09-10,Lidl,Frutas e Legumes,CENOURA,1.0,1,1.09,1.09,0.0,B
 2026-09-10,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO MORANGO,1.0,,2.35,2.35,0.0,B
 2026-09-10,Lidl,Soft Drinks,PATRONUS DE TRIGO,2.0,,0.89,1.78,0.0,A
 2026-09-10,Lidl,Soft Drinks,Bourbon Cola 5%,1.0,,1.49,1.49,0.0,A
@@ -844,7 +844,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-11,Lidl,Mercearia Salgada,Cocktail Mix,1.0,,1.99,1.99,0.0,A
 2026-09-11,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
 2026-09-12,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
-2026-09-12,Lidl,Laticinios/Beb. Veg.,OVOS GALINHAS CRIADAS AR LI,1.0,,3.45,3.45,0.1,B
+2026-09-12,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,3.45,3.45,0.1,B
 2026-09-12,Lidl,Frutas e Legumes,SULTANAS,1.0,,1.49,1.49,0.0,B
 2026-09-12,Lidl,Peixaria,Lombos de Salmao,1.0,0.318,6.88,6.88,0.0,B
 2026-09-12,Lidl,Charcutaria&Queijos,SALAME EXTRA FATIADO,1.0,,1.39,1.39,0.0,A
@@ -854,20 +854,20 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-12,Lidl,Charcutaria&Queijos,QUEIJO MOZZARELLA RALADO,1.0,,2.89,2.89,0.9,B
 2026-09-13,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-09-13,Lidl,Soft Drinks,Bourbon Cola 5%,2.0,,1.49,2.98,0.0,A
-2026-09-13,Continente,Soft Drinks,MONSTER VIKING BERRY LT 50CL,1.0,,1.39,1.39,0.35,C
+2026-09-13,Continente,Soft Drinks,MONSTER VIKING BERRY,1.0,,1.39,1.39,0.35,C
 2026-09-13,Continente,Soft Drinks,REF C/GAS DR. PEPPER REG.33CL,1.0,,0.77,0.77,0.0,C
 2026-09-13,Continente,Congelados,GEL COCOS CNT 2X180ML,1.0,,2.79,2.79,0.0,C
 2026-09-13,Continente,Laticinios/Beb. Veg.,IOG PROTEICO LIQ LINDAHLS MORAN,2.0,,1.99,3.98,1.7,A
 2026-09-13,Continente,Laticinios/Beb. Veg.,IOG PROTEICO LIQ LINDAHLS STRAC,3.0,,1.99,5.97,2.55,A
-2026-09-13,Continente,Laticinios/Beb. Veg.,OVOS M DONA GEMA 2DZ,1.0,,5.99,5.99,0.0,A
+2026-09-13,Continente,Laticinios/Beb. Veg.,OVOS,1.0,,5.99,5.99,0.0,A
 2026-09-13,Continente,Laticinios/Beb. Veg.,IOG LIQ +PROT CNT MANGA 280G,2.0,,1.09,2.18,0.0,A
-2026-09-13,Continente,Laticinios/Beb. Veg.,MANTEIGA S/ SAL CNT 250G,2.0,,1.99,3.98,0.0,A
+2026-09-13,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,2.0,0.5,1.99,3.98,0.0,A
 2026-09-13,Continente,Charcutaria&Queijos,LINDAHL S PRO+ QJO CURADO FATIA,1.0,,2.69,2.69,0.0,A
 2026-09-13,Continente,Pequeno Almoco,CAFE DELTA COLOMBIA UNIVER 220G,1.0,,3.89,3.89,2.1,C
 2026-09-13,Continente,Pequeno Almoco,CAFE DELTA PORTUGAL MU 220G,1.0,,3.55,3.55,1.94,C
 2026-09-13,Continente,Padaria,PK POUPANCA MERENDA MISTA(AB),1.0,,3.35,3.35,0.0,C
 2026-09-13,Continente,Padaria,CROUTONS C.AZ/ALHO/SALSA CONTIN,1.0,,0.78,0.78,0.0,A
-2026-09-13,Continente,Take Away,PIZZA BARBECUE CNT 400G,2.0,,2.89,5.78,0.0,B
+2026-09-13,Continente,Take Away,PIZZA BARBECUE,2.0,,2.89,5.78,0.0,B
 2026-09-13,Continente,Cultura,LAPIS NORIS 3UN STAEDTL,1.0,,2.55,2.55,0.0,C
 2026-09-13,Continente,Cultura,COLA UNIVERSAL S/SOLV 20G UHU,1.0,,2.49,2.49,0.0,C
 2026-09-13,Continente,Cultura,CAD AGRAF NOTE! C/PLAST A4 P,3.0,,1.69,5.07,0.0,C
@@ -885,7 +885,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-15,Lidl,Frutas e Legumes,TOMATE REDONDO,1.0,0.43,0.94,0.94,0.0,B
 2026-09-15,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-09-16,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO NATURAL,1.0,,2.25,2.25,0.0,B
-2026-09-16,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.39,1.39,0.35,A
+2026-09-16,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.39,1.39,0.35,A
 2026-09-16,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
 2026-09-16,Lidl,Mercearia Salgada,BATATAS FRITAS,1.0,,1.99,1.99,0.0,A
 2026-09-16,Lidl,Soft Drinks,Bourbon Cola 5%,2.0,,1.49,2.98,0.0,A
@@ -893,10 +893,10 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-16,Lidl,Mercearia Doce,CHOCOLATE DE LEITE,1.0,0.1,0.95,0.95,0.0,A
 2026-09-16,Lidl,Padaria,PIZZA FIAMBRE E QUEIJO,2.0,,1.49,2.98,0.0,A
 2026-09-18,Lidl,Congelados,CAMARAO 20/30,1.0,1.756,17.54,17.54,0.0,A
-2026-09-18,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,2.0,,1.49,2.98,1.0,B
+2026-09-18,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,2.0,0.5,1.49,2.98,1.0,B
 2026-09-18,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-09-18,Lidl,Soft Drinks,PATRONUS DE TRIGO,1.0,,0.89,0.89,0.0,A
-2026-09-18,Continente,Soft Drinks,BEB ENER.MONSTER ULTRA WHITE 50,2.0,,1.74,3.48,0.0,C
+2026-09-18,Continente,Soft Drinks,MONSTER ULTRA WHITE,2.0,,1.74,3.48,0.0,C
 2026-09-18,Continente,Soft Drinks,CERV C/ALC SB 1927 JAPAN 0.75L,2.0,,3.69,7.38,1.6,C
 2026-09-18,Continente,Soft Drinks,REF C/GAS DR. PEPPER REG.33CL,1.0,,0.64,0.64,0.13,C
 2026-09-18,Continente,Limpeza do Lar,ESF SALVA-UNHAS CONTINENTE 3UN,1.0,,0.45,0.45,0.0,C
@@ -909,15 +909,15 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-19,Lidl,Padaria,FOLHADO DE CARNE MISTO,1.0,,0.99,0.99,0.0,A
 2026-09-19,Lidl,Padaria,DELICIA DE MACA,1.0,,0.75,0.75,0.0,A
 2026-09-19,Continente,Mercearia Salgada,TORTILHA TRIGO WRAP CNT 370G,1.0,,1.59,1.59,0.0,C
-2026-09-19,Continente,Soft Drinks,BEB ENER.MONSTER ULTRA WHITE 50,1.0,,1.74,1.74,0.0,C
+2026-09-19,Continente,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,C
 2026-09-19,Continente,Soft Drinks,REF C/GAS DR. PEPPER REG.33CL,8.0,,0.64,5.12,1.04,C
 2026-09-19,Continente,Congelados,GEL COCOS CNT 2X180ML,1.0,,2.79,2.79,0.0,C
 2026-09-19,Continente,Frutas e Legumes,UVA RED GLOBE C/GRAINHA CNT KG,1.0,0.7,1.79,1.79,0.0,A
-2026-09-19,Continente,Frutas e Legumes,PEPINO CNT KG,1.0,0.856,1.28,1.28,0.0,A
+2026-09-19,Continente,Frutas e Legumes,PEPINO,1.0,0.856,1.28,1.28,0.0,A
 2026-09-19,Continente,Frutas e Legumes,TOMATE CNT KG,1.0,0.978,1.75,1.75,0.0,A
 2026-09-19,Continente,Frutas e Legumes,MELANCIA RISC P/ SEM FRAC KG,1.0,2.488,2.96,2.96,0.0,A
 2026-09-19,Continente,Frutas e Legumes,PESSEGO VERMELHO,1.0,0.808,2.01,2.01,0.0,A
-2026-09-19,Continente,Frutas e Legumes,SALADA CAMPONESA CNT 250GR,1.0,,1.39,1.39,0.0,A
+2026-09-19,Continente,Frutas e Legumes,SALADA CAMPONESA,1.0,0.25,1.39,1.39,0.0,A
 2026-09-19,Continente,Frutas e Legumes,RUCULA FLORETTE 100G,1.0,,1.99,1.99,0.0,A
 2026-09-19,Continente,Vinho e Espirituosas,VT CASTELINHO RES DOU 75CL,1.0,,3.59,3.59,5.4,B
 2026-09-19,Continente,Casa-Cozinha/Lavand,SACO PLAS RE CNT,2.0,,0.1,0.2,0.0,C
@@ -930,7 +930,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-20,Lidl,Mercearia Doce,MILKA MORANGO 100G,1.0,,1.59,1.59,0.0,A
 2026-09-21,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-09-21,Lidl,Soft Drinks,Bourbon Cola 5%,2.0,,1.49,2.98,0.0,A
-2026-09-21,Lidl,Laticinios/Beb. Veg.,OVOSM GALINHAS CRIADAS SOLO,1.0,,5.75,5.75,0.0,B
+2026-09-21,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,5.75,5.75,0.0,B
 2026-09-21,Lidl,Charcutaria&Queijos,QUEIJO MOZZARELLA RALADO,1.0,,3.79,3.79,0.0,B
 2026-09-21,Lidl,Charcutaria&Queijos,SALAME EXTRA FATIADO,1.0,,1.39,1.39,0.0,A
 2026-09-21,Lidl,Padaria,FOLHADO MISTO 95 GR,2.0,,0.69,1.38,0.0,A
@@ -952,7 +952,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-24,Lidl,Frutas e Legumes,BATATA BRANCA PARA ASSAR,1.0,,2.59,2.59,0.0,B
 2026-09-24,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-09-24,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
-2026-09-24,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.39,1.39,0.35,A
+2026-09-24,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.39,1.39,0.35,A
 2026-09-24,Lidl,Soft Drinks,Coca Cola Regular,1.0,1,1.49,1.49,0.0,A
 2026-09-25,Lidl,Bens Essenciais,ARROZ BASMATI,1.0,,1.89,1.89,0.0,B
 2026-09-25,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO NATURAL,1.0,,2.25,2.25,0.0,B
@@ -978,7 +978,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-28,Lidl,Mercearia Salgada,KETCHUP PICANTE,1.0,,1.49,1.49,0.0,A
 2026-09-28,Lidl,Padaria,FOLHADO DE CARNE MISTO,2.0,,0.99,1.98,0.0,A
 2026-09-28,Lidl,Mercearia Salgada,BATATAS FRITAS CAMPONESAS,1.0,,1.35,1.35,0.04,A
-2026-09-28,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.74,1.74,0.0,A
+2026-09-28,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
 2026-09-28,Lidl,Mercearia Salgada,Cocktail Mix,1.0,,1.99,1.99,0.0,A
 2026-09-28,Lidl,Mercearia Salgada,MASSA INS EST ASIATIC GALIN,2.0,,0.59,1.18,0.0,A
 2026-09-28,Lidl,Padaria,FOLHADO DE CARNE MISTO,1.0,,0.99,0.99,0.0,A
@@ -987,19 +987,19 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-29,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-09-29,Lidl,Soft Drinks,Strongbeer,2.0,,0.99,1.98,0.0,A
 2026-09-29,Lidl,Soft Drinks,HEINEKEN LATA,2.0,,1.39,2.78,0.0,A
-2026-09-29,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.74,1.74,0.0,A
+2026-09-29,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
 2026-09-29,Lidl,Soft Drinks,Bourbon Cola 5%,2.0,,1.49,2.98,0.0,A
 2026-09-29,Lidl,Congelados,MOCHI COCO,1.0,,2.89,2.89,0.0,A
 2026-09-29,Lidl,Padaria,FOLHADO DE CARNE MISTO,1.0,,0.99,0.99,0.0,A
 2026-09-29,Lidl,Padaria,CROISSANT CHOCOLATE 80GR,1.0,,0.85,0.85,0.0,A
-2026-09-29,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.74,1.74,0.0,A
+2026-09-29,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
 2026-09-30,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
 2026-09-30,Lidl,Talho,PREPARADO CARNE PIC MISTO,1.0,0.5,4.78,4.78,0.0,B
 2026-09-30,Lidl,Mercearia Salgada,CHEESEBURGUER DE PORCO,2.0,,2.79,5.58,0.0,A
 2026-09-30,Lidl,Mercearia Doce,TRAVESSEIRO DE CACAU,1.0,,0.49,0.49,0.0,A
 2026-09-30,Lidl,Charcutaria&Queijos,Queijo Ralado Emmental,1.0,,1.69,1.69,0.0,B
 2026-09-30,Lidl,Charcutaria&Queijos,BACON EM PEDACOS,1.0,,2.19,2.19,0.0,A
-2026-09-30,Lidl,Frutas e Legumes,SALADA CAMPONESA,1.0,,1.19,1.19,0.0,B
+2026-09-30,Lidl,Frutas e Legumes,SALADA CAMPONESA,1.0,0.25,1.19,1.19,0.0,B
 2026-09-30,Lidl,Mercearia Doce,WAFFELS CLASSICAS,1.0,,2.99,2.99,0.0,A
 2026-09-30,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
 2026-09-30,Continente,DIY,AGUA DESTILADA 5LT REDEX,1.0,,2.29,2.29,0.0,C
@@ -1038,16 +1038,16 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-03,Continente,Soft Drinks,REF C/GAS DR. PEPPER REG.33CL,4.0,,0.77,3.08,0.0,C
 2026-10-03,Continente,Higiene,SL CREMOSO DOYPACK MYLABEL 1L,1.0,,1.59,1.59,0.0,C
 2026-10-03,Continente,Higiene,PASTA DEN COLGATE TOT BRANQ75ML,1.0,,2.99,2.99,1.0,C
-2026-10-03,Continente,Laticinios/Beb. Veg.,LEITE GORDO CONTINENTE 6*1L (R),1.0,,5.94,5.94,0.0,A
-2026-10-03,Continente,Laticinios/Beb. Veg.,MANTEIGA S/ SAL CNT 250G,1.0,,1.99,1.99,0.0,A
+2026-10-03,Continente,Laticinios/Beb. Veg.,LEITE GORDO,1.0,6,5.94,5.94,0.0,A
+2026-10-03,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,0.25,1.99,1.99,0.0,A
 2026-10-03,Continente,Bens Essenciais,MASS COTOVELOS GR RISC CNT 500G,1.0,,0.75,0.75,0.0,A
 2026-10-03,Continente,Bens Essenciais,LASANHA C/OVO CONTINENTE 500G,1.0,,1.59,1.59,0.0,A
 2026-10-03,Continente,Bens Essenciais,ACUCAR MASCAVADO,1.0,1,2.39,2.39,0.0,C
 2026-10-03,Continente,Bens Essenciais,FARINHA TRIGO S/F CONT.POUPANCA,1.0,5,3.25,3.25,0.0,A
 2026-10-03,Continente,Talho,PORCO OSSOS ESPINHA/SUA,1.0,0.787,1.96,1.96,0.0,A
 2026-10-03,Continente,Talho,PORCO CACHACO 1/2 ASSAR S/OSSO,1.0,0.930,4.92,4.92,0.0,A
-2026-10-03,Continente,Talho,PEITO FRANGO CONTINENTE LS,1.0,0.503,3.31,3.31,0.0,A
-2026-10-03,Continente,Talho,PEITO FRANGO FAMILIAR CNT LS,1.0,1.423,9.24,9.24,0.0,A
+2026-10-03,Continente,Talho,PEITO FRANGO,1.0,0.503,3.31,3.31,0.0,A
+2026-10-03,Continente,Talho,PEITO FRANGO,1.0,1.423,9.24,9.24,0.0,A
 2026-10-03,Continente,Talho,PERNINHA EMB. FAMILIAR CNT LS,1.0,0.85,4.07,4.07,0.0,A
 2026-10-03,Continente,Talho,FRANGO COMPLETO PEDACOS LS,1.0,1.438,5.16,5.16,0.0,A
 2026-10-03,Continente,Talho,FRANGO PARA CHURRASCO CNT LS,1.0,0.956,3.24,3.24,0.0,A
@@ -1057,7 +1057,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-03,Continente,Pequeno Almoco,CAFE TORRADO GRAO DELTA PORTUGA,1.0,0.75,18.99,18.99,0.0,C
 2026-10-03,Continente,Pequeno Almoco,CHA VERDE CONTINENTE 25SAQ,1.0,,0.99,0.99,0.0,C
 2026-10-03,Continente,Pequeno Almoco,INFU CONTINENTE CAMOMILA 25SAQ,1.0,,0.79,0.79,0.0,A
-2026-10-03,Continente,Frutas e Legumes,PEPINO CNT KG,1.0,1.08,2.15,2.15,0.0,A
+2026-10-03,Continente,Frutas e Legumes,PEPINO,1.0,1.08,2.15,2.15,0.0,A
 2026-10-03,Continente,Frutas e Legumes,TOMATE CACHO,1.0,0.742,1.99,1.99,0.0,A
 2026-10-03,Continente,Frutas e Legumes,ROMA,1.0,0.674,2.69,2.69,0.0,A
 2026-10-03,Continente,Frutas e Legumes,PIMENTO VERMELHO CNT KG,1.0,0.208,0.68,0.68,0.0,A
@@ -1068,14 +1068,14 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-03,Continente,Padaria,CROUTONS C.AZ/ALHO/SALSA CONTIN,2.0,,0.78,1.56,0.0,A
 2026-10-03,Continente,Vinho e Espirituosas,VT PATRIA SELEC ALENT 75 CL,1.0,,4.18,4.18,6.31,B
 2026-10-03,Continente,Vinho e Espirituosas,VT ROBOREDO SIGN DOU 75CL,1.0,,6.49,6.49,11.0,B
-2026-10-03,Continente,Take Away,PIZZA BARBECUE CNT 400G,1.0,,2.89,2.89,0.0,B
-2026-10-03,Continente,Take Away,PIZZA PEPPERONI CNT 410G,1.0,,2.89,2.89,0.0,B
+2026-10-03,Continente,Take Away,PIZZA BARBECUE,1.0,,2.89,2.89,0.0,B
+2026-10-03,Continente,Take Away,PIZZA PEPPERONI,1.0,,2.89,2.89,0.0,B
 2026-10-03,Continente,DIY,LIMPA VIDROS ROSA 5L REDEX,1.0,,4.59,4.59,0.0,C
 2026-10-03,Lidl,Mercearia Salgada,MILHO DOCE,2.0,,1.99,3.98,0.0,A
 2026-10-03,Lidl,Bens Essenciais,ARROZ BASMATI,1.0,1,1.89,1.89,0.0,B
 2026-10-03,Lidl,Charcutaria&Queijos,ENTRECOSTO DE PORCO INTEIRO,1.0,1.79,8.04,8.04,0.0,B
 2026-10-03,Lidl,Frutas e Legumes,CEBOLA,1.0,1.212,1.81,1.81,0.0,B
-2026-10-03,Lidl,Frutas e Legumes,CENOURA 1 KG,1.0,1,1.09,1.09,0.0,B
+2026-10-03,Lidl,Frutas e Legumes,CENOURA,1.0,1,1.09,1.09,0.0,B
 2026-10-03,Lidl,Frutas e Legumes,BETERRABA,1.0,0.276,0.47,0.47,0.0,B
 2026-10-03,Lidl,Soft Drinks,Coca Cola Regular,1.0,3.5,3.99,3.99,0.0,
 2026-10-04,Lidl,Mercearia Doce,JELLY BEANS DOCES,1.0,,1.69,1.69,0.0,A
@@ -1092,7 +1092,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-06,Lidl,Padaria,CROISSANT BRIOCHE,2.0,,0.59,1.18,0.0,A
 2026-10-07,Lidl,Mercearia Doce,GOMAS ACIDAS LINGUAS MULTIC,1.0,,0.79,0.79,0.0,A
 2026-10-07,Lidl,Soft Drinks,Coca Cola Regular,1.0,1,1.49,1.49,0.0,A
-2026-10-07,Lidl,Laticinios/Beb. Veg.,OVOSM GALINHAS CRIADAS SOLO,1.0,,5.75,5.75,0.0,B
+2026-10-07,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,5.75,5.75,0.0,B
 2026-10-07,Lidl,Charcutaria&Queijos,Queijo Fatiado Burguer,1.0,,1.29,1.29,0.0,B
 2026-10-07,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-10-07,Lidl,Padaria,CROISSANT DE MANTEIGA,3.0,,0.39,1.17,0.09,A
@@ -1101,7 +1101,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-08,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO NATURAL,1.0,,1.99,1.99,0.26,B
 2026-10-08,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-10-08,Lidl,Laticinios/Beb. Veg.,Manteiga com Sal,1.0,,1.99,1.99,0.0,B
-2026-10-08,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,,1.99,1.99,0.0,B
+2026-10-08,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,0.25,1.99,1.99,0.0,B
 2026-10-08,Lidl,Mercearia Doce,CHOCOLATE DE LEITE,2.0,0.2,0.95,1.9,0.0,A
 2026-10-08,Lidl,Mercearia Salgada,RAMEN NOODLES CAMARAO,1.0,,0.85,0.85,0.0,A
 2026-10-08,Lidl,Mercearia Salgada,CIGALA BANZAI NOODLES CARNE,1.0,,1.25,1.25,0.0,A
@@ -1122,9 +1122,9 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-10,Lidl,Soft Drinks,PATRONUS DE TRIGO,2.0,,0.89,1.78,0.0,A
 2026-10-10,Lidl,Mercearia Salgada,MAIONESE,1.0,,2.29,2.29,0.0,A
 2026-10-10,Lidl,Casa-Cozinha/Lavand,Cortina Duche 180x200 -0517658,1.0,,2.69,2.69,0.0,A
-2026-10-10,Lidl,Frutas e Legumes,SALADA CAMPONESA,1.0,,1.19,1.19,0.0,B
+2026-10-10,Lidl,Frutas e Legumes,SALADA CAMPONESA,1.0,0.25,1.19,1.19,0.0,B
 2026-10-10,Lidl,Mercearia Doce,SABOROSA BELGA CHOCOLATE,1.0,,2.09,2.09,0.0,A
-2026-10-10,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.74,1.74,0.0,A
+2026-10-10,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
 2026-10-11,Lidl,Mercearia Salgada,PRINGLES NATAS&CEBOLA 165G,1.0,,2.35,2.35,0.0,A
 2026-10-11,Lidl,Soft Drinks,Coca Cola Regular,1.0,3.5,4.29,4.29,0.0,A
 2026-10-12,Lidl,Mercearia Doce,GOMAS ACIDAS LINGUAS MULTIC,1.0,,0.79,0.79,0.0,A
@@ -1139,13 +1139,13 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-13,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO NATURAL,1.0,,1.99,1.99,0.26,B
 2026-10-13,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-10-13,Lidl,Frutas e Legumes,LIMAO,1.0,0.512,1.27,1.27,0.0,B
-2026-10-13,Lidl,Laticinios/Beb. Veg.,OVOSM GALINHAS CRIADAS SOLO,1.0,,5.75,5.75,0.0,B
+2026-10-13,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,5.75,5.75,0.0,B
 2026-10-13,Lidl,Charcutaria&Queijos,SALAME EXTRA FATIADO,1.0,,1.39,1.39,0.0,A
 2026-10-13,Lidl,Frutas e Legumes,CEBOLA,1.0,1.046,1.04,1.04,0.52,B
 2026-10-13,Lidl,Frutas e Legumes,BANANA,1.0,0.878,0.92,0.92,0.0,B
 2026-10-13,Lidl,Soft Drinks,Coca Cola Regular,1.0,1,1.49,1.49,0.0,A
 2026-10-14,Lidl,Mercearia Salgada,CHEESEBURGUER DE PORCO,2.0,,2.79,5.58,0.0,A
-2026-10-14,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,,1.99,1.99,0.0,B
+2026-10-14,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,0.25,1.99,1.99,0.0,B
 2026-10-14,Lidl,Charcutaria&Queijos,BACON FATIADO FAMILIAR,1.0,,2.79,2.79,0.0,A
 2026-10-14,Lidl,Charcutaria&Queijos,QUEIJO MOZZARELLA RALADO,1.0,,3.79,3.79,0.0,B
 2026-10-14,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
@@ -1191,8 +1191,8 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-20,Continente,Vinho e Espirituosas,PORTO NOVAL TAWNY 37.5CL,1.0,,7.79,7.79,0.0,C
 2026-10-20,Continente,Vinho e Espirituosas,VT GRANJA AMAR PREM ALEN 75,1.0,,7.19,7.19,10.8,B
 2026-10-20,Continente,Vinho e Espirituosas,GINJA OBIDOS MARIQUINHAS,1.0,,12.74,12.74,4.75,C
-2026-10-20,Continente,Take Away,PIZZA BARBECUE CNT 400G,1.0,,2.89,2.89,0.0,B
-2026-10-20,Continente,Take Away,PIZZA PEPPERONI CNT 410G,1.0,,2.89,2.89,0.0,B
+2026-10-20,Continente,Take Away,PIZZA BARBECUE,1.0,,2.89,2.89,0.0,B
+2026-10-20,Continente,Take Away,PIZZA PEPPERONI,1.0,,2.89,2.89,0.0,B
 2026-10-20,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
 2026-10-20,Lidl,Padaria,FOLHADO DE CARNE MISTO,1.0,,0.99,0.99,0.0,A
 2026-10-21,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
@@ -1209,7 +1209,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-23,Lidl,Mercearia Salgada,BATATAS FRITAS CAMPONESAS,1.0,,1.35,1.35,0.0,A
 2026-10-23,Lidl,Mercearia Doce,BARRINHAS CHOCO.IOG.MORANGO,1.0,,2.49,2.49,0.0,A
 2026-10-23,Lidl,Mercearia Doce,JELLY BEANS DOCES,1.0,,1.69,1.69,0.0,A
-2026-10-23,Lidl,Talho,COXA FRANGO EMBALAGEM FAM.,1.0,1.103,4.84,4.84,0.0,B
+2026-10-23,Lidl,Talho,COXA FRANGO,1.0,1.103,4.84,4.84,0.0,B
 2026-10-23,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
 2026-10-23,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-10-23,Lidl,Pequeno Almoco,CAFE MOIDO ENCORPADO,1.0,,2.59,2.59,0.36,A
@@ -1221,7 +1221,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-25,Lidl,Charcutaria&Queijos,Queijo Ralado Emmental,1.0,0.25,1.69,1.69,0.0,B
 2026-10-25,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-10-25,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,,0.99,0.99,0.0,B
-2026-10-25,Lidl,Laticinios/Beb. Veg.,OVOS 18 M L GALINHAS SOLO,1.0,,4.79,4.79,0.0,B
+2026-10-25,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,4.79,4.79,0.0,B
 2026-10-25,Lidl,Mercearia Salgada,PISTACIOS CALIFORNIA,1.0,,3.39,3.39,0.0,A
 2026-10-25,Lidl,Charcutaria&Queijos,QUEIJO MOZZARELLA RALADO,1.0,0.5,3.79,3.79,0.0,B
 2026-10-25,Lidl,Casa-Cozinha/Lavand,SACOS LIXO 30 L C/ATILHO,1.0,,1.75,1.75,0.0,A
@@ -1247,7 +1247,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-28,Lidl,Mercearia Salgada,MASSA FOLHADA FORMA RECTAN.,2.0,,0.99,1.98,0.0,A
 2026-10-28,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-10-28,Lidl,Padaria,CROISSANT DE MANTEIGA,3.0,,0.39,1.17,0.0,A
-2026-10-29,Lidl,Take Away,Pizza Barbecue,1.0,,2.89,2.89,0.0,A
+2026-10-29,Lidl,Take Away,PIZZA BARBECUE,1.0,,2.89,2.89,0.0,A
 2026-10-29,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
 2026-10-29,Lidl,Bens Essenciais,OLEO ALIMENTAR,1.0,1,1.79,1.79,0.0,C
 2026-10-29,Lidl,Mercearia Salgada,KETCHUP PICANTE,1.0,0.5,1.49,1.49,0.0,A
@@ -1257,7 +1257,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-30,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
 2026-10-30,Lidl,Pequeno Almoco,CAFE TORRADO GRAO DELTA PORTUGA,1.0,0.75,18.99,18.99,0.0,A
 2026-10-30,Lidl,Mercearia Doce,DOCE EXTRA MORANGO FRAMBOE,1.0,,1.99,1.99,0.0,A
-2026-10-30,Lidl,Laticinios/Beb. Veg.,OVOSM GALINHAS CRIADAS SOLO,1.0,,5.75,5.75,0.0,B
+2026-10-30,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,5.75,5.75,0.0,B
 2026-10-30,Lidl,Mercearia Doce,GOMAS ACIDAS LINGUAS MULTIC,1.0,,0.79,0.79,0.0,A
 2026-10-30,Lidl,Padaria,CROISSANT BRIOCHE,2.0,,0.59,1.18,0.0,A
 2026-10-30,Lidl,Padaria,CROISSANT BRIOCHE,2.0,,0.59,1.18,0.0,A
@@ -1265,7 +1265,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-31,Lidl,Talho,PERNINHA FRANGO,1.0,0.913,3.49,3.49,0.88,B
 2026-10-31,Lidl,Charcutaria&Queijos,BACON FATIADO FAMILIAR,1.0,,2.79,2.79,0.0,A
 2026-10-31,Lidl,Frutas e Legumes,CEBOLA,1.0,0.69,1.03,1.03,0.0,B
-2026-10-31,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,,1.99,1.99,0.0,B
+2026-10-31,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,0.25,1.99,1.99,0.0,B
 2026-10-31,Lidl,Mercearia Salgada,TORTILHAS PARA WRAPS XXL,1.0,,1.89,1.89,0.0,A
 2026-10-31,Lidl,Mercearia Salgada,MASSA FOLHADA FORMA RECTAN.,2.0,,0.99,1.98,0.0,A
 2026-10-31,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
@@ -1305,16 +1305,16 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-05,Lidl,Bens Essenciais,ACUCAR MASCAVADO,1.0,1,2.29,2.29,0.0,A
 2026-11-05,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,,0.99,0.99,0.0,B
 2026-11-05,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO FRAMBOESA,1.0,,2.35,2.35,0.0,B
-2026-11-05,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,,1.99,1.99,0.0,B
+2026-11-05,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,0.25,1.99,1.99,0.0,B
 2026-11-05,Lidl,Charcutaria&Queijos,MORTADELA FATIADA,1.0,,0.99,0.99,0.0,A
 2026-11-05,Lidl,Charcutaria&Queijos,SALAME EXTRA FATIADO,1.0,,1.39,1.39,0.0,A
 2026-11-05,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
 2026-11-05,Lidl,Mercearia Salgada,Cocktail Mix,1.0,,1.99,1.99,0.0,A
 2026-11-06,Lidl,Casa-Cozinha/Lavand,Pistola Pintura 20V se-0520618,1.0,,24.99,24.99,0.0,A
 2026-11-06,Lidl,Take Away,PIZZA PEPPERONI,2.0,,2.89,5.78,0.0,A
-2026-11-06,Lidl,Laticinios/Beb. Veg.,OVOSM GALINHAS CRIADAS SOLO,1.0,,5.75,5.75,0.0,B
-2026-11-06,Lidl,Talho,COXA FRANGO EMBALAGEM FAM.,1.0,1.125,4.94,4.94,0.0,B
-2026-11-06,Lidl,Talho,COXA FRANGO EMBALAGEM FAM.,1.0,0.987,4.33,4.33,0.0,B
+2026-11-06,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,5.75,5.75,0.0,B
+2026-11-06,Lidl,Talho,COXA FRANGO,1.0,1.125,4.94,4.94,0.0,B
+2026-11-06,Lidl,Talho,COXA FRANGO,1.0,0.987,4.33,4.33,0.0,B
 2026-11-06,Lidl,Mercearia Salgada,MAIONESE ERVAS REMOULADE,2.0,,1.89,3.78,0.0,A
 2026-11-06,Lidl,Mercearia Salgada,PRINGLES NATAS&CEBOLA 165G,1.0,,2.35,2.35,0.0,A
 2026-11-06,Lidl,Mercearia Salgada,COGUMELOS LAMINADOS 1A1ESC,2.0,,2.18,2.18,0.6,A
@@ -1335,7 +1335,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-07,Continente,Mercearia Doce,BOLACHA TUC CREAM CR ONION 100G,1.0,,1.44,1.44,0.0,C
 2026-11-07,Continente,Mercearia Doce,REBUCADOS LAGRIMAS DE NEVE CNT,1.0,,2.49,2.49,0.0,C
 2026-11-07,Continente,Soft Drinks,REF C/ GAS ZERO BAUNILHA COCACO,1.0,,1.39,1.39,0.0,C
-2026-11-07,Continente,Soft Drinks,BEB ENER.MONSTER ULTRA WHITE 50,1.0,,1.39,1.39,0.35,C
+2026-11-07,Continente,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.39,1.39,0.35,C
 2026-11-07,Continente,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,B
 2026-11-07,Continente,Higiene,PAST SENSOD SENSITIVITY 75ML,1.0,,3.96,3.96,1.33,C
 2026-11-07,Continente,Higiene,PASTA AQF WHITE REV LP 75ML,1.0,,1.98,1.98,0.67,C
@@ -1345,7 +1345,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-07,Continente,Congelados,GEL NATA CONTINENTE 1LT,2.0,,2.69,5.38,0.0,C
 2026-11-07,Continente,Laticinios/Beb. Veg.,NATA UHT  P/BAT CONTINENTE 200,6.0,,0.83,4.98,0.0,A
 2026-11-07,Continente,Laticinios/Beb. Veg.,LEIT UHT INTEIRO CNT 1L,6.0,,0.99,5.94,0.0,A
-2026-11-07,Continente,Laticinios/Beb. Veg.,MANTEIGA S/ SAL CNT 250G,4.0,,1.99,7.96,0.0,A
+2026-11-07,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,4.0,1,1.99,7.96,0.0,A
 2026-11-07,Continente,Bens Essenciais,OLEO ALIMENTAR,1.0,3,6.39,6.39,1.78,B
 2026-11-07,Continente,Bens Essenciais,MASSA MACARRAO RISCADO,1.0,0.5,0.79,0.79,0.0,A
 2026-11-07,Continente,Bens Essenciais,MASSA NINHOS C/OVOS,1.0,0.5,1.89,1.89,0.0,A
@@ -1358,8 +1358,8 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-07,Continente,Padaria,CROUTONS ALHO CONTINENTE 2X75G,2.0,,2.28,4.56,0.0,A
 2026-11-07,Continente,Vinho e Espirituosas,VB SR TAVORA PR,1.0,0.75,3.89,3.89,9.1,B
 2026-11-07,Continente,Vinho e Espirituosas,VT VIMIOSO PREMIUM R. TEJO 75CL,1.0,0.75,3.99,3.99,6.0,B
-2026-11-07,Continente,Take Away,PIZZA BARBECUE CNT 400G,2.0,,2.89,5.78,0.0,B
-2026-11-07,Continente,Take Away,PIZZA PEPPERONI CNT 410G,2.0,,2.89,5.78,0.0,B
+2026-11-07,Continente,Take Away,PIZZA BARBECUE,2.0,,2.89,5.78,0.0,B
+2026-11-07,Continente,Take Away,PIZZA PEPPERONI,2.0,,2.89,5.78,0.0,B
 2026-11-07,Continente,Casa-Cozinha/Lavand,SACO SARDINHAS,2.0,,1.5,3.0,0.0,C
 2026-11-07,Continente,Vestuario Crianca,CASACO,1.0,,25.99,25.99,0.0,C
 2026-11-08,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
@@ -1383,7 +1383,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-09,Lidl,Padaria,CROISSANT BRIOCHE,2.0,,0.59,1.18,0.0,A
 2026-11-10,Lidl,Mercearia Doce,GOMAS ACIDAS LINGUAS MULTIC,1.0,,0.79,0.79,0.0,A
 2026-11-10,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,2.0,10,1.65,3.3,0.0,C
-2026-11-10,Lidl,Take Away,Pizza Barbecue,5.0,,2.89,14.45,0.0,A
+2026-11-10,Lidl,Take Away,PIZZA BARBECUE,5.0,,2.89,14.45,0.0,A
 2026-11-10,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-11-10,Lidl,Congelados,Gelado Morango com Chocolat,1.0,,3.29,3.29,0.0,A
 2026-11-10,Lidl,Charcutaria&Queijos,BACON FATIADO FAMILIAR,1.0,,2.79,2.79,0.0,A
@@ -1415,7 +1415,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-17,Lidl,Mercearia Salgada,PRINGLES NATAS&CEBOLA 165G,1.0,,2.35,2.35,0.0,A
 2026-11-17,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-11-17,Lidl,Charcutaria&Queijos,PRESUNTO RESERVA 9M,1.0,0.918,10.0,10.0,0.0,A
-2026-11-17,Lidl,Laticinios/Beb. Veg.,OVOSM GALINHAS CRIADAS SOLO,1.0,,5.75,5.75,0.0,B
+2026-11-17,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,5.75,5.75,0.0,B
 2026-11-17,Lidl,Congelados,Gelado Morango com Chocolat,1.0,,3.29,3.29,0.0,A
 2026-11-17,Lidl,Congelados,MOCHI COCO,1.0,,2.89,2.89,0.0,A
 2026-11-17,Lidl,Padaria,PASTEL DE NATA 58GR,6.0,,0.39,2.34,0.0,A
@@ -1426,7 +1426,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-18,Lidl,Mercearia Salgada,MASSA FOLHADA FORMA RECTAN.,2.0,,0.99,1.98,0.0,A
 2026-11-18,Lidl,Mercearia Doce,GOMAS ACIDAS LINGUAS MULTIC,1.0,,0.79,0.79,0.0,A
 2026-11-20,Lidl,Soft Drinks,Coca Cola Regular,1.0,0.33,0.9,0.9,0.0,A
-2026-11-20,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.39,1.39,0.35,A
+2026-11-20,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.39,1.39,0.35,A
 2026-11-22,Continente,Mercearia Salgada,PAPRIKA FUMADA MARGAO SAQ 35G,1.0,,1.59,1.59,0.0,C
 2026-11-22,Continente,Mercearia Salgada,PIM CAYENNE MOI MARGAO SAQ 35G,1.0,,1.84,1.84,0.0,C
 2026-11-22,Continente,Soft Drinks,Coca Cola Regular,1.0,3.5,4.49,4.49,0.29,C
@@ -1438,7 +1438,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-22,Continente,Congelados,GEL COCOS CNT 2X180ML,1.0,,2.79,2.79,0.0,C
 2026-11-22,Continente,Congelados,GEL NATA CONTINENTE 1LT,3.0,,2.69,8.07,0.0,C
 2026-11-22,Continente,Laticinios/Beb. Veg.,LEIT UHT INTEIRO CNT 1L,6.0,,0.99,5.94,0.0,A
-2026-11-22,Continente,Laticinios/Beb. Veg.,MANTEIGA S/ SAL CNT 250G,2.0,,1.99,3.98,0.0,A
+2026-11-22,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,2.0,0.5,1.99,3.98,0.0,A
 2026-11-22,Continente,Bens Essenciais,ARROZ BASMATI,1.0,1,1.89,1.89,0.0,A
 2026-11-22,Continente,Talho,MINI SALSICHAS PORCO CONTINENTE,1.0,0.5,3.49,3.49,0.0,A
 2026-11-22,Continente,Talho,SALSICHAS FRESCAS CNT 500G,1.0,0.5,2.99,2.99,0.0,A
@@ -1448,8 +1448,8 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-22,Continente,Vinho e Espirituosas,VB COUTEIRO-MOR,1.0,,4.69,4.69,11.3,B
 2026-11-22,Continente,Take Away,MASSA FOLHADA RETANG. CNT 375GR,1.0,,1.35,1.35,0.0,C
 2026-11-22,Continente,Take Away,MASSA PIZZA RETANG.XXL CNT 550G,1.0,,2.49,2.49,0.0,C
-2026-11-22,Continente,Take Away,PIZZA BARBECUE CNT 400G,2.0,,2.89,5.78,0.0,B
-2026-11-22,Continente,Take Away,PIZZA PEPPERONI CNT 410G,2.0,,2.89,5.78,0.0,B
+2026-11-22,Continente,Take Away,PIZZA BARBECUE,2.0,,2.89,5.78,0.0,B
+2026-11-22,Continente,Take Away,PIZZA PEPPERONI,2.0,,2.89,5.78,0.0,B
 2026-11-22,Continente,Cultura,REGUA MAPED 50CM,1.0,,2.69,2.69,0.0,C
 2026-11-22,Continente,Cultura,X-ACTO GRANDE NOTE!,1.0,,2.49,2.49,0.0,C
 2026-11-22,Continente,Casa-Cozinha/Lavand,SACO PLAS RE CNT,1.0,,0.1,0.1,0.0,C
@@ -1469,7 +1469,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-24,Lidl,Padaria,Brioche de Leite,1.0,,0.65,0.65,0.0,A
 2026-11-23,Lidl,Mercearia Doce,GOMAS ACIDAS LINGUAS MULTIC,1.0,,0.79,0.79,0.0,A
 2026-11-23,Lidl,Padaria,Empanada Argentina Al Pasto,1.0,,0.99,0.99,0.0,A
-2026-11-25,Lidl,Soft Drinks,NECTAR LARANJA ALGARVE,1.0,,1.29,1.29,0.0,B
+2026-11-25,Lidl,Soft Drinks,NECTAR DE LARANJA,1.0,,1.29,1.29,0.0,B
 2026-11-27,Lidl,Frutas e Legumes,BANANA,1.0,1.58,1.75,1.75,0.0,B
 2026-11-27,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
 2026-11-27,Lidl,Mercearia Doce,RED VELVET,1.0,,6.99,6.99,0.0,A
@@ -1507,7 +1507,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-01,Lidl,Charcutaria&Queijos,Queijo Ralado Emmental,1.0,,1.69,1.69,0.0,B
 2026-12-01,Lidl,Charcutaria&Queijos,BACON FATIADO FAMILIAR,1.0,,2.79,2.79,0.0,A
 2026-12-01,Lidl,Charcutaria&Queijos,SALAME EXTRA FATIADO,1.0,,1.35,1.35,0.0,A
-2026-12-03,Lidl,Laticinios/Beb. Veg.,OVOSM GALINHAS CRIADAS SOLO,1.0,,5.75,5.75,0.0,B
+2026-12-03,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,5.75,5.75,0.0,B
 2026-12-03,Lidl,Bens Essenciais,ACUCAR MASCAVADO,1.0,1,2.29,2.29,0.0,A
 2026-12-03,Lidl,Peixaria,SALMAO FUMADO,1.0,0.2,5.99,5.99,0.0,A
 2026-12-03,Lidl,Congelados,MOCHI COCO,2.0,,2.89,5.78,0.0,A
@@ -1521,7 +1521,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-03,Lidl,Frutas e Legumes,BANANA,1.0,0.858,0.95,0.95,0.0,B
 2026-12-03,Lidl,Padaria,PIZZA FIAMBRE E QUEIJO,1.0,,1.59,1.59,0.0,A
 2026-12-03,Lidl,Frutas e Legumes,TOMATE CACHO,1.0,0.488,1.22,1.22,0.0,B
-2026-12-03,Lidl,Frutas e Legumes,DIOSPIROS,1.0,0.76,1.71,1.71,0.0,B
+2026-12-03,Lidl,Frutas e Legumes,DIOSPIRO,1.0,0.76,1.71,1.71,0.0,B
 2026-12-03,Continente,Take Away,SALSICHA CHURRASCO UN,2.0,,0.99,1.98,0.0,B
 2026-12-03,Continente,Take Away,ARROZ DE CENOURA,1.0,,1.01,1.01,0.0,B
 2026-12-04,Lidl,Higiene,GEL DE BANHO FRUTAL,1.0,,0.99,0.99,0.0,A
@@ -1535,11 +1535,11 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-04,Lidl,Padaria,CROISSANT BRIOCHE,2.0,,0.59,1.18,0.0,A
 2026-12-05,Lidl,Pequeno Almoco,MEL DE FLORES TOP DOWN,1.0,,3.09,3.09,0.0,B
 2026-12-05,Continente,Pequeno Almoco,INFUSAO LIPTON CAMOMILA 20PYR,1.0,,1.69,1.69,0.78,A
-2026-12-05,Continente,Frutas e Legumes,PEPINO CNT KG,1.0,0.776,1.16,1.16,0.0,A
+2026-12-05,Continente,Frutas e Legumes,PEPINO,1.0,0.776,1.16,1.16,0.0,A
 2026-12-05,Continente,Frutas e Legumes,CEBOLA,1.0,1.234,1.84,1.84,0.0,A
 2026-12-05,Continente,Frutas e Legumes,MAMAO,1.0,0.544,2.61,2.61,0.0,A
 2026-12-05,Continente,Frutas e Legumes,SALADA CAMPONESA,1.0,0.25,1.39,1.39,0.0,A
-2026-12-05,Continente,Frutas e Legumes,DIOSPIRO MADURO,1.0,0.75,2.69,2.69,0.0,A
+2026-12-05,Continente,Frutas e Legumes,DIOSPIRO,1.0,0.75,2.69,2.69,0.0,A
 2026-12-05,Continente,Casa-Mesa/Mobiliario,GARRAFA C/TP BOLA CORTICA 1.1L,1.0,,4.0,4.0,0.0,C
 2026-12-06,Lidl,Mercearia Doce,CHOCOLATE DE LEITE,6.0,0.6,0.95,5.7,0.0,A
 2026-12-06,Lidl,Mercearia Doce,CHOCOLATE BRANCO,2.0,0.2,0.95,1.9,0.0,A
@@ -1572,7 +1572,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-09,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,,0.99,0.99,0.0,A
 2026-12-09,Lidl,Mercearia Doce,BOLACHAS DE CEREAIS SAFARI,1.0,,0.99,0.99,0.0,A
 2026-12-09,Lidl,Congelados,TARTE GELADA BAUNILHA,1.0,,1.69,1.69,0.0,A
-2026-12-09,Lidl,Soft Drinks,MonsterUltraWhite SemAcucar,1.0,,1.74,1.74,0.0,A
+2026-12-09,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
 2026-12-09,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,,0.99,0.99,0.0,A
 2026-12-09,Lidl,Soft Drinks,RADLER 2 5,1.0,,0.39,0.39,0.0,A
 2026-12-10,Lidl,Talho,PREPARADO CARNE PIC MISTO,2.0,1,4.78,9.56,0.0,B
@@ -1607,13 +1607,13 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-12,Continente,Limpeza do Lar,ESF SALVA-UNHAS CONTINENTE 3UN,2.0,,0.45,0.9,0.0,C
 2026-12-12,Continente,Limpeza do Lar,PAPEL VEGETAL,1.0,,1.25,1.25,0.0,C
 2026-12-12,Continente,Laticinios/Beb. Veg.,LEITE GORDO,6.0,6,0.99,5.94,0.0,A
-2026-12-12,Continente,Laticinios/Beb. Veg.,OVOS SOLO CLASSE L CNT 2DZ,1.0,,6.35,6.35,0.0,A
+2026-12-12,Continente,Laticinios/Beb. Veg.,OVOS,1.0,,6.35,6.35,0.0,A
 2026-12-12,Continente,Bens Essenciais,MASSA HELICES MILANEZA,1.0,0.5,1.09,1.09,0.56,A
 2026-12-12,Continente,Bens Essenciais,MASSA CONCHAS MILANEZA,1.0,0.5,1.09,1.09,0.56,A
 2026-12-12,Continente,Bens Essenciais,ACUCAR MASCAVADO,1.0,1,1.89,1.89,0.0,C
 2026-12-12,Continente,Bens Essenciais,FARINHA DE TRIGO,1.0,5,3.25,3.25,0.0,A
 2026-12-12,Continente,Talho,PORCO ROJOES,1.0,0.744,3.71,3.71,0.0,A
-2026-12-12,Continente,Talho,PEITO FRANGO FAMILIAR CNT LS,1.0,1.449,9.4,9.4,0.0,A
+2026-12-12,Continente,Talho,PEITO FRANGO,1.0,1.449,9.4,9.4,0.0,A
 2026-12-12,Continente,Talho,PORCO TIRAS ENTREC. CONG. CNT,1.0,0.695,4.51,4.51,0.0,A
 2026-12-12,Continente,Talho,PORCO TIRAS ENTREC. CONG. CNT,1.0,0.745,4.84,4.84,0.0,A
 2026-12-12,Continente,Talho,COELHO INTEIRO PARTIDO LS KG,1.0,1.529,12.22,12.22,0.0,A
@@ -1622,7 +1622,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-12,Continente,Frutas e Legumes,TOMATE CHUCHA,1.0,0.742,1.62,1.62,0.0,A
 2026-12-12,Continente,Frutas e Legumes,ROMA,1.0,0.884,1.76,1.76,0.0,A
 2026-12-12,Continente,Frutas e Legumes,PIMENTO VERMELHO,1.0,1.098,3.17,3.17,0.0,A
-2026-12-12,Continente,Frutas e Legumes,SALADA CAMPONESA CNT 250GR,1.0,,1.39,1.39,0.0,A
+2026-12-12,Continente,Frutas e Legumes,SALADA CAMPONESA,1.0,0.25,1.39,1.39,0.0,A
 2026-12-12,Continente,Frutas e Legumes,SALADA GOURMET CNT EMB.175GR,1.0,,1.19,1.19,0.0,A
 2026-12-12,Continente,Padaria,CROUTONS C.AZ/ALHO/SALSA CONTIN,2.0,,0.78,1.56,0.0,A
 2026-12-12,Continente,Vinho e Espirituosas,VT 370 LEGUAS DOURO 75CL,1.0,,3.79,3.79,3.8,B
@@ -1632,7 +1632,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-12,Continente,Nao Vestuario Adulto,BOXER,1.0,,15.99,15.99,0.0,C
 2026-12-13,Lidl,Mercearia Doce,TARTE DE BRIGADEIRO,1.0,,3.79,3.79,0.0,A
 2026-12-13,Lidl,Congelados,TARTE GELADA BAUNILHA,1.0,,1.69,1.69,0.0,A
-2026-12-13,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,,1.99,1.99,0.0,B
+2026-12-13,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,0.25,1.99,1.99,0.0,B
 2026-12-13,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
 2026-12-13,Lidl,Soft Drinks,PATRONUS DE TRIGO,2.0,,0.89,1.78,0.0,A
 2026-12-13,Lidl,Soft Drinks,Coca Cola Regular,1.0,3.5,4.29,4.29,0.0,A
@@ -1641,7 +1641,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-15,Lidl,Bens Essenciais,FARINHA DE TRIGO,1.0,1,0.59,0.59,0.0,B
 2026-12-15,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-12-15,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
-2026-12-15,Lidl,Take Away,Pizza Barbecue,2.0,,2.89,5.78,0.0,A
+2026-12-15,Lidl,Take Away,PIZZA BARBECUE,2.0,,2.89,5.78,0.0,A
 2026-12-15,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,4.5,4.49,4.49,0.0,B
 2026-12-14,Lidl,Mercearia Doce,GOMAS ACIDAS LINGUAS MULTIC,1.0,,0.79,0.79,0.0,A
 2026-12-14,Lidl,Padaria,PIZZA FIAMBRE E QUEIJO,1.0,,1.59,1.59,0.0,A
@@ -1663,11 +1663,11 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-18,Continente,Soft Drinks,CERVEJA FRANZI NATURTRUB LATA 0,1.0,,1.99,1.99,0.86,C
 2026-12-18,Continente,Soft Drinks,CERV C/ALC PERONI NASTRO AZZURR,2.0,,1.59,3.18,0.8,C
 2026-12-18,Continente,Soft Drinks,REF C/GAS DR. PEPPER REG.33CL,8.0,,0.64,5.12,1.04,C
-2026-12-18,Continente,Laticinios/Beb. Veg.,MANTEIGA S/ SAL,1.0,0.25,1.99,1.99,0.0,A
+2026-12-18,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,0.25,1.99,1.99,0.0,A
 2026-12-18,Continente,Beleza,DISCOS MYLABEL 140UN,1.0,,0.89,0.89,0.0,A
 2026-12-18,Continente,Pequeno Almoco,INFUSAO LIPTON CAMOMILA 20PYR,1.0,,1.69,1.69,0.78,A
 2026-12-18,Continente,Casa-Cozinha/Lavand,SACO PLAS RE CNT,1.0,,0.1,0.1,0.0,C
-2026-12-18,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,,1.99,1.99,0.0,B
+2026-12-18,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,0.25,1.99,1.99,0.0,B
 2026-12-18,Lidl,Soft Drinks,Coca Cola Regular,1.0,1,1.49,1.49,0.0,A
 2026-12-19,Lidl,Peixaria,SALMAO FUMADO,1.0,0.2,3.59,3.59,2.4,A
 2026-12-19,Lidl,Charcutaria&Queijos,QUEIJO MOZZARELLA RALADO,1.0,0.5,3.79,3.79,0.0,B

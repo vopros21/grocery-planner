@@ -19,6 +19,7 @@ import json
 from pathlib import Path
 from datetime import datetime
 
+from aliases import apply_alias, load_aliases
 from parse_receipt import parse_receipt
 from store import add_pending_receipt
 
@@ -58,6 +59,13 @@ def process_receipt(path: Path):
     if not items:
         print("  ✗ No items extracted — skipping.")
         return
+
+    try:
+        aliases = load_aliases()
+        items = [apply_alias(i, aliases) for i in items]
+    except Exception as e:
+        # A typo in the hand-edited file must not hold up the receipt.
+        print(f"  ✗ name_aliases.json ignored: {e}")
 
     receipt_id = f"{path.stem}_{uuid.uuid4().hex[:6]}"
     store = items[0]["store"]
