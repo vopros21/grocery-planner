@@ -18,6 +18,7 @@
   "cenoura kg": {"name": "CENOURA"},
   "cenoura 1 kg": {"name": "CENOURA", "unit_kg": 1},
   "cebola nova": {"name": "CEBOLA"},
+  "cebola roxa cnt emb.500gr": {"name": "CEBOLA ROXA", "unit_kg": 0.5},
   "cebola 2 kg": {"name": "CEBOLA", "unit_kg": 2},
   "cebola cnt emb. 1,5 kg": {"name": "CEBOLA", "unit_kg": 1.5},
   "beterraba sem rama": {"name": "BETERRABA"},
