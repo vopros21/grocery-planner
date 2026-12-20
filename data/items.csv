@@ -258,7 +258,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-05,Continente,Frutas e Legumes,BETERRABA,1.0,0.352,0.6,0.6,0.0,A
 2026-07-05,Continente,Frutas e Legumes,TOMATE CNT KG,1.0,0.8,1.59,1.59,0.0,A
 2026-07-05,Continente,Frutas e Legumes,PIMENTO VERMELHO CNT KG,1.0,0.254,0.76,0.76,0.0,A
-2026-07-05,Continente,Frutas e Legumes,CEBOLA ROXA,1.0,0.156,0.62,0.62,0.0,A
+2026-07-05,Continente,Frutas e Legumes,CEBOLA ROXA,1.0,0.250,0.62,0.62,0.0,A
 2026-07-05,Continente,Frutas e Legumes,MELAO BRANCO FRAC,1.0,1.268,1.89,1.89,0.0,A
 2026-07-05,Continente,Frutas e Legumes,SALADA CAMPONESA,1.0,0.25,1.29,1.29,0.0,A
 2026-07-05,Continente,Padaria,PK POUPANCA MERENDA MISTA(AB),1.0,,3.35,3.35,0.0,C
@@ -290,7 +290,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-09,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
 2026-07-09,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
 2026-07-10,Lidl,Soft Drinks,BEBIDAS BAHAMAS,1.0,,1.49,1.49,0.0,A
-2026-07-10,Lidl,Frutas e Legumes,CEBOLA ROXA,1.0,0.543,2.16,2.16,0.0,B
+2026-07-10,Lidl,Frutas e Legumes,CEBOLA ROXA,1.0,0.870,2.16,2.16,0.0,B
 2026-07-10,Continente,Mercearia Salgada,SARDINHA EM OLEO BOM PET 84G,3.0,,1.26,3.78,1.29,A
 2026-07-10,Continente,Mercearia Salgada,SARD AZEITE BOM PETISCO 84G,1.0,,1.49,1.49,0.5,A
 2026-07-10,Continente,Soft Drinks,BEB ENERG MONSTER ULTRA STRAWBE,1.0,,1.74,1.74,0.0,C
