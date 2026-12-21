@@ -1684,3 +1684,6 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-21,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
 2026-12-20,Lidl,Take Away,PIZZA BARBECUE,1.0,0.4,2.89,2.89,0.0,A
 2026-12-20,Lidl,Charcutaria&Queijos,MORTADELA FATIADA,1.0,0.2,0.99,0.99,0.0,A
+2026-12-21,Lidl,Mercearia Salgada,BISCOITINHOS SALGADOS,1.0,,1.39,1.39,0.0,A
+2026-12-21,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,,0.99,1.98,0.0,A
+2026-12-21,Lidl,Charcutaria&Queijos,FUET EXTRA,1.0,0.175,2.19,2.19,0.0,A
