@@ -1677,3 +1677,8 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-19,Lidl,Vinho e Espirituosas,VB CATARINA REG SETUB,1.0,,4.99,4.99,0.0,C
 2026-12-19,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO NATURAL,1.0,,2.25,2.25,0.0,B
 2026-12-19,Lidl,Mercearia Salgada,BATATAS FRITAS CAMPONESAS,1.0,,1.35,1.35,0.0,A
+2026-12-21,Lidl,Frutas e Legumes,PITAYA,1.0,,2.99,2.99,0.0,B
+2026-12-21,Lidl,Padaria,DELICIA DE MACA,3.0,,0.75,2.25,0.0,A
+2026-12-21,Lidl,Congelados,TARTE GELADA NATA FAMILIAR,1.0,,2.29,2.29,0.0,A
+2026-12-21,Lidl,Mercearia Doce,Spaghetti Morango Acidos,1.0,,1.49,1.49,0.0,A
+2026-12-21,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
