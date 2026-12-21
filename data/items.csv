@@ -1682,3 +1682,5 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-21,Lidl,Congelados,TARTE GELADA NATA FAMILIAR,1.0,,2.29,2.29,0.0,A
 2026-12-21,Lidl,Mercearia Doce,Spaghetti Morango Acidos,1.0,,1.49,1.49,0.0,A
 2026-12-21,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
+2026-12-20,Lidl,Take Away,PIZZA BARBECUE,1.0,0.4,2.89,2.89,0.0,A
+2026-12-20,Lidl,Charcutaria&Queijos,MORTADELA FATIADA,1.0,0.2,0.99,0.99,0.0,A
