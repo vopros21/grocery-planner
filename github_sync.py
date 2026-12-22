@@ -1,6 +1,6 @@
 """
-github_sync.py — pushes data/items.csv and data/stockable_overrides.json to
-GitHub after every write, so the static planner (planner-static.html, hosted
+github_sync.py — pushes data/items.csv, data/stockable_overrides.json and
+data/category_overrides.json to GitHub after every write, so the static planner (planner-static.html, hosted
 on GitHub Pages) always has current data.
 
 SETUP (one-time):
@@ -8,7 +8,7 @@ SETUP (one-time):
     git init                      # if this folder isn't already a repo
     git remote add origin https://github.com/vopros21/grocery-planner.git
     git branch -M main
-    git add data/items.csv data/stockable_overrides.json
+    git add data/items.csv data/stockable_overrides.json data/category_overrides.json
     git commit -m "initial data"
     git push -u origin main
 
@@ -32,6 +32,7 @@ BASE_DIR = Path(__file__).resolve().parent
 SYNCED_PATHS = [
     "data/items.csv",
     "data/stockable_overrides.json",
+    "data/category_overrides.json",
 ]
 
 ALERT = Path.home() / "bin" / "strix-alert"
