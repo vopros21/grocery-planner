@@ -15,8 +15,10 @@ Returns a list of dicts:
 """
 
 import re
+import sys
 import pdfplumber
 from datetime import datetime
+from pathlib import Path
 
 # -------------------------------------------------------------------
 # Helpers
@@ -459,6 +461,14 @@ def extract_text_from_image(path: str) -> list[str]:
     sort left-to-right by x and join with a space. That reconstructs each
     line the way a human reads it — no regex changes needed downstream.
     """
+    if sys.platform != "darwin":
+        # On strix (Linux) there is no Vision. The Mac's forwarder reads the photo and
+        # puts the lines in inbox/.ocr/<photo name>.txt before it sends the photo.
+        sidecar = Path(path).parent / ".ocr" / (Path(path).name + ".txt")
+        if not sidecar.exists():
+            raise RuntimeError("photos can only be read on the Mac: put this one in the inbox folder there")
+        return sidecar.read_text(encoding="utf-8").splitlines()
+
     import Quartz
     import Vision
     from Foundation import NSURL
