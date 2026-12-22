@@ -131,7 +131,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-01,Lidl,,GELADO CHUPA CHUPA COLA,1.0,,3.69,3.69,0.0,A
 2026-06-26,Lidl,,PEPINOS AGRIDOCE,1.0,,1.49,1.49,0.0,A
 2026-06-26,Lidl,,BEBIDAS BAHAMAS,1.0,,1.49,1.49,0.0,A
-2026-06-26,Lidl,,SteamBrew Cerveja Artesanal,1.0,0.25,0.99,0.99,0.0,A
+2026-06-26,Lidl,,SteamBrew Cerveja Artesanal,1.0,0.5,0.99,0.99,0.0,A
 2026-06-26,Lidl,,Strongbeer,1.0,,0.99,0.99,0.0,A
 2026-06-26,Lidl,Soft Drinks,Bourbon Cola 5%,2.0,,1.49,2.98,0.0,A
 2026-06-26,Lidl,,BACON FATIADO FAMILIAR,1.0,,2.79,2.79,0.0,A
@@ -278,7 +278,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-06,Lidl,Mercearia Salgada,LAYS CHOURICO,1.0,,1.45,1.45,0.0,A
 2026-07-08,Lidl,Soft Drinks,BEBIDAS BAHAMAS,1.0,,1.49,1.49,0.0,A
 2026-07-08,Lidl,Congelados,GELADO SANDWICH,2.0,,3.19,6.38,0.0,A
-2026-07-08,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-07-08,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-07-08,Lidl,Mercearia Salgada,MAIONESE ERVAS REMOULADE,1.0,,1.89,1.89,0.0,A
 2026-07-08,Lidl,Mercearia Salgada,KETCHUP LIGHT,1.0,,1.39,1.39,0.0,A
 2026-07-08,Lidl,Charcutaria&Queijos,PRESUNTO RESERVA 9M,1.0,0.888,9.67,9.67,0.0,A
@@ -287,7 +287,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-08,Lidl,Charcutaria&Queijos,Queijo Fatiado Burguer,1.0,,1.29,1.29,0.0,B
 2026-07-09,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-07-09,Lidl,Soft Drinks,BEBIDAS BAHAMAS,1.0,,1.49,1.49,0.0,A
-2026-07-09,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-07-09,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-07-09,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
 2026-07-10,Lidl,Soft Drinks,BEBIDAS BAHAMAS,1.0,,1.49,1.49,0.0,A
 2026-07-10,Lidl,Frutas e Legumes,CEBOLA ROXA,1.0,0.870,2.16,2.16,0.0,B
@@ -306,21 +306,21 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-10,Continente,Take Away,PIZZA BARBECUE,2.0,0.8,2.89,5.78,0.0,B
 2026-07-10,Continente,Take Away,PIZZA PEPPERONI,1.0,,2.89,2.89,0.0,B
 2026-07-11,Lidl,Mercearia Salgada,PEPINOS AGRIDOCE,1.0,,1.49,1.49,0.0,A
-2026-07-11,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-07-11,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-07-11,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
 2026-07-11,Continente,Mercearia Salgada,SALSICHA HOT DOG IZIDORO FR 8UN,1.0,,3.99,3.99,3.3,C
 2026-07-11,Continente,Mercearia Salgada,MOSTARDA TOP DOWN CALVE 257G,1.0,,1.68,1.68,0.91,C
 2026-07-11,Continente,Soft Drinks,CERVEJA CORONA 0.0% 33CL,2.0,,1.49,2.98,0.36,C
 2026-07-11,Continente,Padaria,PAO HOT DOG BRIOCHE ST PIERRE 2,2.0,,2.49,4.98,1.0,C
 2026-07-12,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO NATURAL,1.0,,2.25,2.25,0.0,B
-2026-07-12,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-07-12,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-07-12,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-07-12,Lidl,Charcutaria&Queijos,MORTADELA FATIADA,1.0,0.2,0.99,0.99,0.0,A
 2026-07-12,Lidl,Charcutaria&Queijos,SALAME EXTRA FATIADO,1.0,0.15,1.39,1.39,0.0,A
 2026-07-12,Lidl,Mercearia Salgada,LONGCHIPS SNACK BAT NA1T,2.0,,1.19,2.38,0.0,A
 2026-07-14,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
 2026-07-14,Lidl,Charcutaria&Queijos,FUET EXTRA,1.0,0.175,2.19,2.19,0.0,A
-2026-07-14,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-07-14,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-07-14,Continente,Mercearia Salgada,SNACK PRINGLES BUF CHICKEN WING,1.0,,2.43,2.43,0.82,C
 2026-07-14,Continente,Soft Drinks,CERV.S/ALC T/P FREE DAMM,1.0,,4.79,4.79,0.0,A
 2026-07-14,Continente,Padaria,BAGEL BRIOCHE SESAMO 300G 4UN,1.0,,3.09,3.09,0.0,C
@@ -328,7 +328,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-15,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,
 2026-07-15,Lidl,Padaria,EMPANADA FRANGO E COGUMELOS,1.0,,3.59,3.59,0.0,
 2026-07-15,Lidl,Soft Drinks,BEBIDAS BAHAMAS,1.0,,1.49,1.49,0.0,A
-2026-07-15,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.25,0.79,0.79,0.20,A
+2026-07-15,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.5,0.79,0.79,0.20,A
 2026-07-15,Lidl,Charcutaria&Queijos,Queijo Fatiado Burguer,2.0,,1.29,2.58,0.0,B
 2026-07-15,Lidl,Charcutaria&Queijos,MORTADELA FATIADA,1.0,0.2,0.99,0.99,0.0,A
 2026-07-15,Lidl,Charcutaria&Queijos,SALAME EXTRA FATIADO,1.0,0.15,1.39,1.39,0.0,A
@@ -337,19 +337,19 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-17,Lidl,Soft Drinks,SCHWEPPES AGUA TONICA,1.0,,2.09,2.09,0.0,A
 2026-07-17,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
 2026-07-17,Lidl,Vinho e Espirituosas,ARMILAR PORTO WHITE,1.0,,4.49,4.49,0.0,A
-2026-07-17,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.25,0.79,0.79,0.2,A
+2026-07-17,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.5,0.79,0.79,0.2,A
 2026-07-17,Lidl,Congelados,DOCHI MORANGO,1.0,,3.59,3.59,0.0,A
 2026-07-17,Lidl,Soft Drinks,FANTA LARANJA +500ML GRATIS,1.0,,1.49,1.49,0.0,A
 2026-07-17,Continente,Mercearia Salgada,COGUMELOS INTEIROS CNT 185G,3.0,,1.25,3.75,0.0,C
 2026-07-18,Lidl,Mercearia Doce,Morangos com Acucar,1.0,,1.65,1.65,0.0,A
 2026-07-18,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
-2026-07-18,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.25,0.79,0.79,0.2,A
+2026-07-18,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.5,0.79,0.79,0.2,A
 2026-07-18,Lidl,Soft Drinks,Bourbon Cola 5%,2.0,,1.49,2.98,0.0,A
 2026-07-18,Lidl,Mercearia Salgada,PRINGLES NATAS&CEBOLA 165G,1.0,,2.35,2.35,0.0,A
 2026-07-19,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
 2026-07-19,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
 2026-07-19,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
-2026-07-19,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.79,1.58,0.4,A
+2026-07-19,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.79,1.58,0.4,A
 2026-07-19,Lidl,Mercearia Salgada,BATATA FRITA OND KETCHUP,1.0,,1.29,1.29,0.0,A
 2026-07-19,Lidl,Soft Drinks,HEINEKEN LATA,2.0,,1.39,2.78,0.0,A
 2026-07-22,Lidl,Congelados,GELADO SANDWICH,2.0,,3.19,6.38,0.0,A
@@ -365,7 +365,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-23,Continente,Vinho e Espirituosas,VT PEDRA CAVADA TN RES DOU,1.0,,4.49,4.49,4.5,B
 2026-07-23,Continente,Casa-Cozinha/Lavand,SACO PLAS RE CNT,1.0,,0.1,0.1,0.0,C
 2026-07-24,Lidl,Charcutaria&Queijos,FUET EXTRA,1.0,0.175,2.19,2.19,0.0,A
-2026-07-24,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,3.0,0.75,0.79,2.37,0.6,A
+2026-07-24,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,3.0,1.5,0.79,2.37,0.6,A
 2026-07-24,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-07-24,Lidl,Charcutaria&Queijos,Queijo Fatiado Burguer,1.0,,1.29,1.29,0.0,B
 2026-07-26,Lidl,Congelados,GELADO SANDWICH,2.0,,3.19,6.38,0.0,A
@@ -407,7 +407,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-29,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
 2026-07-29,Lidl,Vinho e Espirituosas,ARMILAR PORTO WHITE,1.0,,4.49,4.49,0.0,A
 2026-07-30,Lidl,Congelados,GELADO CONE DE NATA,1.0,,2.69,2.69,0.0,A
-2026-07-30,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.79,1.58,0.4,A
+2026-07-30,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.79,1.58,0.4,A
 2026-07-30,Lidl,Congelados,GELADO SANDWICH,1.0,,3.19,3.19,0.0,A
 2026-07-30,Lidl,Congelados,MOCHI COCO,1.0,,2.89,2.89,0.06,A
 2026-07-30,Lidl,Casa-Cozinha/Lavand,Picadora Multiusos 260-0496421,1.0,,9.99,9.99,0.0,A
@@ -493,7 +493,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-07,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-08-07,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
 2026-08-07,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO NATURAL,1.0,,2.25,2.25,0.0,B
-2026-08-07,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.25,0.99,0.99,0.0,A
+2026-08-07,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.5,0.99,0.99,0.0,A
 2026-08-07,Lidl,Mercearia Salgada,BATATAS FRITAS OBATZADA,1.0,,1.38,1.38,0.61,A
 2026-08-08,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-08-08,Lidl,Soft Drinks,SUMOL LARANJA,1.0,,1.29,1.29,0.0,A
@@ -638,10 +638,10 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-21,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-08-21,Lidl,Mercearia Salgada,PRINGLES NATAS&CEBOLA 165G,1.0,,2.35,2.35,0.0,A
 2026-08-21,Lidl,Soft Drinks,AGUA COM GAS,1.0,,1.69,1.69,0.0,C
-2026-08-21,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-08-21,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-08-21,Lidl,Laticinios/Beb. Veg.,IOGURTE LIQ. MORANGO,1.0,,1.55,1.55,0.0,B
 2026-08-21,Lidl,Congelados,MOCHI COCO,1.0,,2.89,2.89,0.0,A
-2026-08-23,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.25,0.99,0.99,0.0,A
+2026-08-23,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.5,0.99,0.99,0.0,A
 2026-08-23,Lidl,Soft Drinks,PATRONUS DE TRIGO,1.0,,0.79,0.79,0.1,A
 2026-08-23,Lidl,Mercearia Salgada,SNACK BATATA NATAS E CEBOLA,1.0,,1.99,1.99,0.0,A
 2026-08-23,Lidl,Soft Drinks,PATRONUS DE TRIGO,2.0,,0.79,1.58,0.2,A
@@ -804,7 +804,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-05,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-09-05,Lidl,Soft Drinks,Coca Cola Regular,1.0,3.5,4.29,4.29,0.0,A
 2026-09-07,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
-2026-09-07,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.25,0.99,0.99,0.0,A
+2026-09-07,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.5,0.99,0.99,0.0,A
 2026-09-07,Lidl,Congelados,MOCHI COCO,1.0,,2.89,2.89,0.0,A
 2026-09-07,Lidl,Charcutaria&Queijos,FUET EXTRA,1.0,0.175,2.19,2.19,0.0,A
 2026-09-08,Lidl,Mercearia Doce,Mini Drageias Laranja e Men,1.0,,0.99,0.99,0.0,A
@@ -814,7 +814,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-09,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-09-09,Lidl,Mercearia Doce,CHOCOLATE DE LEITE,1.0,0.1,0.95,0.95,0.0,A
 2026-09-09,Lidl,Soft Drinks,Strongbeer,1.0,,0.99,0.99,0.0,A
-2026-09-09,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.25,0.99,0.99,0.0,A
+2026-09-09,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.5,0.99,0.99,0.0,A
 2026-09-09,Lidl,Soft Drinks,PATRONUS DE TRIGO,1.0,,0.89,0.89,0.0,A
 2026-09-09,Lidl,Soft Drinks,Bourbon Cola 5%,3.0,,1.49,4.47,0.0,A
 2026-09-09,Lidl,Mercearia Salgada,PRINGLES NATAS&CEBOLA 165G,1.0,,2.35,2.35,0.0,A
@@ -834,7 +834,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-11,Lidl,Mercearia Salgada,Cocktail Mix,1.0,,1.99,1.99,0.0,A
 2026-09-11,Lidl,,BEBIDA ISOTONICA,1.0,,0.89,0.89,0.0,A
 2026-09-11,Lidl,,7UP REGULAR,1.0,,1.79,1.79,0.0,A
-2026-09-11,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-09-11,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-09-11,Lidl,Congelados,GELADO TRES SABORES,1.0,,3.69,3.69,0.0,A
 2026-09-11,Lidl,Soft Drinks,Bourbon Cola 5%,3.0,,1.49,4.47,0.0,A
 2026-09-11,Lidl,Laticinios/Beb. Veg.,IOG.GREGO FRUTOS SILVESTRES,1.0,,2.35,2.35,0.0,B
@@ -852,7 +852,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-12,Lidl,Mercearia Salgada,MASSA FOLHADA REDONDA,1.0,,0.95,0.95,0.0,A
 2026-09-12,Lidl,Mercearia Salgada,Cocktail Mix,1.0,,1.99,1.99,0.0,A
 2026-09-12,Lidl,Charcutaria&Queijos,QUEIJO MOZZARELLA RALADO,1.0,0.5,2.89,2.89,0.9,B
-2026-09-13,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-09-13,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-09-13,Lidl,Soft Drinks,Bourbon Cola 5%,2.0,,1.49,2.98,0.0,A
 2026-09-13,Continente,Soft Drinks,MONSTER VIKING BERRY,1.0,,1.39,1.39,0.35,C
 2026-09-13,Continente,Soft Drinks,REF C/GAS DR. PEPPER REG.33CL,1.0,,0.77,0.77,0.0,C
@@ -880,7 +880,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-14,Lidl,Soft Drinks,Bourbon Cola 5%,2.0,,1.49,2.98,0.0,A
 2026-09-14,Lidl,Charcutaria&Queijos,Linguica Normal,1.0,,1.39,1.39,0.0,A
 2026-09-14,Lidl,Soft Drinks,Coca Cola Regular,1.0,3.5,4.29,4.29,0.0,A
-2026-09-15,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.25,0.99,0.99,0.0,A
+2026-09-15,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.5,0.99,0.99,0.0,A
 2026-09-15,Lidl,Mercearia Salgada,KETCHUP PICANTE,1.0,0.5,1.49,1.49,0.0,A
 2026-09-15,Lidl,Frutas e Legumes,TOMATE REDONDO,1.0,0.43,0.94,0.94,0.0,B
 2026-09-15,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
@@ -889,12 +889,12 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-16,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
 2026-09-16,Lidl,Mercearia Salgada,BATATAS FRITAS,1.0,,1.99,1.99,0.0,A
 2026-09-16,Lidl,Soft Drinks,Bourbon Cola 5%,2.0,,1.49,2.98,0.0,A
-2026-09-16,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.25,0.99,0.99,0.0,A
+2026-09-16,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.5,0.99,0.99,0.0,A
 2026-09-16,Lidl,Mercearia Doce,CHOCOLATE DE LEITE,1.0,0.1,0.95,0.95,0.0,A
 2026-09-16,Lidl,Padaria,PIZZA FIAMBRE E QUEIJO,2.0,,1.49,2.98,0.0,A
 2026-09-18,Lidl,Congelados,CAMARAO 20/30,1.0,1.756,17.54,17.54,0.0,A
 2026-09-18,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,2.0,0.5,1.49,2.98,1.0,B
-2026-09-18,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-09-18,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-09-18,Lidl,Soft Drinks,PATRONUS DE TRIGO,1.0,,0.89,0.89,0.0,A
 2026-09-18,Continente,Soft Drinks,MONSTER ULTRA WHITE,2.0,,1.74,3.48,0.0,C
 2026-09-18,Continente,Soft Drinks,CERV C/ALC SB 1927 JAPAN 0.75L,2.0,,3.69,7.38,1.6,C
@@ -928,7 +928,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-20,Lidl,Soft Drinks,Coca Cola Zero,1.0,3.5,3.69,3.69,0.0,A
 2026-09-20,Lidl,Mercearia Doce,DRAGEIAS DE FRUTA ACIDAS,1.0,,1.59,1.59,0.0,A
 2026-09-20,Lidl,Mercearia Doce,MILKA MORANGO 100G,1.0,,1.59,1.59,0.0,A
-2026-09-21,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-09-21,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-09-21,Lidl,Soft Drinks,Bourbon Cola 5%,2.0,,1.49,2.98,0.0,A
 2026-09-21,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,5.75,5.75,0.0,B
 2026-09-21,Lidl,Charcutaria&Queijos,QUEIJO MOZZARELLA RALADO,1.0,0.5,3.79,3.79,0.0,B
@@ -940,7 +940,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-21,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
 2026-09-22,Lidl,Padaria,FOLHADO DE CARNE MISTO,1.0,,0.99,0.99,0.0,A
 2026-09-21,Lidl,Soft Drinks,Strongbeer,1.0,,0.89,0.89,0.0,
-2026-09-21,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.25,0.99,0.99,0.0,
+2026-09-21,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.5,0.99,0.99,0.0,
 2026-09-21,Lidl,Soft Drinks,Bourbon Cola 5%,2.0,,1.49,2.98,0.0,
 2026-09-21,Lidl,Padaria,PIZZA FIAMBRE E QUEIJO,2.0,,1.49,2.98,0.0,A
 2026-09-23,Lidl,Soft Drinks,Strongbeer,1.0,,0.99,0.99,0.0,A
@@ -951,7 +951,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-23,Lidl,Mercearia Salgada,Maxi Wraps,1.0,,2.99,2.99,0.0,A
 2026-09-24,Lidl,Frutas e Legumes,BATATA BRANCA PARA ASSAR,1.0,,2.59,2.59,0.0,B
 2026-09-24,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
-2026-09-24,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-09-24,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-09-24,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.39,1.39,0.35,A
 2026-09-24,Lidl,Soft Drinks,Coca Cola Regular,1.0,1,1.49,1.49,0.0,A
 2026-09-25,Lidl,Bens Essenciais,ARROZ BASMATI,1.0,1,1.89,1.89,0.0,B
@@ -971,7 +971,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-27,Lidl,Mercearia Doce,TRAVESSEIRO DE CACAU,2.0,,0.8,0.8,0.18,A
 2026-09-27,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.89,1.89,0.0,B
 2026-09-27,Lidl,Padaria,PIZZA FIAMBRE E QUEIJO,1.0,,1.49,1.49,0.0,A
-2026-09-28,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-09-28,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-09-28,Lidl,Pequeno Almoco,CAFE DELTA PORTUGAL MU 220G,1.0,,3.59,3.59,1.9,A
 2026-09-28,Lidl,Padaria,DELICIA DE MACA,2.0,,0.75,1.5,0.0,A
 2026-09-28,Lidl,Bens Essenciais,SAL GROSSO,1.0,1,0.29,0.29,0.0,B
@@ -984,7 +984,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-28,Lidl,Padaria,FOLHADO DE CARNE MISTO,1.0,,0.99,0.99,0.0,A
 2026-09-29,Lidl,Soft Drinks,Coca Cola Regular,1.0,1,1.49,1.49,0.0,A
 2026-09-29,Lidl,Soft Drinks,Coca Cola Regular,1.0,3.5,3.99,3.99,0.3,A
-2026-09-29,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-09-29,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-09-29,Lidl,Soft Drinks,Strongbeer,2.0,,0.99,1.98,0.0,A
 2026-09-29,Lidl,Soft Drinks,HEINEKEN LATA,2.0,,1.39,2.78,0.0,A
 2026-09-29,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
@@ -1099,7 +1099,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-07,Lidl,Frutas e Legumes,ALFACE FRISADA,1.0,0.382,0.76,0.76,0.0,B
 2026-10-08,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO MORANGO,1.0,,2.35,2.35,0.0,B
 2026-10-08,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO NATURAL,1.0,,1.99,1.99,0.26,B
-2026-10-08,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-10-08,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-10-08,Lidl,Laticinios/Beb. Veg.,Manteiga com Sal,1.0,,1.99,1.99,0.0,B
 2026-10-08,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,0.25,1.99,1.99,0.0,B
 2026-10-08,Lidl,Mercearia Doce,CHOCOLATE DE LEITE,2.0,0.2,0.95,1.9,0.0,A
@@ -1137,7 +1137,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-13,Lidl,Padaria,Churros com Acucar,3.0,,0.25,0.75,0.0,A
 2026-10-13,Lidl,Laticinios/Beb. Veg.,IOG.GREGO FRUTOS SILVESTRES,1.0,,2.35,2.35,0.0,B
 2026-10-13,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO NATURAL,1.0,,1.99,1.99,0.26,B
-2026-10-13,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-10-13,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-10-13,Lidl,Frutas e Legumes,LIMAO,1.0,0.512,1.27,1.27,0.0,B
 2026-10-13,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,5.75,5.75,0.0,B
 2026-10-13,Lidl,Charcutaria&Queijos,SALAME EXTRA FATIADO,1.0,0.15,1.39,1.39,0.0,A
@@ -1152,7 +1152,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-14,Lidl,Mercearia Salgada,MASSA FOLHADA REDONDA,1.0,,0.95,0.95,0.0,A
 2026-10-15,Lidl,Mercearia Doce,GOMAS ACIDAS LINGUAS MULTIC,1.0,,0.79,0.79,0.0,A
 2026-10-16,Lidl,Congelados,GELADO TRES SABORES,1.0,,3.69,3.69,0.0,A
-2026-10-16,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-10-16,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-10-16,Lidl,Charcutaria&Queijos,BACON FATIADO FAMILIAR,1.0,,2.79,2.79,0.0,A
 2026-10-16,Lidl,Mercearia Salgada,MASSA FOLHADA FORMA RECTAN.,2.0,0.55,0.99,1.98,0.0,A
 2026-10-16,Lidl,Mercearia Salgada,RUFFLES PRESUNTO,1.0,,2.19,2.19,0.0,A
@@ -1181,7 +1181,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-18,Continente,Padaria,CRUFFIN PISTACIO UN (AB),2.0,,1.1,2.2,0.0,C
 2026-10-19,Lidl,Padaria,FOLHADO DE CARNE MISTO,1.0,,0.99,0.99,0.0,A
 2026-10-19,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
-2026-10-19,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-10-19,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-10-20,Continente,Mercearia Doce,GOMAS SORTIDO BRILHO CNT 300G,1.0,,1.69,1.69,0.0,C
 2026-10-20,Continente,Mercearia Doce,GOMAS SORTIDO ACUCAR CNT 300G,1.0,,1.69,1.69,0.0,C
 2026-10-20,Continente,Mercearia Doce,REBUCADOS RECHEIO FRUTA CNT 450,1.0,,2.49,2.49,0.0,C
@@ -1199,7 +1199,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-21,Lidl,Soft Drinks,Coca Cola Regular,1.0,1,1.49,1.49,0.0,A
 2026-10-21,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
 2026-10-21,Lidl,Mercearia Salgada,MAIONESE ERVAS REMOULADE,1.0,,1.89,1.89,0.0,A
-2026-10-21,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-10-21,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-10-21,Lidl,Mercearia Salgada,KETCHUP PICANTE,1.0,0.5,1.49,1.49,0.0,A
 2026-10-21,Lidl,Laticinios/Beb. Veg.,LEITE CONDENSADO,1.0,,2.59,2.59,0.0,B
 2026-10-21,Lidl,Congelados,RISSOIS CAMARAO,1.0,,1.75,1.75,0.0,A
@@ -1211,7 +1211,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-23,Lidl,Mercearia Doce,JELLY BEANS DOCES,1.0,,1.69,1.69,0.0,A
 2026-10-23,Lidl,Talho,COXA FRANGO,1.0,1.103,4.84,4.84,0.0,B
 2026-10-23,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
-2026-10-23,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-10-23,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-10-23,Lidl,Pequeno Almoco,CAFE MOIDO ENCORPADO,1.0,,2.59,2.59,0.36,A
 2026-10-23,Lidl,Limpeza do Lar,DETERGENTE LIQUIDO MARSELHA,1.0,,3.89,3.89,0.46,A
 2026-10-23,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
@@ -1219,7 +1219,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-25,Lidl,Charcutaria&Queijos,BACON FATIADO FAMILIAR,1.0,,2.79,2.79,0.0,A
 2026-10-25,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,3,3.55,3.55,0.0,B
 2026-10-25,Lidl,Charcutaria&Queijos,Queijo Ralado Emmental,1.0,0.25,1.69,1.69,0.0,B
-2026-10-25,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-10-25,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-10-25,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,,0.99,0.99,0.0,B
 2026-10-25,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,4.79,4.79,0.0,B
 2026-10-25,Lidl,Mercearia Salgada,PISTACIOS CALIFORNIA,1.0,,3.39,3.39,0.0,A
@@ -1232,12 +1232,12 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-26,Lidl,Soft Drinks,Coca Cola Regular,1.0,1,1.49,1.49,0.0,A
 2026-10-26,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
 2026-10-26,Lidl,Mercearia Salgada,PRINGLES NATAS&CEBOLA 165G,1.0,,2.25,2.25,0.1,A
-2026-10-26,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.25,0.99,0.99,0.0,A
+2026-10-26,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.5,0.99,0.99,0.0,A
 2026-10-26,Lidl,Mercearia Salgada,MASSA FOLHADA FORMA RECTAN.,1.0,0.275,0.99,0.99,0.0,A
 2026-10-26,Lidl,Charcutaria&Queijos,BACON FATIADO FAMILIAR,1.0,,2.79,2.79,0.0,A
 2026-10-26,Lidl,Mercearia Doce,JELLY BEANS DOCES,1.0,,1.69,1.69,0.0,A
 2026-10-27,Lidl,Soft Drinks,Coca Cola Regular,1.0,1,1.49,1.49,0.0,A
-2026-10-27,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-10-27,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-10-27,Lidl,Frutas e Legumes,BANANA,1.0,1.028,1.14,1.14,0.0,B
 2026-10-27,Lidl,Laticinios/Beb. Veg.,LEITE COM CHOCOLATE GARRAFA,1.0,,1.45,1.45,0.0,B
 2026-10-27,Lidl,Mercearia Doce,MILKA AVELAS,1.0,,1.59,1.59,0.0,A
@@ -1245,7 +1245,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-28,Lidl,Mercearia Salgada,Cocktail Mix,1.0,,1.99,1.99,0.0,A
 2026-10-28,Lidl,Peixaria,SALMAO FUMADO,1.0,0.2,5.99,5.99,0.0,A
 2026-10-28,Lidl,Mercearia Salgada,MASSA FOLHADA FORMA RECTAN.,2.0,0.55,0.99,1.98,0.0,A
-2026-10-28,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-10-28,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-10-28,Lidl,Padaria,CROISSANT DE MANTEIGA,3.0,,0.39,1.17,0.0,A
 2026-10-29,Lidl,Take Away,PIZZA BARBECUE,1.0,0.4,2.89,2.89,0.0,A
 2026-10-29,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
@@ -1362,7 +1362,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-07,Continente,Take Away,PIZZA PEPPERONI,2.0,,2.89,5.78,0.0,B
 2026-11-07,Continente,Casa-Cozinha/Lavand,SACO SARDINHAS,2.0,,1.5,3.0,0.0,C
 2026-11-07,Continente,Vestuario Crianca,CASACO,1.0,,25.99,25.99,0.0,C
-2026-11-08,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-11-08,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-11-08,Lidl,Congelados,GELADO CRISP N CAKE,1.0,,2.55,2.55,0.0,A
 2026-11-08,Lidl,Congelados,MOCHI COCO,1.0,,2.89,2.89,0.0,A
 2026-11-08,Lidl,Laticinios/Beb. Veg.,IOGURTE LIQ. MORANGO,1.0,,1.55,1.55,0.0,B
@@ -1375,7 +1375,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-08,Lidl,Mercearia Salgada,BATATAS FRITAS CAMPONESAS,1.0,,1.35,1.35,0.0,A
 2026-11-09,Lidl,Frutas e Legumes,CEBOLA,1.0,1.604,2.39,2.39,0.0,B
 2026-11-09,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
-2026-11-09,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-11-09,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-11-09,Lidl,Pequeno Almoco,NUTELLA CREME AVELAS,1.0,,3.29,3.29,1.2,A
 2026-11-09,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,4.5,4.49,4.49,0.0,B
 2026-11-09,Lidl,Frutas e Legumes,ALHO SECO NACIONAL,1.0,0.288,1.44,1.44,0.49,B
@@ -1384,7 +1384,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-10,Lidl,Mercearia Doce,GOMAS ACIDAS LINGUAS MULTIC,1.0,,0.79,0.79,0.0,A
 2026-11-10,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,2.0,10,1.65,3.3,0.0,C
 2026-11-10,Lidl,Take Away,PIZZA BARBECUE,5.0,2,2.89,14.45,0.0,A
-2026-11-10,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-11-10,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-11-10,Lidl,Congelados,Gelado Morango com Chocolat,1.0,,3.29,3.29,0.0,A
 2026-11-10,Lidl,Charcutaria&Queijos,BACON FATIADO FAMILIAR,1.0,,2.79,2.79,0.0,A
 2026-11-10,Lidl,Charcutaria&Queijos,SALAME EXTRA FATIADO,1.0,0.15,1.39,1.39,0.0,A
@@ -1395,7 +1395,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-13,Lidl,Laticinios/Beb. Veg.,LEITE CONDENSADO,2.0,,2.59,5.18,0.0,B
 2026-11-13,Lidl,Talho,Frango Partido,1.0,1.721,6.18,6.18,0.0,B
 2026-11-13,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO NATURAL,1.0,,2.25,2.25,0.0,B
-2026-11-13,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-11-13,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-11-13,Lidl,Mercearia Salgada,Maxi Wraps,1.0,,2.99,2.99,0.0,A
 2026-11-13,Lidl,Charcutaria&Queijos,FUET EXTRA,1.0,0.175,2.19,2.19,0.0,A
 2026-11-13,Lidl,Congelados,GELADO CRISP N CAKE,1.0,,2.55,2.55,0.0,A
@@ -1407,13 +1407,13 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-15,Lidl,Soft Drinks,Coca Cola Regular,1.0,3.5,4.29,4.29,0.0,A
 2026-11-15,Lidl,Padaria,FOLHADO DE CARNE MISTO,2.0,,0.99,1.98,0.0,A
 2026-11-15,Lidl,Casa-Cozinha/Lavand,Pyrex Daily Forma Bolo-0522773,1.0,,6.99,6.99,0.0,A
-2026-11-15,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-11-15,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-11-15,Lidl,Charcutaria&Queijos,QUEIJO EMMENTAL,1.0,,3.39,3.39,0.0,B
 2026-11-15,Lidl,Frutas e Legumes,BANANA,1.0,1.34,1.49,1.49,0.0,B
 2026-11-15,Lidl,Mercearia Salgada,RUFFLES PRESUNTO,1.0,,1.99,1.99,0.0,A
 2026-11-17,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
 2026-11-17,Lidl,Mercearia Salgada,PRINGLES NATAS&CEBOLA 165G,1.0,,2.35,2.35,0.0,A
-2026-11-17,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-11-17,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-11-17,Lidl,Charcutaria&Queijos,PRESUNTO RESERVA 9M,1.0,0.918,10.0,10.0,0.0,A
 2026-11-17,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,5.75,5.75,0.0,B
 2026-11-17,Lidl,Congelados,Gelado Morango com Chocolat,1.0,,3.29,3.29,0.0,A
@@ -1421,7 +1421,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-17,Lidl,Padaria,PASTEL DE NATA 58GR,6.0,,0.39,2.34,0.0,A
 2026-11-18,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
 2026-11-18,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
-2026-11-18,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-11-18,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-11-18,Lidl,Mercearia Salgada,KETCHUP PICANTE,1.0,0.5,1.49,1.49,0.0,A
 2026-11-18,Lidl,Mercearia Salgada,MASSA FOLHADA FORMA RECTAN.,2.0,0.55,0.99,1.98,0.0,A
 2026-11-18,Lidl,Mercearia Doce,GOMAS ACIDAS LINGUAS MULTIC,1.0,,0.79,0.79,0.0,A
@@ -1462,7 +1462,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-23,Lidl,Mercearia Doce,PASTILHAS ELAST. MELAO,1.0,,1.99,1.99,0.0,A
 2026-11-23,Lidl,Mercearia Doce,PASTILHAS ELAST. SPEARMINT,1.0,,1.99,1.99,0.0,A
 2026-11-23,Lidl,Soft Drinks,Coca Cola Regular,2.0,0.66,0.9,1.8,0.0,A
-2026-11-25,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-11-25,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-11-25,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
 2026-11-24,Lidl,Soft Drinks,Coca Cola Zero,1.0,0.33,0.9,0.9,0.0,A
 2026-11-24,Lidl,Soft Drinks,Coca Cola Regular,1.0,0.33,0.9,0.9,0.0,A
@@ -1487,7 +1487,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-29,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
 2026-11-29,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
 2026-11-29,Lidl,Soft Drinks,Coca Cola Regular,1.0,1,1.49,1.49,0.0,A
-2026-11-29,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-11-29,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-11-29,Lidl,Frutas e Legumes,CENOURA,1.0,2,1.89,1.89,0.0,B
 2026-11-29,Lidl,Frutas e Legumes,MACA GALA,1.0,0.812,1.62,1.62,0.0,B
 2026-11-29,Lidl,Frutas e Legumes,LIMAO,1.0,0.33,0.82,0.82,0.0,B
@@ -1499,7 +1499,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-30,Lidl,Charcutaria&Queijos,FUET EXTRA,1.0,0.175,2.19,2.19,0.0,A
 2026-11-30,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
 2026-11-30,Lidl,Laticinios/Beb. Veg.,Iogurte Liquido Sabores Bol,1.0,,1.28,1.28,0.0,B
-2026-11-30,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-11-30,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-11-30,Lidl,Mercearia Salgada,BATATAS FRITAS MEL MOSTARDA,1.0,,1.49,1.49,0.0,A
 2026-12-01,Lidl,Mercearia Salgada,PEPINOS AGRIDOCE,2.0,,1.49,2.98,0.0,A
 2026-12-01,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
@@ -1554,7 +1554,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-08,Lidl,Congelados,CAMARAO 20/30,1.0,2.244,20.17,20.17,0.0,A
 2026-12-08,Lidl,Congelados,CAMARAO 20/30,1.0,2.118,19.04,19.04,0.0,A
 2026-12-08,Lidl,Charcutaria&Queijos,FIAMBRE PERNA FORNO LENHA,1.0,,1.89,1.89,0.0,A
-2026-12-08,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-12-08,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-12-08,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO NATURAL,1.0,,2.25,2.25,0.0,B
 2026-12-08,Lidl,Congelados,Gelado Double Limonada,1.0,,2.99,2.99,0.0,A
 2026-12-08,Lidl,Congelados,MOCHI COCO,1.0,,2.89,2.89,0.0,A
@@ -1569,16 +1569,16 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-07,Lidl,Soft Drinks,Coca Cola Regular,1.0,0.33,0.9,0.9,0.0,A
 2026-12-07,Lidl,Padaria,CROISSANT BRIOCHE,2.0,,0.59,1.18,0.0,A
 2026-12-09,Lidl,Talho,PREPARADO CARNE PIC MISTO,2.0,1,4.78,9.56,0.0,B
-2026-12-09,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.25,0.99,0.99,0.0,A
+2026-12-09,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.5,0.99,0.99,0.0,A
 2026-12-09,Lidl,Mercearia Doce,BOLACHAS DE CEREAIS SAFARI,1.0,,0.99,0.99,0.0,A
 2026-12-09,Lidl,Congelados,TARTE GELADA BAUNILHA,1.0,,1.69,1.69,0.0,A
 2026-12-09,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,,1.74,1.74,0.0,A
-2026-12-09,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.25,0.99,0.99,0.0,A
+2026-12-09,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.5,0.99,0.99,0.0,A
 2026-12-09,Lidl,Soft Drinks,RADLER 2 5,1.0,,0.39,0.39,0.0,A
 2026-12-10,Lidl,Talho,PREPARADO CARNE PIC MISTO,2.0,1,4.78,9.56,0.0,B
 2026-12-10,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,6.0,,0.99,5.94,0.0,B
 2026-12-10,Lidl,Mercearia Salgada,KETCHUP PICANTE,1.0,0.5,1.49,1.49,0.0,A
-2026-12-10,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-12-10,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-12-10,Lidl,Charcutaria&Queijos,MORTADELA FATIADA,1.0,0.2,0.99,0.99,0.0,A
 2026-12-10,Lidl,Mercearia Salgada,Maxi Wraps,1.0,,2.99,2.99,0.0,A
 2026-12-12,Lidl,Pequeno Almoco,Nestle Kitkat Cereais,1.0,,2.94,2.94,0.0,A
@@ -1639,7 +1639,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-15,Lidl,Charcutaria&Queijos,QUEIJO MOZZARELLA RALADO,1.0,0.5,3.79,3.79,0.0,B
 2026-12-15,Lidl,Peixaria,SALMAO FUMADO,1.0,0.2,5.99,5.99,0.0,A
 2026-12-15,Lidl,Bens Essenciais,FARINHA DE TRIGO,1.0,1,0.59,0.59,0.0,B
-2026-12-15,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-12-15,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-12-15,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
 2026-12-15,Lidl,Take Away,PIZZA BARBECUE,2.0,0.8,2.89,5.78,0.0,A
 2026-12-15,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,4.5,4.49,4.49,0.0,B
@@ -1651,7 +1651,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-16,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
 2026-12-17,Lidl,Frutas e Legumes,PEPINO,1.0,0.776,1.44,1.44,0.0,B
 2026-12-17,Lidl,Soft Drinks,Cerveja de trigo 5%,1.0,,0.79,0.79,0.0,A
-2026-12-17,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.25,0.99,0.99,0.0,A
+2026-12-17,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.5,0.99,0.99,0.0,A
 2026-12-17,Continente,Soft Drinks,MONSTER VIKING BERRY,1.0,,1.74,1.74,0.0,C
 2026-12-17,Continente,Soft Drinks,REF C/GAS DR. PEPPER REG.33CL,2.0,,0.64,1.28,0.26,C
 2026-12-17,Continente,Vinho e Espirituosas,RTD COCKTAIL BEEFEA PINK & TONI,1.0,,2.99,2.99,0.0,C
@@ -1673,7 +1673,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-19,Lidl,Charcutaria&Queijos,QUEIJO MOZZARELLA RALADO,1.0,0.5,3.79,3.79,0.0,B
 2026-12-19,Lidl,Mercearia Salgada,ESPECIARIAS SALADA,1.0,,1.49,1.49,0.0,A
 2026-12-19,Lidl,Frutas e Legumes,BANANA,1.0,1.346,1.49,1.49,0.0,B
-2026-12-19,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-12-19,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-12-19,Lidl,Vinho e Espirituosas,VB CATARINA REG SETUB,1.0,,4.99,4.99,0.0,C
 2026-12-19,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO NATURAL,1.0,,2.25,2.25,0.0,B
 2026-12-19,Lidl,Mercearia Salgada,BATATAS FRITAS CAMPONESAS,1.0,,1.35,1.35,0.0,A
@@ -1685,7 +1685,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-20,Lidl,Take Away,PIZZA BARBECUE,1.0,0.4,2.89,2.89,0.0,A
 2026-12-20,Lidl,Charcutaria&Queijos,MORTADELA FATIADA,1.0,0.2,0.99,0.99,0.0,A
 2026-12-21,Lidl,Mercearia Salgada,BISCOITINHOS SALGADOS,1.0,,1.39,1.39,0.0,A
-2026-12-21,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-12-21,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-12-21,Lidl,Charcutaria&Queijos,FUET EXTRA,1.0,0.175,2.19,2.19,0.0,A
 2026-12-22,Lidl,Mercearia Salgada,MASSA FOLHADA FORMA RECTAN.,2.0,0.55,0.99,1.98,0.0,A
 2026-12-22,Lidl,Frutas e Legumes,DIOSPIRO,1.0,0.826,1.86,1.86,0.0,B
@@ -1693,5 +1693,5 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-22,Lidl,Frutas e Legumes,MARMELOS,1.0,0.59,1.06,1.06,0.0,B
 2026-12-22,Lidl,Frutas e Legumes,LIMAO,1.0,0.524,1.3,1.3,0.0,B
 2026-12-22,Lidl,Charcutaria&Queijos,PATE COM CEBOLA CARAMELIZAD,1.0,0.125,1.79,1.79,0.0,A
-2026-12-22,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,0.5,0.99,1.98,0.0,A
+2026-12-22,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-12-22,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
