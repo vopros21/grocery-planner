@@ -36,6 +36,9 @@ cd grocer
 2. Watcher detects it, parses it, moves it to `processed/`
 3. Open **http://localhost:5000** in your browser
 4. Review the items — fill in **weight (kg)** for meat/fish/produce sold by weight
+   - The weight is for the whole line (2 packs of 275 g = 0.55). Once you have saved it for a product, it is
+     prefilled next time from the history and the price (`weights.py`). *≈ from €/kg, check* marks an estimate
+     for goods sold by weight.
 5. Click **Confirm & Save** → items appended to `data/items.csv`
 
 ## CSV columns

@@ -22,6 +22,7 @@ from analysis import (
     save_category_overrides,
     get_known_categories,
 )
+from weights import build_history, suggest_weight
 
 app = Flask(__name__)
 # Re-read templates when they change on disk. With debug=False Flask caches
@@ -83,6 +84,8 @@ HTML = """
           border-radius: 4px; padding: 2px 6px; white-space: nowrap; }
   .discount { color: #30d158; font-size: 12px; }
 
+  .weight-hint { font-size: 11px; color: #6e6e73; white-space: nowrap; }
+  .weight-hint.loose { color: #b25000; }
   .edit-field { border: 1px solid transparent; background: transparent;
                 border-radius: 6px; padding: 4px 6px; font-size: 14px;
                 font-family: inherit; color: inherit; width: 100%; }
@@ -169,7 +172,7 @@ HTML = """
 
   <form method="POST" action="/confirm/{{ rid }}" class="receipt-form" data-rid="{{ rid }}">
     <input type="hidden" name="row_indices" value="">
-    <table data-next-idx="{{ items|length }}">
+    <table data-next-idx="{{ items|length }}" data-store="{{ meta.store }}">
       <thead>
         <tr>
           <th>#</th>
@@ -184,7 +187,9 @@ HTML = """
       </thead>
       <tbody>
         {% for item in items %}
-        <tr class="item-row {% if item.needs_weight %}needs-weight{% endif %}" data-idx="{{ loop.index0 }}">
+        <tr class="item-row {% if item.needs_weight %}needs-weight{% endif %}" data-idx="{{ loop.index0 }}"
+            data-store="{{ meta.store }}" data-discount="{{ item.discount or 0 }}"
+            data-needs-weight="{{ 1 if item.needs_weight else '' }}">
           <td style="color:#6e6e73;font-size:12px">{{ loop.index }}</td>
           <td class="name-cell">
             <input type="text" class="edit-field" name="name_{{ loop.index0 }}"
@@ -214,9 +219,13 @@ HTML = """
           </td>
           <td>
             <input type="number" step="0.001" min="0" class="edit-field" name="weight_{{ loop.index0 }}"
-                   value="{{ item.weight_kg }}" placeholder="0.000"
-                   data-default-readonly="{{ 'false' if item.needs_weight else 'true' }}"
-                   {% if not item.needs_weight %}readonly{% endif %}>
+                   value="{{ item.weight_guess.weight_kg if item.weight_guess else item.weight_kg }}" placeholder="0.000"
+                   {% if item.weight_guess %}data-auto="1"{% endif %}
+                   data-default-readonly="{{ 'false' if item.needs_weight or item.weight_guess else 'true' }}"
+                   {% if not (item.needs_weight or item.weight_guess) %}readonly{% endif %}>
+            <div class="weight-hint {{ item.weight_guess.kind if item.weight_guess }}">
+              {%- if item.weight_guess %}{{ '≈ from €/kg, check' if item.weight_guess.kind == 'loose' else 'from history' }}{% endif -%}
+            </div>
           </td>
           <td class="row-actions">
             <button type="button" class="icon-btn edit-btn" onclick="toggleEdit(this)">✎</button>
@@ -253,6 +262,40 @@ function recalcTotal(el) {
   totalField.value = (qty * unit).toFixed(2);
 }
 
+// Weight from history. Only fills a field that is blank or that we filled;
+// once you type in it (or clear it), it is yours.
+async function refreshWeight(row) {
+  const field = name => row.querySelector(`input[name^="${name}_"]`);
+  const weight = field('weight');
+  if (weight.dataset.touched || (weight.value && !weight.dataset.auto)) return;
+  const seq = row.dataset.seq = String(Number(row.dataset.seq || 0) + 1);
+  const resp = await fetch('/api/weight?' + new URLSearchParams({
+    name: field('name').value, qty: field('qty').value, total_price: field('total_price').value,
+    discount: row.dataset.discount || 0, store: row.dataset.store || '',
+    needs_weight: row.dataset.needsWeight || '',
+  }));
+  if (!resp.ok) return;
+  const guess = await resp.json();
+  // A newer edit was made, or the weight was typed, while we waited.
+  if (row.dataset.seq !== seq || weight.dataset.touched) return;
+  weight.value = guess ? guess.weight_kg : '';
+  if (guess) weight.dataset.auto = '1'; else delete weight.dataset.auto;
+  const hint = row.querySelector('.weight-hint');
+  hint.className = 'weight-hint ' + (guess ? guess.kind : '');
+  hint.textContent = !guess ? '' : guess.kind === 'loose' ? '≈ from €/kg, check' : 'from history';
+}
+
+document.addEventListener('input', e => {
+  if (!e.target.matches('input[name^="weight_"]')) return;
+  e.target.dataset.touched = '1';
+  e.target.closest('tr').querySelector('.weight-hint').textContent = '';
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('.item-row input:not([name^="weight_"]):not([name^="category_"])')) {
+    refreshWeight(e.target.closest('tr'));
+  }
+});
+
 function toggleEdit(btn) {
   const row = btn.closest('tr');
   const editing = row.classList.toggle('editing');
@@ -276,6 +319,7 @@ function addManualRow(table) {
   const tr = document.createElement('tr');
   tr.className = 'item-row manual-row';
   tr.dataset.idx = nextIdx;
+  tr.dataset.store = table.dataset.store;
   tr.innerHTML = `
     <td style="color:#6e6e73;font-size:12px">+</td>
     <td class="name-cell"><input type="text" class="edit-field" name="name_${nextIdx}" placeholder="Product name"></td>
@@ -283,7 +327,7 @@ function addManualRow(table) {
     <td style="text-align:center"><input type="number" step="0.01" class="edit-field" name="qty_${nextIdx}" value="1" oninput="recalcTotal(this)"></td>
     <td class="price-cell"><input type="number" step="0.01" class="edit-field" name="unit_price_${nextIdx}" placeholder="0.00" oninput="recalcTotal(this)"></td>
     <td class="price-cell"><input type="number" step="0.01" class="edit-field" name="total_price_${nextIdx}" placeholder="0.00"></td>
-    <td><input type="number" step="0.001" min="0" class="edit-field" name="weight_${nextIdx}" placeholder="0.000"></td>
+    <td><input type="number" step="0.001" min="0" class="edit-field" name="weight_${nextIdx}" placeholder="0.000"><div class="weight-hint"></div></td>
     <td class="row-actions"><button type="button" class="icon-btn del" onclick="removeRow(this)">✕</button></td>
   `;
   table.querySelector('tbody').appendChild(tr);
@@ -330,6 +374,8 @@ setInterval(() => {
 def index():
     receipts = load_pending()
     category_overrides = load_category_overrides()
+    history = load_items()
+    weight_history = build_history(history)
 
     # Pre-fill a category guess for any item that arrived with a blank
     # category (always Lidl) if we've already categorized this same
@@ -340,12 +386,24 @@ def index():
                 item["suggested_category"] = category_overrides.get(
                     normalize_name(item.get("name", "")), ""
                 )
+            # Same for a weight the receipt didn't print (see weights.py).
+            if item.get("weight_kg") in ("", None):
+                item["weight_kg"] = ""
+                item["weight_guess"] = suggest_weight(
+                    {**item, "store": receipt["meta"].get("store")}, weight_history
+                )
 
-    known_categories = get_known_categories(load_items(), category_overrides)
+    known_categories = get_known_categories(history, category_overrides)
     return render_template_string(
         HTML, receipts=receipts, known_categories=known_categories,
         today=date.today().isoformat(),
     )
+
+
+@app.route("/api/weight")
+def weight_guess():
+    """Weight for a line being typed or edited in the review table, or null."""
+    return jsonify(suggest_weight(request.args.to_dict(), build_history(load_items())))
 
 
 @app.route("/manual/new", methods=["POST"])
