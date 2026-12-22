@@ -17,10 +17,13 @@ easiest is an SSH remote or a stored credential helper, since confirm_receipt()
 and toggle_stockable() call this synchronously and can't prompt for a password.
 
 Failures here are swallowed (logged, not raised) — a GitHub push failing
-should never break a receipt confirmation or an override toggle on your Mac.
+should never break a receipt confirmation or an override toggle. Each one also
+sends a Telegram message through ~/bin/strix-alert, where that script exists.
 """
 
+import os
 import subprocess
+import threading
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -30,6 +33,27 @@ SYNCED_PATHS = [
     "data/items.csv",
     "data/stockable_overrides.json",
 ]
+
+ALERT = Path.home() / "bin" / "strix-alert"
+NETWORK_TIMEOUT = 60  # seconds for a pull or push: a hanging one counts as failed
+
+
+def _send_alert(text: str):
+    try:
+        subprocess.run([str(ALERT), text], check=True, capture_output=True, text=True, timeout=60)
+    except Exception as e:
+        print(f"[github_sync] alert not sent: {type(e).__name__}")
+
+
+def _failed(what: str, detail: str) -> bool:
+    """Log a failure and send it to Telegram, in the background so the web UI doesn't wait."""
+    detail = (detail or "").strip()
+    print(f"[github_sync] {what}: {detail}")
+    if ALERT.exists():
+        text = (f"❌ Grocer: {what}. The data is saved here, but the public planner is out of date. "
+                f"The next successful push sends it too.\n{detail[-300:]}")
+        threading.Thread(target=_send_alert, args=(text,)).start()
+    return False
 
 
 def push_to_github(commit_message: str = "update grocer data") -> bool:
@@ -49,10 +73,12 @@ def push_to_github(commit_message: str = "update grocer data") -> bool:
         commit = subprocess.run(
             ["git", "commit", "-m", commit_message],
             cwd=BASE_DIR, capture_output=True, text=True,
+            env={**os.environ, "LC_ALL": "C"},  # its answer is read below, so in English
         )
         # Non-zero exit here usually just means "nothing to commit" — not a real error.
-        if commit.returncode != 0 and "nothing to commit" not in (commit.stdout + commit.stderr).lower():
-            print(f"[github_sync] commit warning: {commit.stderr.strip()}")
+        said = (commit.stdout + commit.stderr).lower()
+        if commit.returncode != 0 and "nothing to commit" not in said and "no changes added to commit" not in said:
+            return _failed("commit failed", commit.stderr or commit.stdout)
 
         # Reconcile with remote first — e.g. if index.html was edited via the
         # GitHub web UI since our last push, a plain `git push` would be
@@ -60,22 +86,19 @@ def push_to_github(commit_message: str = "update grocer data") -> bool:
         # local changes that aren't part of SYNCED_PATHS.
         pull = subprocess.run(
             ["git", "pull", "--no-rebase", "--no-edit", "--autostash"],
-            cwd=BASE_DIR, capture_output=True, text=True,
+            cwd=BASE_DIR, capture_output=True, text=True, timeout=NETWORK_TIMEOUT,
         )
         if pull.returncode != 0:
-            print(f"[github_sync] pull failed (possible merge conflict, resolve manually): {pull.stderr.strip()}")
-            return False
+            return _failed("pull failed (possible merge conflict, resolve manually)", pull.stderr or pull.stdout)
 
         push = subprocess.run(
             ["git", "push"],
-            cwd=BASE_DIR, capture_output=True, text=True,
+            cwd=BASE_DIR, capture_output=True, text=True, timeout=NETWORK_TIMEOUT,
         )
         if push.returncode != 0:
-            print(f"[github_sync] push failed: {push.stderr.strip()}")
-            return False
+            return _failed("push failed", push.stderr)
 
         return True
 
     except Exception as e:
-        print(f"[github_sync] sync error: {e}")
-        return False
+        return _failed("sync error", getattr(e, "stderr", None) or str(e))
