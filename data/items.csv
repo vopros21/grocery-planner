@@ -1695,3 +1695,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-22,Lidl,Charcutaria&Queijos,PATE COM CEBOLA CARAMELIZAD,1.0,0.125,1.79,1.79,0.0,A
 2026-12-22,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-12-22,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
+2026-12-23,Lidl,Laticinios/Beb. Veg.,LEITE COM CHOCOLATE,1.0,1.2,1.75,1.75,0.0,B
+2026-12-23,Lidl,Mercearia Doce,NEO BOLACHA CACAU CREME,1.0,0.44,1.95,1.95,0.0,A
+2026-12-23,Lidl,Mercearia Salgada,RAMEN NOODLES VACA,1.0,,0.85,0.85,0.0,A
+2026-12-23,Lidl,Mercearia Doce,CHUPA CHUPA CHOC LEITE/BRAN,1.0,,1.99,1.99,0.0,A
