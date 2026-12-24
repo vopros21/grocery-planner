@@ -1714,3 +1714,17 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-24,Continente,Frutas e Legumes,ALFACE FRISADA,1.0,0.284,0.65,0.65,0.0,A
 2026-12-24,Continente,Vinho e Espirituosas,VB PASSA PEQUEN,1.0,0.75,9.49,9.49,6.41,B
 2026-12-24,Continente,Cultura,LAB. DE MECANICA-ULTIMATE RACER,1.0,,29.99,29.99,0.0,C
+2026-12-24,Lidl,Bens Essenciais,AZEITE VE CLASSICO PT,1.0,0.75,3.65,3.65,0.0,B
+2026-12-24,Lidl,Mercearia Doce,RED VELVET,1.0,0.6,6.99,6.99,0.0,A
+2026-12-24,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,5.75,5.75,0.0,B
+2026-12-24,Lidl,Soft Drinks,COMPAL FAMILIA FRUTAS POMAR,1.0,1,1.09,1.09,0.0,B
+2026-12-24,Lidl,Soft Drinks,SCHWEPPES AGUA TONICA,1.0,1,2.15,2.15,0.0,A
+2026-12-24,Lidl,Congelados,BATATAS RUSTICAS,1.0,0.75,1.69,1.69,0.0,A
+2026-12-24,Lidl,Talho,PREPARADO CARNE PIC MISTO,1.0,1,8.99,8.99,0.0,B
+2026-12-24,Lidl,Vinho e Espirituosas,ARMILAR PORTO WHITE,1.0,0.75,4.49,4.49,0.0,A
+2026-12-24,Lidl,Laticinios/Beb. Veg.,Manteiga com Sal,1.0,0.25,1.89,1.89,0.0,B
+2026-12-24,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,2.0,0.5,1.99,3.98,0.0,B
+2026-12-24,Lidl,Mercearia Salgada,Maxi Wraps,1.0,0.8,2.99,2.99,0.0,A
+2026-12-24,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
+2026-12-24,Lidl,Charcutaria&Queijos,FUET EXTRA,1.0,0.175,2.19,2.19,0.0,A
+2026-12-24,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,4.5,4.49,4.49,0.0,B
