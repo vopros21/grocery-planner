@@ -1702,3 +1702,15 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-24,Lidl,Frutas e Legumes,CEBOLA,1.0,1.322,2.1,2.1,0.0,B
 2026-12-24,Lidl,Soft Drinks,MONSTER ULTRA WHITE,1.0,0.5,1.39,1.39,0.0,A
 2026-12-24,Lidl,Padaria,PIZZA FIAMBRE E QUEIJO,1.0,,1.59,1.59,0.0,A
+2026-12-24,Continente,Mercearia Doce,CHOCOLATE T8 KINDER,2.0,0.2,2.39,4.78,0.0,C
+2026-12-24,Continente,Mercearia Doce,TAB CHOC MILK OREO,1.0,0.3,5.99,5.99,0.0,C
+2026-12-24,Continente,Soft Drinks,REF C/ GAS ZERO BAUNILHA COCACO,1.0,1,1.39,1.39,0.0,C
+2026-12-24,Continente,Soft Drinks,MONSTER VIKING BERRY,1.0,0.5,1.74,1.74,0.0,C
+2026-12-24,Continente,Talho,PEITO FRANGO,1.0,1.399,9.08,9.08,0.0,A
+2026-12-24,Continente,Talho,PERNA FRANGO EMB. FAMILIAR LS,1.0,0.948,3.63,3.63,0.0,A
+2026-12-24,Continente,Talho,FRANGO PARA CHURRASCO CNT LS,1.0,1.155,3.92,3.92,0.0,A
+2026-12-24,Continente,Frutas e Legumes,PEPINO,1.0,0.8,1.59,1.59,0.0,A
+2026-12-24,Continente,Frutas e Legumes,TOMATE CACHO,1.0,0.706,1.97,1.97,0.0,A
+2026-12-24,Continente,Frutas e Legumes,ALFACE FRISADA,1.0,0.284,0.65,0.65,0.0,A
+2026-12-24,Continente,Vinho e Espirituosas,VB PASSA PEQUEN,1.0,0.75,9.49,9.49,6.41,B
+2026-12-24,Continente,Cultura,LAB. DE MECANICA-ULTIMATE RACER,1.0,,29.99,29.99,0.0,C
