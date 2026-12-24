@@ -21,7 +21,7 @@ class Sizes(unittest.TestCase):
 
     def test_no_guess_from_other_numbers(self):
         for name in ("TOMATE KG", "BOURBON COLA 5%", "PIZZA BARBECUE 2,89 X 2", "INFUSAO 20PYR", "MONSTER WHITE 50",
-                     "OVOS 18 M L GALINHAS", "GEL 2EM1", "PACK 100G + 200G"):
+                     "OVOS 18 M L GALINHAS", "GEL 2EM1", "PACK 100G + 200G", "pasta aqua wh rever 7 5ml", "FANTA LARANJA +500ML GRATIS"):
             self.assertIsNone(size_from_name(name), name)
 
     def test_text(self):

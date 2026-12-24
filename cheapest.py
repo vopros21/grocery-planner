@@ -46,6 +46,8 @@ def size_from_name(name: str) -> tuple[float, str] | None:
         count, (amount, unit) = 1, sizes[0]
     else:
         return None  # nothing printed, or two sizes and no way to tell which
+    if not packs and re.search(r"(\d |\+ ?)$", n[:SIZE_RE.search(n).start()]):
+        return None  # "7 5ml" is a torn 75ml, and "+500ml gratis" is only the free part
     factor, kind = UNITS[unit]
     size = int(count) * float(amount.replace(",", ".")) * factor
     return (round(size, 4), kind) if size > 0 else None
