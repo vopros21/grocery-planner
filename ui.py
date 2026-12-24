@@ -22,6 +22,7 @@ from analysis import (
     save_category_overrides,
     get_known_categories,
 )
+from cheapest import cheapest_bp
 from weights import build_history, suggest_weight
 
 app = Flask(__name__)
@@ -30,6 +31,7 @@ app = Flask(__name__)
 # the server was restarted.
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 app.register_blueprint(planner_bp)
+app.register_blueprint(cheapest_bp)
 
 # ── HTML template ────────────────────────────────────────────────────
 
@@ -134,6 +136,7 @@ HTML = """
 
 <header>
   <h1>🛒 Grocer Review</h1>
+  <a href="/cheapest">Cheapest per kg</a>
   {% if receipts %}
   <span class="badge">{{ receipts|length }}</span>
   {% endif %}

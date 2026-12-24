@@ -75,6 +75,12 @@ df.groupby("category")["total_price"].sum().sort_values(ascending=False)
 df[df["name"].str.contains("FRANGO")][["date","name","total_price"]]
 ```
 
+## Cheapest per kg
+
+`/cheapest` lists the 20 products you buy most often with pack size, the latest price per kg (or litre) in each shop and
+the lowest ever paid. Sizes come from the confirmed weight or the size printed in the name; a product with neither
+says so. It reads `data/items.csv` and writes nothing (`cheapest.py`, tests: `venv/bin/python -m unittest test_cheapest`).
+
 ## Sync to the family bot
 
 `family_sync.py` sends purchases (date, item name, category, quantity and weight, nothing else) to the family bot on the Raspberry Pi, where
