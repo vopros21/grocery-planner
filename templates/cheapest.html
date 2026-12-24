@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheapest per kg</title>
+<style>
+  :root { --bg: #f7f7f8; --card: #fff; --border: #e3e3e6; --text: #1d1d1f; --muted: #6a6a6e; --good: #1f7a34; --good-bg: #e9f5ea; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); margin: 0 auto; padding: 24px 16px; max-width: 900px; font-size: 15px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p { margin: 0 0 16px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.product { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .name { font-weight: 600; }
+  .stores { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 8px; }
+  .store { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; min-width: 150px; }
+  .store.low { background: var(--good-bg); border-color: var(--good); }
+  .price { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; display: block; }
+</style>
+</head>
+<body>
+<p><a href="{{ url_for('index') }}">Receipts</a> · <a href="{{ url_for('planner.planner') }}">Planner</a></p>
+<h1>Cheapest per kg</h1>
+<p class="muted">The {{ top }} products you buy most often, without carrier bags. Prices are what you paid, after discounts. For each shop: the latest purchase.</p>
+<ol>
+{% for p in products %}
+  <li class="product">
+    <div class="top"><span class="name">{{ p.name }}</span><span class="muted">bought on {{ p.days }} days</span></div>
+    {% if p.best %}
+    {% set winner = p.stores|length > 1 and "%.2f"|format(p.stores[0].price) != "%.2f"|format(p.stores[1].price) %}
+    <div class="stores">
+      {% for s in p.stores %}
+      <div class="store{% if loop.first and winner %} low{% endif %}">
+        {{ s.store }}{% if loop.first and winner %} · cheapest now{% endif %}
+        <span class="price">{{ "%.2f"|format(s.price) }} €/{{ p.unit }}</span>
+        <span class="muted">{{ size_text(s.size, p.unit) }}, {{ s.date.isoformat() }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="muted">Lowest ever: {{ "%.2f"|format(p.best.price) }} €/{{ p.unit }} ({{ p.best.store }}, {{ size_text(p.best.size, p.unit) }}, {{ p.best.date.isoformat() }})
+      {%- if p.sizes|length > 1 and p.sizes|length <= 4 %} · sizes bought: {% for z in p.sizes %}{{ size_text(z, p.unit) }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}
+      {%- if p.unknown %} · {{ p.unknown }} of {{ p.lines }} purchases have no size{% endif %}
+      {%- if p.odd %} · {{ p.odd }} left out: the price per {{ p.unit }} is far off, check the weight{% endif %}</div>
+    {% else %}
+    <p class="muted" style="margin:8px 0 0">Size unknown: no weight in the receipts. Enter it once in the review, or add "unit_kg" in data/name_aliases.json.</p>
+    {% endif %}
+  </li>
+{% else %}
+  <li class="product">No purchases yet.</li>
+{% endfor %}
+</ol>
+</body>
+</html>
