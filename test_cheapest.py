@@ -79,7 +79,7 @@ class Page(unittest.TestCase):
             rows = [row("FUET", 2, kg="1"), row("FUET", other, kg="1", store="Continente")]
             with patch("cheapest.load_items", return_value=rows), patch("cheapest.load_category_overrides", return_value={}):
                 html = ui.app.test_client().get("/cheapest").get_data(as_text=True)
-            self.assertEqual("cheapest now" in html, marked)
+            self.assertEqual("cheaper last time" in html, marked)
 
 
 if __name__ == "__main__":

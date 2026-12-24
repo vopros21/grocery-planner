@@ -34,7 +34,7 @@
     <div class="stores">
       {% for s in p.stores %}
       <div class="store{% if loop.first and winner %} low{% endif %}">
-        {{ s.store }}{% if loop.first and winner %} · cheapest now{% endif %}
+        {{ s.store }}{% if loop.first and winner %} · cheaper last time{% endif %}
         <span class="price">{{ "%.2f"|format(s.price) }} €/{{ p.unit }}</span>
         <span class="muted">{{ size_text(s.size, p.unit) }}, {{ s.date.isoformat() }}</span>
       </div>
