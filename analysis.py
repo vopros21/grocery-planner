@@ -86,6 +86,10 @@ SIZE_RE = re.compile(rf"(?<!\d)(?<!\d[.,]){_NUM}\s*{_UNIT}(?![a-z])")
 DRINK_CATEGORIES = {"soft drinks", "bebidas", "vinhos", "vinho e espirituosas", "cervejas"}
 DRINK_NAME_RE = re.compile(r"^(leite(?! cond| em po)|leit|bebida|agua|nectar|sumo|cerveja)\b")
 
+# Receipt short names: VT = tinto, VB = branco, VR = rose, VV* = verde. Not ginja, port or other spirits.
+WINE_NAME_RE = re.compile(r"^(vt|vb|vr|vv[a-z]?|vinho|tinto|espumante)\b")
+WINE_BOTTLE = 0.75  # litres, for a wine with no size recorded anywhere (the user's rule)
+
 
 def size_from_name(name: str) -> tuple[float, str] | None:
     """(size of one unit of qty, "kg" | "L") printed in the name, or None."""
@@ -109,10 +113,14 @@ def is_liquid(category: str, key: str) -> bool:
     return (category or "").strip().lower() in DRINK_CATEGORIES or bool(DRINK_NAME_RE.match(key))
 
 
-def fill_litres(items: list[dict]) -> list[dict]:
+def is_wine(category: str, key: str) -> bool:
+    return (category or "").strip().lower() in {"vinhos", "vinho e espirituosas"} and bool(WINE_NAME_RE.match(key))
+
+
+def fill_litres(items: list[dict], default: float = 0) -> list[dict]:
     """The rows of one drink with a blank weight_kg filled in: from the size printed in
-    the name, else from the usual (median) size of its other purchases. A drink whose
-    size is not known anywhere stays as it is, counted in items. items.csv is not changed."""
+    the name, else from the usual (median) size of its other purchases, else `default`
+    litres per item. With none of these the drink stays as it is, counted in items. items.csv is not changed."""
     def one(r):
         """Litres in one unit of qty, or 0."""
         weighed = _to_float(r.get("weight_kg"))
@@ -122,9 +130,9 @@ def fill_litres(items: list[dict]) -> list[dict]:
         return printed[0] if printed and printed[1] == "L" else 0
 
     known = [size for r in items if (size := one(r)) > 0]
-    if not known:
+    usual = median(known) if known else default
+    if not usual:
         return items
-    usual = median(known)
     return [r if _to_float(r.get("weight_kg")) > 0
             else {**r, "weight_kg": round((one(r) or usual) * (_to_float(r.get("qty")) or 1.0), 4)} for r in items]
 
@@ -267,7 +275,7 @@ def compute_product_stats(rows, overrides, category_overrides=None, buffer_month
         category = resolve_category(key, items, category_overrides)
         liquid = is_liquid(category, key)
         if liquid:
-            items = fill_litres(items)
+            items = fill_litres(items, WINE_BOTTLE if is_wine(category, key) else 0)
         dated_items = []
         for r in items:
             try:
@@ -378,7 +386,7 @@ def get_product_history(rows, key, category_overrides=None):
     category = resolve_category(key, items, category_overrides)
     liquid = is_liquid(category, key)
     if liquid:
-        items = fill_litres(items)
+        items = fill_litres(items, WINE_BOTTLE if is_wine(category, key) else 0)
 
     dated_items = []
     for r in items:

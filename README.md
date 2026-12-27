@@ -84,8 +84,8 @@ says so. It reads `data/items.csv` and writes nothing (`cheapest.py`, tests: `ve
 ## Litres
 
 Drinks (soft drinks, wine and spirits, milk) are counted in litres: `weight_kg` holds litres for them. A blank one is worked
-out from the size in the name (`75CL`), else from the usual size of that product's other purchases. With no size known the
-drink stays in `un`. The rule is in `analysis.py` (`is_liquid`, `fill_litres`) and, for the public page, in `index.html`:
+out from the size in the name (`75CL`), else from the usual size of that product's other purchases. A wine with no size
+known counts as a 0.75 L bottle; any other drink stays in `un`. The rule is in `analysis.py` (`is_liquid`, `is_wine`, `fill_litres`) and, for the public page, in `index.html`:
 change both. Tests: `venv/bin/python -m unittest test_litres`.
 
 ## Sync to the family bot

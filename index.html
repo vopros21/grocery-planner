@@ -106,7 +106,7 @@
 </style>
 </head>
 <body>
-<div class="version-tag">v20261227-1</div>
+<div class="version-tag">v20261227-2</div>
 
 <dialog id="historyDialog" class="history">
   <div class="history-inner">
@@ -270,13 +270,15 @@ function mode(arr) {
   return best;
 }
 
-// Sizes and litres: port of size_from_name, is_liquid and fill_litres in analysis.py.
+// Sizes and litres: port of size_from_name, is_liquid, is_wine and fill_litres in analysis.py.
 const UNITS = { kg: [1, "kg"], g: [0.001, "kg"], gr: [0.001, "kg"], grs: [0.001, "kg"],
                 l: [1, "L"], lt: [1, "L"], cl: [0.01, "L"], ml: [0.001, "L"] };
 const PACK_RE = /(?<!\d)(?<!\d[.,])(\d+)\s*[x*]\s*(\d+(?:[.,]\d+)?)\s*(kg|grs|gr|g|lt|l|cl|ml)(?![a-z])/g;
 const SIZE_RE = /(?<!\d)(?<!\d[.,])(\d+(?:[.,]\d+)?)\s*(kg|grs|gr|g|lt|l|cl|ml)(?![a-z])/g;
 const DRINK_CATEGORIES = new Set(["soft drinks", "bebidas", "vinhos", "vinho e espirituosas", "cervejas"]);
 const DRINK_NAME_RE = /^(leite(?! cond| em po)|leit|bebida|agua|nectar|sumo|cerveja)\b/;
+const WINE_NAME_RE = /^(vt|vb|vr|vv[a-z]?|vinho|tinto|espumante)\b/;
+const WINE_BOTTLE = 0.75; // litres, for a wine with no size recorded anywhere
 
 function sizeFromName(name) {
   const n = normalizeName(name);
@@ -295,9 +297,13 @@ function isLiquid(category, key) {
   return DRINK_CATEGORIES.has((category || "").trim().toLowerCase()) || DRINK_NAME_RE.test(key);
 }
 
+function isWine(category, key) {
+  return ["vinhos", "vinho e espirituosas"].includes((category || "").trim().toLowerCase()) && WINE_NAME_RE.test(key);
+}
+
 // A drink's blank weight_kg (litres) comes from the size in its name, else the
-// median size of its other purchases; with no size known anywhere it stays in items.
-function fillLitres(items) {
+// median size of its other purchases, else defaultLitres; with none of these it stays in items.
+function fillLitres(items, defaultLitres) {
   const one = (r) => {
     const weighed = toFloat(r.weight_kg);
     if (weighed > 0) return weighed / (toFloat(r.qty) || 1);
@@ -305,9 +311,9 @@ function fillLitres(items) {
     return printed && printed[1] === "L" ? printed[0] : 0;
   };
   const known = items.map(one).filter(s => s > 0).sort((a, b) => a - b);
-  if (!known.length) return items;
   const mid = known.length >> 1;
-  const usual = known.length % 2 ? known[mid] : (known[mid - 1] + known[mid]) / 2;
+  const usual = !known.length ? defaultLitres : known.length % 2 ? known[mid] : (known[mid - 1] + known[mid]) / 2;
+  if (!usual) return items;
   return items.map(r => toFloat(r.weight_kg) > 0 ? r
     : { ...r, weight_kg: roundTo((one(r) || usual) * (toFloat(r.qty) || 1), 4) });
 }
@@ -352,7 +358,7 @@ function computeProductStats(rows, overrides, categoryOverrides, bufferMonths, w
   for (const [key, groupRows] of groups) {
     const category = resolveCategory(key, groupRows, categoryOverrides);
     const liquid = isLiquid(category, key);
-    const items = liquid ? fillLitres(groupRows) : groupRows;
+    const items = liquid ? fillLitres(groupRows, isWine(category, key) ? WINE_BOTTLE : 0) : groupRows;
     const datedItems = [];
     for (const r of items) {
       const d = parseISODate(r.date);
@@ -462,7 +468,7 @@ function getProductHistory(rows, key, categoryOverrides) {
 
   const category = resolveCategory(key, items, categoryOverrides);
   const liquid = isLiquid(category, key);
-  if (liquid) items = fillLitres(items);
+  if (liquid) items = fillLitres(items, isWine(category, key) ? WINE_BOTTLE : 0);
 
   const datedItems = [];
   for (const r of items) {

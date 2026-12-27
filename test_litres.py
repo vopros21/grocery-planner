@@ -34,6 +34,13 @@ class Litres(unittest.TestCase):
     def test_unknown_size_stays_in_items(self):
         self.assertEqual(stats(row("SUMOL", "2.0")), ("un", 2))
 
+    def test_wine_with_no_size_is_a_bottle(self):
+        wine = "Vinho e Espirituosas"
+        self.assertEqual(stats(row("VB COTTO PREMIU", "2.0", category=wine)), ("L", 1.5))
+        self.assertEqual(stats(row("VT DOURO 37.5CL", category=wine)), ("L", 0.38))
+        self.assertEqual(stats(row("VT DOURO", kg="1.5", category=wine), row("VT DOURO", category=wine)), ("L", 3))
+        self.assertEqual(stats(row("GINJA OBIDOS", category=wine)), ("un", 1))
+
     def test_food_is_still_in_kg(self):
         self.assertEqual(stats(row("FRANGO", kg="0.8", category="Talho")), ("kg", 0.8))
         self.assertEqual(stats(row("MOLHO DE SOJA 200ML", category="Mercearia Salgada")), ("un", 1))
