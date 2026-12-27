@@ -2,6 +2,7 @@
   "manteiga s/ sal cnt 250g": {"name": "MANTEIGA SEM SAL", "unit_kg": 0.25},
   "manteiga s/ sal": {"name": "MANTEIGA SEM SAL", "unit_kg": 0.25},
   "manteiga sem sal": {"name": "MANTEIGA SEM SAL", "unit_kg": 0.25},
+  "leit uht inteiro cnt 1l": {"name": "LEITE INTEIRO"},
   "leite gordo continente 6*1l (r)": {"name": "LEITE GORDO", "unit_kg": 6},
   "ovos m dona gema 2dz": {"name": "OVOS"},
   "ovos solo classe l cnt 2dz": {"name": "OVOS"},
