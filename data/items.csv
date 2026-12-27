@@ -1738,3 +1738,5 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-26,Lidl,Charcutaria&Queijos,QUEIJO BRIE 60%,1.0,0.2,1.75,1.75,0.0,B
 2026-12-26,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.99,1.99,0.0,B
 2026-12-27,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
+2026-12-27,Lidl,Mercearia Doce,GOMAS ACIDAS LINGUAS MULTIC,1.0,,0.79,0.79,0.0,A
+2026-12-27,Lidl,Soft Drinks,Coca Cola Regular,1.0,1,1.49,1.49,0.0,A
