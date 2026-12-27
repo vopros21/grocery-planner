@@ -81,6 +81,13 @@ df[df["name"].str.contains("FRANGO")][["date","name","total_price"]]
 the lowest ever paid. Sizes come from the confirmed weight or the size printed in the name; a product with neither
 says so. It reads `data/items.csv` and writes nothing (`cheapest.py`, tests: `venv/bin/python -m unittest test_cheapest`).
 
+## Litres
+
+Drinks (soft drinks, wine and spirits, milk) are counted in litres: `weight_kg` holds litres for them. A blank one is worked
+out from the size in the name (`75CL`), else from the usual size of that product's other purchases. With no size known the
+drink stays in `un`. The rule is in `analysis.py` (`is_liquid`, `fill_litres`) and, for the public page, in `index.html`:
+change both. Tests: `venv/bin/python -m unittest test_litres`.
+
 ## Sync to the family bot
 
 `family_sync.py` sends purchases (date, item name, category, quantity and weight, nothing else) to the family bot on the Raspberry Pi, where

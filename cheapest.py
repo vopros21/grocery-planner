@@ -18,39 +18,15 @@ from statistics import median
 
 from flask import Blueprint, render_template
 
-from analysis import _to_float, latest_name, load_category_overrides, load_items, normalize_name, resolve_category
+from analysis import (_to_float, is_liquid, latest_name, load_category_overrides, load_items, normalize_name,
+                      resolve_category, size_from_name)
 
 cheapest_bp = Blueprint("cheapest", __name__, template_folder="templates")
 
 TOP = 20
-UNITS = {"kg": (1, "kg"), "g": (0.001, "kg"), "gr": (0.001, "kg"), "grs": (0.001, "kg"),
-         "l": (1, "L"), "lt": (1, "L"), "cl": (0.01, "L"), "ml": (0.001, "L")}
-_NUM = r"(\d+(?:[.,]\d+)?)"
-_UNIT = r"(kg|grs|gr|g|lt|l|cl|ml)"
-PACK_RE = re.compile(rf"(?<!\d)(?<!\d[.,])(\d+)\s*[x*]\s*{_NUM}\s*{_UNIT}(?![a-z])")
-SIZE_RE = re.compile(rf"(?<!\d)(?<!\d[.,]){_NUM}\s*{_UNIT}(?![a-z])")
 
 BAGS_RE = re.compile(r"^saco (de papel|plas)")  # carrier bags are the most "bought" product otherwise
-DRINK_CATEGORIES = {"soft drinks", "bebidas", "vinhos", "cervejas"}
-DRINK_NAME_RE = re.compile(r"^(leite|leit|agua|nectar|sumo|cerveja)\b")
 ODD = 3  # a price this many times off the product's median is more likely a mistyped weight
-
-
-def size_from_name(name: str) -> tuple[float, str] | None:
-    """(size of one unit of qty, "kg" | "L") printed in the name, or None."""
-    n = normalize_name(name)
-    packs, sizes = PACK_RE.findall(n), SIZE_RE.findall(n)
-    if len(packs) == 1:
-        count, amount, unit = packs[0]
-    elif not packs and len(sizes) == 1:
-        count, (amount, unit) = 1, sizes[0]
-    else:
-        return None  # nothing printed, or two sizes and no way to tell which
-    if not packs and re.search(r"(\d |\+ ?)$", n[:SIZE_RE.search(n).start()]):
-        return None  # "7 5ml" is a torn 75ml, and "+500ml gratis" is only the free part
-    factor, kind = UNITS[unit]
-    size = int(count) * float(amount.replace(",", ".")) * factor
-    return (round(size, 4), kind) if size > 0 else None
 
 
 def priced_line(row: dict, liquid: bool) -> dict | None:
@@ -87,7 +63,7 @@ def compare(rows: list[dict], category_overrides: dict | None = None, top: int =
     out = []
     for key, items in sorted(groups.items(), key=lambda kv: (-shopping_days(kv[1]), -len(kv[1]), kv[0]))[:top]:
         category = resolve_category(key, items, category_overrides or {})
-        liquid = category.strip().lower() in DRINK_CATEGORIES or bool(DRINK_NAME_RE.match(key))
+        liquid = is_liquid(category, key)
         lines = [line for r in items if (line := priced_line(r, liquid))]
         units = {line["unit"] for line in lines}
         product = {"name": latest_name([(r.get("date") or "", r) for r in items]), "days": shopping_days(items), "lines": len(items),

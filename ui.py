@@ -184,7 +184,7 @@ HTML = """
           <th style="text-align:center">Qty</th>
           <th style="text-align:right">Unit €</th>
           <th style="text-align:right">Total €</th>
-          <th>Weight kg</th>
+          <th>Weight kg / L</th>
           <th></th>
         </tr>
       </thead>

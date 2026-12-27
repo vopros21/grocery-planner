@@ -106,7 +106,7 @@
 </style>
 </head>
 <body>
-<div class="version-tag">v20261206-1</div>
+<div class="version-tag">v20261227-1</div>
 
 <dialog id="historyDialog" class="history">
   <div class="history-inner">
@@ -270,6 +270,48 @@ function mode(arr) {
   return best;
 }
 
+// Sizes and litres: port of size_from_name, is_liquid and fill_litres in analysis.py.
+const UNITS = { kg: [1, "kg"], g: [0.001, "kg"], gr: [0.001, "kg"], grs: [0.001, "kg"],
+                l: [1, "L"], lt: [1, "L"], cl: [0.01, "L"], ml: [0.001, "L"] };
+const PACK_RE = /(?<!\d)(?<!\d[.,])(\d+)\s*[x*]\s*(\d+(?:[.,]\d+)?)\s*(kg|grs|gr|g|lt|l|cl|ml)(?![a-z])/g;
+const SIZE_RE = /(?<!\d)(?<!\d[.,])(\d+(?:[.,]\d+)?)\s*(kg|grs|gr|g|lt|l|cl|ml)(?![a-z])/g;
+const DRINK_CATEGORIES = new Set(["soft drinks", "bebidas", "vinhos", "vinho e espirituosas", "cervejas"]);
+const DRINK_NAME_RE = /^(leite(?! cond| em po)|leit|bebida|agua|nectar|sumo|cerveja)\b/;
+
+function sizeFromName(name) {
+  const n = normalizeName(name);
+  const packs = [...n.matchAll(PACK_RE)], sizes = [...n.matchAll(SIZE_RE)];
+  let count = 1, amount, unit;
+  if (packs.length === 1) [, count, amount, unit] = packs[0];
+  else if (!packs.length && sizes.length === 1) [, amount, unit] = sizes[0];
+  else return null;
+  if (!packs.length && /(\d |\+ ?)$/.test(n.slice(0, sizes[0].index))) return null;
+  const [factor, kind] = UNITS[unit];
+  const size = +count * parseFloat(amount.replace(",", ".")) * factor;
+  return size > 0 ? [roundTo(size, 4), kind] : null;
+}
+
+function isLiquid(category, key) {
+  return DRINK_CATEGORIES.has((category || "").trim().toLowerCase()) || DRINK_NAME_RE.test(key);
+}
+
+// A drink's blank weight_kg (litres) comes from the size in its name, else the
+// median size of its other purchases; with no size known anywhere it stays in items.
+function fillLitres(items) {
+  const one = (r) => {
+    const weighed = toFloat(r.weight_kg);
+    if (weighed > 0) return weighed / (toFloat(r.qty) || 1);
+    const printed = sizeFromName(r.name);
+    return printed && printed[1] === "L" ? printed[0] : 0;
+  };
+  const known = items.map(one).filter(s => s > 0).sort((a, b) => a - b);
+  if (!known.length) return items;
+  const mid = known.length >> 1;
+  const usual = known.length % 2 ? known[mid] : (known[mid - 1] + known[mid]) / 2;
+  return items.map(r => toFloat(r.weight_kg) > 0 ? r
+    : { ...r, weight_kg: roundTo((one(r) || usual) * (toFloat(r.qty) || 1), 4) });
+}
+
 function loadItemsFromParsed(parsedRows) {
   return parsedRows.filter(row => !CORRUPTED_NAME_RE.test((row.name || "").trim()));
 }
@@ -307,7 +349,10 @@ function computeProductStats(rows, overrides, categoryOverrides, bufferMonths, w
   const staleCutoffDays = staleMonths * DAYS_PER_MONTH;
   const products = [];
 
-  for (const [key, items] of groups) {
+  for (const [key, groupRows] of groups) {
+    const category = resolveCategory(key, groupRows, categoryOverrides);
+    const liquid = isLiquid(category, key);
+    const items = liquid ? fillLitres(groupRows) : groupRows;
     const datedItems = [];
     for (const r of items) {
       const d = parseISODate(r.date);
@@ -322,17 +367,15 @@ function computeProductStats(rows, overrides, categoryOverrides, bufferMonths, w
     const lastDate = distinctDates[distinctDates.length - 1];
     const overallSpanDays = diffDays(firstDate, lastDate);
 
-    const unitType = items.some(r => toFloat(r.weight_kg) > 0) ? "kg" : "un";
+    const unitType = items.some(r => toFloat(r.weight_kg) > 0) ? (liquid ? "L" : "kg") : "un";
     const unitsFor = (r) => {
       const wk = toFloat(r.weight_kg);
-      return (unitType === "kg" && wk > 0) ? wk : toFloat(r.qty);
+      return (unitType !== "un" && wk > 0) ? wk : toFloat(r.qty);
     };
 
     const totalUnits = items.reduce((s, r) => s + unitsFor(r), 0);
     const totalSpend = items.reduce((s, r) => s + toFloat(r.total_price), 0);
     const displayName = latestName(datedItems);
-
-    const category = resolveCategory(key, items, categoryOverrides);
 
     const enoughHistory = purchaseDatesCount >= MIN_PURCHASE_DATES && overallSpanDays >= MIN_SPAN_DAYS;
 
@@ -358,7 +401,7 @@ function computeProductStats(rows, overrides, categoryOverrides, bufferMonths, w
     const daysSinceLast = diffDays(lastDate, today);
     let suggestedBuy = null, runningLow = false;
     if (stockable && avgUnitsPerMonth) {
-      suggestedBuy = roundTo(avgUnitsPerMonth * bufferMonths, unitType === "kg" ? 2 : 0);
+      suggestedBuy = roundTo(avgUnitsPerMonth * bufferMonths, unitType === "un" ? 0 : 2);
       const expectedCycleDays = overallSpanDays / (purchaseDatesCount - 1);
       runningLow = daysSinceLast >= expectedCycleDays;
     }
@@ -411,11 +454,15 @@ function getProductHistory(rows, key, categoryOverrides) {
   // newest first, plus a price summary.
   categoryOverrides = categoryOverrides || {};
 
-  const items = [];
+  let items = [];
   for (const r of rows) {
     if (CORRUPTED_NAME_RE.test((r.name || "").trim())) continue;
     if (normalizeName(r.name) === key) items.push(r);
   }
+
+  const category = resolveCategory(key, items, categoryOverrides);
+  const liquid = isLiquid(category, key);
+  if (liquid) items = fillLitres(items);
 
   const datedItems = [];
   for (const r of items) {
@@ -424,11 +471,9 @@ function getProductHistory(rows, key, categoryOverrides) {
   }
   if (!datedItems.length) return null;
 
-  const unitType = items.some(r => toFloat(r.weight_kg) > 0) ? "kg" : "un";
+  const unitType = items.some(r => toFloat(r.weight_kg) > 0) ? (liquid ? "L" : "kg") : "un";
 
   const title = latestName(datedItems);
-
-  const category = resolveCategory(key, items, categoryOverrides);
 
   // Newest first; stable sort keeps CSV order within the same date.
   datedItems.sort((a, b) => b[0].getTime() - a[0].getTime());
@@ -444,14 +489,14 @@ function getProductHistory(rows, key, categoryOverrides) {
       qty: toFloat(r.qty),
       weight_kg: isWeight ? weightKg : null,
       price: isWeight ? toFloat(r.total_price) / weightKg : toFloat(r.unit_price),
-      price_unit: isWeight ? "kg" : "un",
+      price_unit: isWeight ? unitType : "un",
       discount: toFloat(r.discount),
     });
   }
 
   // Summary/chart unit = the unit most rows were sold in (ties -> kg, like unitType).
-  const kgRows = history.filter(h => h.price_unit === "kg").length;
-  const priceUnit = kgRows * 2 >= history.length ? "kg" : "un";
+  const sizedRows = history.filter(h => h.is_weight).length;
+  const priceUnit = sizedRows * 2 >= history.length ? unitType : "un";
   const prices = history.filter(h => h.price_unit === priceUnit).map(h => h.price);
   const summary = {
     count: history.length,
@@ -688,8 +733,8 @@ function renderHistory(h) {
     const tr = tbody.insertRow();
     historyCell(tr, r.date, "muted");
     historyCell(tr, r.store);
-    historyCell(tr, r.is_weight ? `${fmtNum(r.weight_kg)} kg` : fmtNum(r.qty));
-    const priceTd = historyCell(tr, fmtEur(r.price) + (r.is_weight ? "/kg" : ""));
+    historyCell(tr, r.is_weight ? `${fmtNum(r.weight_kg)} ${r.price_unit}` : fmtNum(r.qty));
+    const priceTd = historyCell(tr, fmtEur(r.price) + (r.is_weight ? "/" + r.price_unit : ""));
     if (r.discount > 0) {
       const tag = document.createElement("span");
       tag.className = "tag promo";
@@ -703,11 +748,11 @@ function renderHistory(h) {
   document.getElementById("historyBody").replaceChildren(wrap);
 
   const s = h.summary;
-  const suffix = s.price_unit === "kg" ? "/kg" : "";
+  const suffix = s.price_unit === "un" ? "" : "/" + s.price_unit;
   document.getElementById("historySummary").textContent =
     `${s.count} purchase${s.count === 1 ? "" : "s"}` +
     (s.min == null ? "" : ` · min ${fmtEur(s.min)}${suffix} · max ${fmtEur(s.max)}${suffix} · avg ${fmtEur(s.avg)}${suffix}`) +
-    (s.priced_count < s.count ? ` (prices from the ${s.priced_count} ${s.price_unit === "kg" ? "by-weight" : "per-item"} purchases)` : "");
+    (s.priced_count < s.count ? ` (prices from the ${s.priced_count} ${s.price_unit === "un" ? "per-item" : "per-" + s.price_unit} purchases)` : "");
 
   // Price chart — desktop only; one line per store, prices in the product's main unit
   const points = h.rows.filter(r => r.price_unit === s.price_unit);
@@ -750,7 +795,7 @@ function renderHistory(h) {
       scales: {
         x: { type: "linear", ticks: { callback: fmtDate, maxRotation: 0, autoSkipPadding: 16 } },
         y: {
-          title: { display: true, text: s.price_unit === "kg" ? "EUR / kg" : "EUR / item" },
+          title: { display: true, text: s.price_unit === "un" ? "EUR / item" : "EUR / " + s.price_unit },
           ticks: { callback: (v) => "€" + v.toFixed(2) },
           suggestedMin: Math.max(0, yMid - yHalf),
           suggestedMax: yMid + yHalf,

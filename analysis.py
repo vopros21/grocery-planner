@@ -23,6 +23,7 @@ import re
 from collections import defaultdict
 from datetime import datetime, date, timedelta
 from pathlib import Path
+from statistics import median
 
 from flask import Blueprint, render_template, request, redirect, url_for, jsonify, abort
 
@@ -71,6 +72,61 @@ def normalize_name(name: str) -> str:
     n = name.strip().lower()
     n = re.sub(r"\s+", " ", n)
     return n
+
+
+# ── Sizes and litres (index.html has a JS port of all of this) ────────
+
+UNITS = {"kg": (1, "kg"), "g": (0.001, "kg"), "gr": (0.001, "kg"), "grs": (0.001, "kg"),
+         "l": (1, "L"), "lt": (1, "L"), "cl": (0.01, "L"), "ml": (0.001, "L")}
+_NUM = r"(\d+(?:[.,]\d+)?)"
+_UNIT = r"(kg|grs|gr|g|lt|l|cl|ml)"
+PACK_RE = re.compile(rf"(?<!\d)(?<!\d[.,])(\d+)\s*[x*]\s*{_NUM}\s*{_UNIT}(?![a-z])")
+SIZE_RE = re.compile(rf"(?<!\d)(?<!\d[.,]){_NUM}\s*{_UNIT}(?![a-z])")
+
+DRINK_CATEGORIES = {"soft drinks", "bebidas", "vinhos", "vinho e espirituosas", "cervejas"}
+DRINK_NAME_RE = re.compile(r"^(leite(?! cond| em po)|leit|bebida|agua|nectar|sumo|cerveja)\b")
+
+
+def size_from_name(name: str) -> tuple[float, str] | None:
+    """(size of one unit of qty, "kg" | "L") printed in the name, or None."""
+    n = normalize_name(name)
+    packs, sizes = PACK_RE.findall(n), SIZE_RE.findall(n)
+    if len(packs) == 1:
+        count, amount, unit = packs[0]
+    elif not packs and len(sizes) == 1:
+        count, (amount, unit) = 1, sizes[0]
+    else:
+        return None  # nothing printed, or two sizes and no way to tell which
+    if not packs and re.search(r"(\d |\+ ?)$", n[:SIZE_RE.search(n).start()]):
+        return None  # "7 5ml" is a torn 75ml, and "+500ml gratis" is only the free part
+    factor, kind = UNITS[unit]
+    size = int(count) * float(amount.replace(",", ".")) * factor
+    return (round(size, 4), kind) if size > 0 else None
+
+
+def is_liquid(category: str, key: str) -> bool:
+    """Drinks are counted in litres: their weight_kg holds litres."""
+    return (category or "").strip().lower() in DRINK_CATEGORIES or bool(DRINK_NAME_RE.match(key))
+
+
+def fill_litres(items: list[dict]) -> list[dict]:
+    """The rows of one drink with a blank weight_kg filled in: from the size printed in
+    the name, else from the usual (median) size of its other purchases. A drink whose
+    size is not known anywhere stays as it is, counted in items. items.csv is not changed."""
+    def one(r):
+        """Litres in one unit of qty, or 0."""
+        weighed = _to_float(r.get("weight_kg"))
+        if weighed > 0:
+            return weighed / (_to_float(r.get("qty")) or 1.0)
+        printed = size_from_name(r.get("name") or "")
+        return printed[0] if printed and printed[1] == "L" else 0
+
+    known = [size for r in items if (size := one(r)) > 0]
+    if not known:
+        return items
+    usual = median(known)
+    return [r if _to_float(r.get("weight_kg")) > 0
+            else {**r, "weight_kg": round((one(r) or usual) * (_to_float(r.get("qty")) or 1.0), 4)} for r in items]
 
 
 def guess_stockable(category: str, name: str) -> bool:
@@ -208,6 +264,10 @@ def compute_product_stats(rows, overrides, category_overrides=None, buffer_month
     products = []
 
     for key, items in groups.items():
+        category = resolve_category(key, items, category_overrides)
+        liquid = is_liquid(category, key)
+        if liquid:
+            items = fill_litres(items)
         dated_items = []
         for r in items:
             try:
@@ -228,18 +288,16 @@ def compute_product_stats(rows, overrides, category_overrides=None, buffer_month
         first_date, last_date = distinct_dates[0], distinct_dates[-1]
         overall_span_days = (last_date - first_date).days
 
-        unit_type = "kg" if any(_to_float(r.get("weight_kg")) > 0 for r in items) else "un"
+        unit_type = ("L" if liquid else "kg") if any(_to_float(r.get("weight_kg")) > 0 for r in items) else "un"
 
         def units_for(r):
             wk = _to_float(r.get("weight_kg"))
-            return wk if unit_type == "kg" and wk > 0 else _to_float(r.get("qty"))
+            return wk if unit_type != "un" and wk > 0 else _to_float(r.get("qty"))
 
         total_units = sum(units_for(r) for r in items)
         total_spend = sum(_to_float(r.get("total_price")) for r in items)
 
         display_name = latest_name(dated_items)
-
-        category = resolve_category(key, items, category_overrides)
 
         enough_history = purchase_dates_count >= MIN_PURCHASE_DATES and overall_span_days >= MIN_SPAN_DAYS
 
@@ -269,7 +327,7 @@ def compute_product_stats(rows, overrides, category_overrides=None, buffer_month
         suggested_buy = None
         running_low = False
         if stockable and avg_units_per_month:
-            suggested_buy = round(avg_units_per_month * buffer_months, 2 if unit_type == "kg" else 0)
+            suggested_buy = round(avg_units_per_month * buffer_months, 0 if unit_type == "un" else 2)
             expected_cycle_days = overall_span_days / (purchase_dates_count - 1)
             running_low = days_since_last >= expected_cycle_days
 
@@ -304,7 +362,7 @@ def get_product_history(rows, key, category_overrides=None):
     category from resolve_category), newest first, plus a price summary.
 
     Price per item is unit_price for unit items and total_price / weight_kg
-    (EUR/kg) for weight items. The summary only covers rows sold in the
+    (EUR/kg, or EUR/L for drinks) for weight items. The summary only covers rows sold in the
     product's majority unit, so EUR/kg and EUR/un prices are never mixed. Values are left unrounded — formatting is
     the caller's job (and keeps the JS port in index.html bit-identical).
     """
@@ -317,6 +375,11 @@ def get_product_history(rows, key, category_overrides=None):
         if normalize_name(r.get("name", "")) == key:
             items.append(r)
 
+    category = resolve_category(key, items, category_overrides)
+    liquid = is_liquid(category, key)
+    if liquid:
+        items = fill_litres(items)
+
     dated_items = []
     for r in items:
         try:
@@ -327,11 +390,9 @@ def get_product_history(rows, key, category_overrides=None):
     if not dated_items:
         return None
 
-    unit_type = "kg" if any(_to_float(r.get("weight_kg")) > 0 for r in items) else "un"
+    unit_type = ("L" if liquid else "kg") if any(_to_float(r.get("weight_kg")) > 0 for r in items) else "un"
 
     title = latest_name(dated_items)
-
-    category = resolve_category(key, items, category_overrides)
 
     # Newest first; stable sort keeps CSV order within the same date.
     dated_items.sort(key=lambda t: t[0], reverse=True)
@@ -347,15 +408,15 @@ def get_product_history(rows, key, category_overrides=None):
             "qty": _to_float(r.get("qty")),
             "weight_kg": weight_kg if is_weight else None,
             "price": _to_float(r.get("total_price")) / weight_kg if is_weight else _to_float(r.get("unit_price")),
-            "price_unit": "kg" if is_weight else "un",
+            "price_unit": unit_type if is_weight else "un",
             "discount": _to_float(r.get("discount")),
         })
 
     # Summary/chart unit = the unit most rows were sold in (ties -> kg, like
     # unit_type). A product bought 36x per-pack and once by weight must not
     # get a summary built from that single weighed row.
-    kg_rows = sum(1 for h in history if h["price_unit"] == "kg")
-    price_unit = "kg" if kg_rows * 2 >= len(history) else "un"
+    sized_rows = sum(1 for h in history if h["is_weight"])
+    price_unit = unit_type if sized_rows * 2 >= len(history) else "un"
     prices = [h["price"] for h in history if h["price_unit"] == price_unit]
     # Plain left-to-right sum (not sum(), which is compensated on Python 3.12+)
     # so the average matches the JS port in index.html bit for bit.

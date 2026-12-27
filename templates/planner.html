@@ -428,8 +428,8 @@ function renderHistory(h) {
     const tr = tbody.insertRow();
     historyCell(tr, r.date, "muted");
     historyCell(tr, r.store);
-    historyCell(tr, r.is_weight ? `${fmtNum(r.weight_kg)} kg` : fmtNum(r.qty));
-    const priceTd = historyCell(tr, fmtEur(r.price) + (r.is_weight ? "/kg" : ""));
+    historyCell(tr, r.is_weight ? `${fmtNum(r.weight_kg)} ${r.price_unit}` : fmtNum(r.qty));
+    const priceTd = historyCell(tr, fmtEur(r.price) + (r.is_weight ? "/" + r.price_unit : ""));
     if (r.discount > 0) {
       const tag = document.createElement("span");
       tag.className = "tag promo";
@@ -443,11 +443,11 @@ function renderHistory(h) {
   document.getElementById("historyBody").replaceChildren(wrap);
 
   const s = h.summary;
-  const suffix = s.price_unit === "kg" ? "/kg" : "";
+  const suffix = s.price_unit === "un" ? "" : "/" + s.price_unit;
   document.getElementById("historySummary").textContent =
     `${s.count} purchase${s.count === 1 ? "" : "s"}` +
     (s.min == null ? "" : ` · min ${fmtEur(s.min)}${suffix} · max ${fmtEur(s.max)}${suffix} · avg ${fmtEur(s.avg)}${suffix}`) +
-    (s.priced_count < s.count ? ` (prices from the ${s.priced_count} ${s.price_unit === "kg" ? "by-weight" : "per-item"} purchases)` : "");
+    (s.priced_count < s.count ? ` (prices from the ${s.priced_count} ${s.price_unit === "un" ? "per-item" : "per-" + s.price_unit} purchases)` : "");
 
   // Price chart — desktop only; one line per store, prices in the product's main unit
   const points = h.rows.filter(r => r.price_unit === s.price_unit);
@@ -490,7 +490,7 @@ function renderHistory(h) {
       scales: {
         x: { type: "linear", ticks: { callback: fmtDate, maxRotation: 0, autoSkipPadding: 16 } },
         y: {
-          title: { display: true, text: s.price_unit === "kg" ? "EUR / kg" : "EUR / item" },
+          title: { display: true, text: s.price_unit === "un" ? "EUR / item" : "EUR / " + s.price_unit },
           ticks: { callback: (v) => "€" + v.toFixed(2) },
           suggestedMin: Math.max(0, yMid - yHalf),
           suggestedMax: yMid + yHalf,
