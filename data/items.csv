@@ -56,7 +56,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-06-27,Continente,Laticinios/Beb. Veg.,IOG PROTEICO SOLIDO STRACCIATEL,4.0,,1.19,4.76,2.04,A
 2026-06-27,Continente,Laticinios/Beb. Veg.,LINDAHLS SOL ANANAS COCO 1X160G,2.0,,1.09,2.18,1.22,A
 2026-06-27,Continente,Laticinios/Beb. Veg.,OVOS,1.0,,5.99,5.99,0.0,A
-2026-06-27,Continente,Laticinios/Beb. Veg.,LEITE GORDO,1.0,6,5.94,5.94,0.0,A
+2026-06-27,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,6,5.94,5.94,0.0,A
 2026-06-27,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,3.0,0.75,1.99,5.97,0.0,A
 2026-06-27,Continente,Laticinios/Beb. Veg.,NATA UHT PARMAL 2X200ML,1.0,,2.1,2.1,0.28,A
 2026-06-27,Continente,Bens Essenciais,MASSA CANNELLONI MILANEZA 250G,1.0,,1.33,1.33,0.45,A
@@ -106,7 +106,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-06-20,Continente,Mercearia Salgada,MOLHO DE SOJA CONTINENTE 200ML,1.0,,0.99,0.99,0.0,C
 2026-06-20,Continente,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,B
 2026-06-20,Continente,Soft Drinks,CERV C/ALC PERONI NASTRO AZZURR,2.0,,1.99,3.98,0.0,C
-2026-06-20,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,,0.99,0.99,0.0,A
+2026-06-20,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,1,0.99,0.99,0.0,A
 2026-06-20,Continente,Laticinios/Beb. Veg.,OVOS,1.0,,5.99,5.99,0.0,A
 2026-06-20,Continente,Bens Essenciais,OLEO ALIMENTAR FULA SUPER 5 3L,1.0,,5.73,5.73,2.46,B
 2026-06-20,Continente,Bens Essenciais,FARINHA TRIGO S/F CNT T55 1KG,1.0,,0.59,0.59,0.0,A
@@ -299,7 +299,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-07-10,Continente,Congelados,GEL BAUN/MORA E CONTINENTE 2LT,2.0,,3.29,6.58,0.0,C
 2026-07-10,Continente,Congelados,GEL BAUNA/CHOCO E CONTINENTE 2L,2.0,,3.29,6.58,0.0,C
 2026-07-10,Continente,Congelados,"CARTE D OR BAUNILHA 1,3L",1.0,,2.99,2.99,2.0,C
-2026-07-10,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,2.0,,0.99,1.98,0.0,A
+2026-07-10,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,2.0,2,0.99,1.98,0.0,A
 2026-07-10,Continente,Laticinios/Beb. Veg.,OVOS,1.0,,5.99,5.99,0.0,A
 2026-07-10,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,5.0,1.25,1.99,9.95,0.0,A
 2026-07-10,Continente,Vinho e Espirituosas,VB COTTO PREMIU,1.0,,3.99,3.99,9.5,B
@@ -437,7 +437,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-01,Continente,Congelados,GEL BAUN/MORA E CONTINENTE 2LT,2.0,,3.29,6.58,0.0,C
 2026-08-01,Continente,Congelados,GEL BAUNA/CHOCO E CONTINENTE 2L,2.0,,3.29,6.58,0.0,C
 2026-08-01,Continente,Congelados,GEL COCOS CNT 2X180ML,1.0,,2.79,2.79,0.0,C
-2026-08-01,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,6.0,,0.99,5.94,0.0,A
+2026-08-01,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,6.0,6,0.99,5.94,0.0,A
 2026-08-01,Continente,Beleza,CH.TRESEMME BIOTIN REPAIR 685ML,1.0,,5.99,5.99,2.0,C
 2026-08-01,Continente,Bens Essenciais,ACUCAR MASCAVADO,1.0,1,1.95,1.95,0.0,C
 2026-08-01,Continente,Bens Essenciais,AZEITE VE PORCA MURCA 0.5L,1.0,,6.5,6.5,0.0,A
@@ -568,7 +568,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-15,Continente,Mercearia Doce,ACUCAR BAUNILHADO RUF10X8G,1.0,,0.84,0.84,0.0,C
 2026-08-15,Continente,Mercearia Doce,GELATINA PO GLOBO NEUTRA 70G,1.0,,1.69,1.69,0.0,C
 2026-08-15,Continente,Congelados,GEL COCOS CNT 2X180ML,1.0,,2.79,2.79,0.0,C
-2026-08-15,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,2.0,,0.99,1.98,0.0,A
+2026-08-15,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,2.0,2,0.99,1.98,0.0,A
 2026-08-15,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,2.0,0.5,1.99,3.98,0.0,A
 2026-08-15,Continente,Bens Essenciais,FARINHA TRIGO S/F CNT T55 1KG,1.0,,0.59,0.59,0.0,A
 2026-08-15,Continente,Bens Essenciais,ACUCAR MASCAVADO,1.0,1,2.39,2.39,0.0,C
@@ -619,7 +619,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-08-20,Continente,Higiene,COTONETES CONTINENTE 300UN,1.0,,0.89,0.89,0.0,A
 2026-08-20,Continente,Limpeza do Lar,PH RENOVA GRAND ROYAL 32R 4F,1.0,,19.95,19.95,9.63,C
 2026-08-20,Continente,Laticinios/Beb. Veg.,BIFCREMOSO ACTIVIA COCO 4*115G,1.0,,1.99,1.99,0.5,A
-2026-08-20,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,6.0,,0.99,5.94,0.0,A
+2026-08-20,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,6.0,6,0.99,5.94,0.0,A
 2026-08-20,Continente,Laticinios/Beb. Veg.,OVOS,1.0,,5.99,5.99,0.0,A
 2026-08-20,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,4.0,1,1.99,7.96,0.0,A
 2026-08-20,Continente,Charcutaria&Queijos,QJ FRES P/BAR S/LACT PHILAD 150,1.0,,1.86,1.86,0.63,A
@@ -763,7 +763,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-09-05,Continente,Congelados,MISTURA COGUMELOS CONTINENTE,2.0,,1.89,3.78,0.0,A
 2026-09-05,Continente,Laticinios/Beb. Veg.,IOG PROTEICO LIQ LINDAHLS STRAC,4.0,,1.99,7.96,3.4,A
 2026-09-05,Continente,Laticinios/Beb. Veg.,OVOS,1.0,,5.99,5.99,0.0,A
-2026-09-05,Continente,Laticinios/Beb. Veg.,LEITE GORDO,1.0,6,5.94,5.94,0.0,A
+2026-09-05,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,6,5.94,5.94,0.0,A
 2026-09-05,Continente,Laticinios/Beb. Veg.,IOG PROT LIQ MIM FRT. TROP 250G,1.0,,1.69,1.69,0.7,A
 2026-09-05,Continente,Laticinios/Beb. Veg.,IOG PROT LIQ MIM MOR/BAN 250G,2.0,,1.69,3.38,1.4,A
 2026-09-05,Continente,Bens Essenciais,MASS COTOVELOS GR RISC CNT 500G,1.0,,0.79,0.79,0.0,A
@@ -1038,7 +1038,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-03,Continente,Soft Drinks,REF C/GAS DR. PEPPER REG.33CL,4.0,,0.77,3.08,0.0,C
 2026-10-03,Continente,Higiene,SL CREMOSO DOYPACK MYLABEL 1L,1.0,,1.59,1.59,0.0,C
 2026-10-03,Continente,Higiene,PASTA DEN COLGATE TOT BRANQ75ML,1.0,,2.99,2.99,1.0,C
-2026-10-03,Continente,Laticinios/Beb. Veg.,LEITE GORDO,1.0,6,5.94,5.94,0.0,A
+2026-10-03,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,6,5.94,5.94,0.0,A
 2026-10-03,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,0.25,1.99,1.99,0.0,A
 2026-10-03,Continente,Bens Essenciais,MASS COTOVELOS GR RISC CNT 500G,1.0,,0.75,0.75,0.0,A
 2026-10-03,Continente,Bens Essenciais,LASANHA C/OVO CONTINENTE 500G,1.0,,1.59,1.59,0.0,A
@@ -1174,7 +1174,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-17,Lidl,Charcutaria&Queijos,SALAME EXTRA FATIADO,1.0,0.15,1.39,1.39,0.0,A
 2026-10-17,Lidl,Frutas e Legumes,PEPINO,1.0,0.668,1.13,1.13,0.0,B
 2026-10-17,Lidl,Frutas e Legumes,TOMATE REDONDO,1.0,0.628,1.0,1.0,0.38,B
-2026-10-17,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,2.0,,0.99,1.98,0.0,B
+2026-10-17,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,2.0,2,0.99,1.98,0.0,B
 2026-10-18,Continente,Mercearia Doce,DRAGEIAS CHOCO M&M S 330G,1.0,,5.49,5.49,1.5,C
 2026-10-18,Continente,Mercearia Doce,SNACK KINDER BUENO BRA T2 3*39G,1.0,,2.99,2.99,0.0,C
 2026-10-18,Continente,Higiene,PASTA AQF WHITE REV LP 75ML,1.0,,1.98,1.98,0.67,C
@@ -1220,7 +1220,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-10-25,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,3,3.55,3.55,0.0,B
 2026-10-25,Lidl,Charcutaria&Queijos,Queijo Ralado Emmental,1.0,0.25,1.69,1.69,0.0,B
 2026-10-25,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
-2026-10-25,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,,0.99,0.99,0.0,B
+2026-10-25,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,1,0.99,0.99,0.0,B
 2026-10-25,Lidl,Laticinios/Beb. Veg.,OVOS,1.0,,4.79,4.79,0.0,B
 2026-10-25,Lidl,Mercearia Salgada,PISTACIOS CALIFORNIA,1.0,,3.39,3.39,0.0,A
 2026-10-25,Lidl,Charcutaria&Queijos,QUEIJO MOZZARELLA RALADO,1.0,0.5,3.79,3.79,0.0,B
@@ -1282,7 +1282,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-01,Lidl,Frutas e Legumes,ALFACE FRISADA,1.0,0.246,0.49,0.49,0.0,B
 2026-11-02,Lidl,Talho,COXA FRANGO,1.0,0.991,4.35,4.35,0.0,B
 2026-11-02,Lidl,Talho,PERNINHA FRANGO,1.0,1.173,5.27,5.27,0.35,B
-2026-11-02,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,,0.99,0.99,0.0,B
+2026-11-02,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,1,0.99,0.99,0.0,B
 2026-11-03,Lidl,Soft Drinks,Coca Cola Zero Lata,1.0,,0.9,0.9,0.0,A
 2026-11-03,Lidl,Mercearia Doce,GOMAS ACIDAS LINGUAS MULTIC,1.0,,0.79,0.79,0.0,A
 2026-11-02,Lidl,Mercearia Doce,GOMAS SORTIDAS TOP MIX,1.0,,0.99,0.99,0.0,A
@@ -1293,7 +1293,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-04,Lidl,Talho,LOMBO DE PORCO,1.0,0.987,4.44,4.44,0.49,B
 2026-11-04,Lidl,Talho,LOMBO DE PORCO,1.0,0.977,4.39,4.39,0.49,B
 2026-11-04,Lidl,Casa-Cozinha/Lavand,Maquina Fazer Crepes-0522791,1.0,,14.99,14.99,0.0,A
-2026-11-04,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,,0.99,0.99,0.0,B
+2026-11-04,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,1,0.99,0.99,0.0,B
 2026-11-04,Lidl,Laticinios/Beb. Veg.,QUEIJO MOZZARELLA RALADO 40,1.0,0.25,1.95,1.95,0.0,B
 2026-11-04,Lidl,Frutas e Legumes,MACA GOLDEN,1.0,1.092,2.17,2.17,0.0,B
 2026-11-04,Lidl,Frutas e Legumes,COGUMELO,1.0,0.5,1.99,1.99,0.0,B
@@ -1303,7 +1303,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-05,Lidl,Casa-Cozinha/Lavand,Maquina Fazer Crepes-0522791,1.0,,14.99,14.99,0.0,A
 2026-11-05,Lidl,Casa-Cozinha/Lavand,Saco de Papel,1.0,,0.15,0.15,0.0,A
 2026-11-05,Lidl,Bens Essenciais,ACUCAR MASCAVADO,1.0,1,2.29,2.29,0.0,A
-2026-11-05,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,,0.99,0.99,0.0,B
+2026-11-05,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,1.0,1,0.99,0.99,0.0,B
 2026-11-05,Lidl,Laticinios/Beb. Veg.,IOGURTE GREGO FRAMBOESA,1.0,,2.35,2.35,0.0,B
 2026-11-05,Lidl,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,1.0,0.25,1.99,1.99,0.0,B
 2026-11-05,Lidl,Charcutaria&Queijos,MORTADELA FATIADA,1.0,0.2,0.99,0.99,0.0,A
@@ -1344,7 +1344,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-07,Continente,Congelados,GEL BAUN/MORA E CONTINENTE 2LT,1.0,,3.29,3.29,0.0,C
 2026-11-07,Continente,Congelados,GEL NATA CONTINENTE 1LT,2.0,,2.69,5.38,0.0,C
 2026-11-07,Continente,Laticinios/Beb. Veg.,NATA UHT  P/BAT CONTINENTE 200,6.0,,0.83,4.98,0.0,A
-2026-11-07,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,6.0,,0.99,5.94,0.0,A
+2026-11-07,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,6.0,6,0.99,5.94,0.0,A
 2026-11-07,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,4.0,1,1.99,7.96,0.0,A
 2026-11-07,Continente,Bens Essenciais,OLEO ALIMENTAR,1.0,3,6.39,6.39,1.78,B
 2026-11-07,Continente,Bens Essenciais,MASSA MACARRAO RISCADO,1.0,0.5,0.79,0.79,0.0,A
@@ -1437,7 +1437,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-11-22,Continente,Limpeza do Lar,PH RENOVA GRAND ROYAL 32R 4F,1.0,,14.99,14.99,14.59,C
 2026-11-22,Continente,Congelados,GEL COCOS CNT 2X180ML,1.0,,2.79,2.79,0.0,C
 2026-11-22,Continente,Congelados,GEL NATA CONTINENTE 1LT,3.0,,2.69,8.07,0.0,C
-2026-11-22,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,6.0,,0.99,5.94,0.0,A
+2026-11-22,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,6.0,6,0.99,5.94,0.0,A
 2026-11-22,Continente,Laticinios/Beb. Veg.,MANTEIGA SEM SAL,2.0,0.5,1.99,3.98,0.0,A
 2026-11-22,Continente,Bens Essenciais,ARROZ BASMATI,1.0,1,1.89,1.89,0.0,A
 2026-11-22,Continente,Talho,MINI SALSICHAS PORCO CONTINENTE,1.0,0.5,3.49,3.49,0.0,A
@@ -1543,7 +1543,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-05,Continente,Casa-Mesa/Mobiliario,GARRAFA C/TP BOLA CORTICA 1.1L,1.0,,4.0,4.0,0.0,C
 2026-12-06,Lidl,Mercearia Doce,CHOCOLATE DE LEITE,6.0,0.6,0.95,5.7,0.0,A
 2026-12-06,Lidl,Mercearia Doce,CHOCOLATE BRANCO,2.0,0.2,0.95,1.9,0.0,A
-2026-12-06,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,2.0,,0.99,1.98,0.0,B
+2026-12-06,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,2.0,2,0.99,1.98,0.0,B
 2026-12-06,Lidl,Frutas e Legumes,BATATA CONS VERMELHA,1.0,4.5,4.49,4.49,0.0,B
 2026-12-06,Lidl,Mercearia Salgada,MAIONESE,1.0,,2.29,2.29,0.0,A
 2026-12-06,Lidl,Congelados,RISSOIS CAMARAO PRE FRITOS,2.0,,2.65,5.3,0.0,A
@@ -1576,7 +1576,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-09,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,1.0,0.5,0.99,0.99,0.0,A
 2026-12-09,Lidl,Soft Drinks,RADLER 2 5,1.0,,0.39,0.39,0.0,A
 2026-12-10,Lidl,Talho,PREPARADO CARNE PIC MISTO,2.0,1,4.78,9.56,0.0,B
-2026-12-10,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,6.0,,0.99,5.94,0.0,B
+2026-12-10,Lidl,Laticinios/Beb. Veg.,LEITE INTEIRO,6.0,6,0.99,5.94,0.0,B
 2026-12-10,Lidl,Mercearia Salgada,KETCHUP PICANTE,1.0,0.5,1.49,1.49,0.0,A
 2026-12-10,Lidl,Soft Drinks,SteamBrew Cerveja Artesanal,2.0,1,0.99,1.98,0.0,A
 2026-12-10,Lidl,Charcutaria&Queijos,MORTADELA FATIADA,1.0,0.2,0.99,0.99,0.0,A
@@ -1606,7 +1606,7 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-12,Continente,Limpeza do Lar,SPRAY WC MISTOLIN EXPRESS 750ML,1.0,,2.89,2.89,2.1,C
 2026-12-12,Continente,Limpeza do Lar,ESF SALVA-UNHAS CONTINENTE 3UN,2.0,,0.45,0.9,0.0,C
 2026-12-12,Continente,Limpeza do Lar,PAPEL VEGETAL,1.0,,1.25,1.25,0.0,C
-2026-12-12,Continente,Laticinios/Beb. Veg.,LEITE GORDO,6.0,6,0.99,5.94,0.0,A
+2026-12-12,Continente,Laticinios/Beb. Veg.,LEITE INTEIRO,6.0,6,0.99,5.94,0.0,A
 2026-12-12,Continente,Laticinios/Beb. Veg.,OVOS,1.0,,6.35,6.35,0.0,A
 2026-12-12,Continente,Bens Essenciais,MASSA HELICES MILANEZA,1.0,0.5,1.09,1.09,0.56,A
 2026-12-12,Continente,Bens Essenciais,MASSA CONCHAS MILANEZA,1.0,0.5,1.09,1.09,0.56,A
