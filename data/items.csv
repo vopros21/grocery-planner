@@ -1756,3 +1756,5 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-29,Lidl,Frutas e Legumes,DIOSPIRO,1.0,0.934,2.42,2.42,0.0,B
 2026-12-29,Lidl,Bens Essenciais,ACUCAR MASCAVADO,1.0,1,2.29,2.29,0.0,A
 2026-12-29,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
+2026-12-28,Lidl,Frutas e Legumes,CEBOLA,1.0,2,2.45,2.45,0.0,B
+2026-12-28,Lidl,Soft Drinks,Coca Cola Regular,1.0,3.5,3.79,3.79,0.5,A
