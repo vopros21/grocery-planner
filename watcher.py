@@ -20,7 +20,7 @@ from pathlib import Path
 from datetime import datetime
 
 from aliases import apply_alias, load_aliases
-from parse_receipt import parse_receipt
+from parse_receipt import read_receipt
 from store import add_pending_receipt
 
 BASE      = Path(__file__).parent
@@ -51,11 +51,12 @@ def process_receipt(path: Path):
 
     print(f"[{datetime.now():%H:%M:%S}] Processing: {path.name}")
     try:
-        items = parse_receipt(str(path))
+        receipt = read_receipt(str(path))
     except Exception as e:
         print(f"  ✗ Parse failed: {e}")
         return
 
+    items, problems = receipt["items"], receipt["check"]["problems"]
     if not items:
         print("  ✗ No items extracted — skipping.")
         return
@@ -78,7 +79,9 @@ def process_receipt(path: Path):
         "store": store,
         "date": date,
         "item_count": len(items),
-        "total": round(total, 2),
+        "total": total,
+        "receipt_number": receipt["number"],
+        "problems": problems,  # shown as a warning in the review UI
         "parsed_at": datetime.now().isoformat(),
     }
 
@@ -92,6 +95,8 @@ def process_receipt(path: Path):
 
     needs_review = sum(1 for i in items if i.get("needs_weight"))
     print(f"  ✓ {len(items)} items | {needs_review} need weight | queued as {receipt_id}")
+    for p in problems:
+        print(f"  ⚠ {p}")
     print(f"  → Open {link(UI_URL)} to review")
 
 

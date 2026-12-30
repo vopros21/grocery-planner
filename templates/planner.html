@@ -98,6 +98,7 @@
   }
   .history-chart { position: relative; height: 240px; width: 100%; margin-bottom: 12px; }
   .history-summary { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .was { color: var(--muted); margin-left: 4px; }
   .tag.promo { background: #fff4d6; color: #8a5a00; margin-left: 6px; }
   @media (max-width: 767px) {
     dialog.history {
@@ -120,7 +121,7 @@
 </style>
 </head>
 <body>
-<div class="version-tag">v20261206-1</div>
+<div class="version-tag">v20261230-1</div>
 
 <datalist id="categoryOptions">
   {% for c in known_categories %}
@@ -420,7 +421,7 @@ function renderHistory(h) {
   // Table, newest first (already ordered by getProductHistory)
   const table = document.createElement("table");
   const head = table.createTHead().insertRow();
-  ["Date", "Store", "Qty", "Price per item"].forEach(t => {
+  ["Date", "Store", "Qty", "Paid per kg / L / item"].forEach(t => {
     const th = document.createElement("th"); th.textContent = t; head.appendChild(th);
   });
   const tbody = table.createTBody();
@@ -431,9 +432,14 @@ function renderHistory(h) {
     historyCell(tr, r.is_weight ? `${fmtNum(r.weight_kg)} ${r.price_unit}` : fmtNum(r.qty));
     const priceTd = historyCell(tr, fmtEur(r.price) + (r.is_weight ? "/" + r.price_unit : ""));
     if (r.discount > 0) {
+      const was = document.createElement("s");
+      was.className = "was";
+      was.title = "Price before the discount";
+      was.textContent = fmtEur(r.original_price);
+      priceTd.append(" ", was);
       const tag = document.createElement("span");
       tag.className = "tag promo";
-      tag.textContent = "promo −" + fmtEur(r.discount);
+      tag.textContent = "promo −" + fmtEur(r.discount) + " on whole line";
       priceTd.appendChild(tag);
     }
   }

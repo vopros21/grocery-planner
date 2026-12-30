@@ -28,6 +28,7 @@ from statistics import median
 from flask import Blueprint, render_template, request, redirect, url_for, jsonify, abort
 
 from github_sync import push_to_github
+from prices import original_total
 
 BASE_DIR = Path(__file__).resolve().parent
 ITEMS_CSV = BASE_DIR / "data" / "items.csv"
@@ -369,8 +370,10 @@ def get_product_history(rows, key, category_overrides=None):
     compute_product_stats: normalize_name key, corrupted rows dropped,
     category from resolve_category), newest first, plus a price summary.
 
-    Price per item is unit_price for unit items and total_price / weight_kg
-    (EUR/kg, or EUR/L for drinks) for weight items. The summary only covers rows sold in the
+    "price" is what was paid (see prices.py): total_price / qty for unit items and
+    total_price / weight_kg (EUR/kg, or EUR/L for drinks) for weight items.
+    "original_price" is the same before the discount, None if there was none, and
+    "discount" is the saving on the whole line. Both are only for display. The summary only covers rows sold in the
     product's majority unit, so EUR/kg and EUR/un prices are never mixed. Values are left unrounded — formatting is
     the caller's job (and keeps the JS port in index.html bit-identical).
     """
@@ -409,15 +412,18 @@ def get_product_history(rows, key, category_overrides=None):
     for d, r in dated_items:
         weight_kg = _to_float(r.get("weight_kg"))
         is_weight = weight_kg > 0
+        size = weight_kg if is_weight else _to_float(r.get("qty")) or 1.0
+        discount = _to_float(r.get("discount"))
         history.append({
             "date": d.isoformat(),
             "store": r.get("store", ""),
             "is_weight": is_weight,
             "qty": _to_float(r.get("qty")),
             "weight_kg": weight_kg if is_weight else None,
-            "price": _to_float(r.get("total_price")) / weight_kg if is_weight else _to_float(r.get("unit_price")),
+            "price": _to_float(r.get("total_price")) / size,
+            "original_price": float(original_total(r)) / size if discount > 0 else None,
             "price_unit": unit_type if is_weight else "un",
-            "discount": _to_float(r.get("discount")),
+            "discount": discount,
         })
 
     # Summary/chart unit = the unit most rows were sold in (ties -> kg, like

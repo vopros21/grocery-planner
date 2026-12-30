@@ -23,6 +23,7 @@ from analysis import (
     get_known_categories,
 )
 from cheapest import cheapest_bp
+from prices import csv_number, dec, paid_per_unit
 from weights import build_history, suggest_weight
 
 app = Flask(__name__)
@@ -120,6 +121,9 @@ HTML = """
   .btn-discard { background: #f2f2f7; color: #3a3a3c; }
   .btn-discard:hover { background: #e5e5ea; }
 
+  .warning { background: #fff4e5; color: #7a3e00; border: 1px solid #ff9500; border-radius: 8px;
+             margin: 12px 20px; padding: 10px 14px; font-size: 14px; }
+
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
            background: #1d1d1f; color: #fff; padding: 12px 24px; border-radius: 10px;
            font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none; }
@@ -173,6 +177,12 @@ HTML = """
     </div>
   </div>
 
+  {% if meta.problems %}
+  <div class="warning" role="alert"><strong>⚠ This receipt does not add up. Check it before saving.</strong>
+    {% for p in meta.problems %}<div>{{ p }}</div>{% endfor %}
+  </div>
+  {% endif %}
+
   <form method="POST" action="/confirm/{{ rid }}" class="receipt-form" data-rid="{{ rid }}">
     <input type="hidden" name="row_indices" value="">
     <table data-next-idx="{{ items|length }}" data-store="{{ meta.store }}">
@@ -182,8 +192,8 @@ HTML = """
           <th>Product</th>
           <th>Category</th>
           <th style="text-align:center">Qty</th>
-          <th style="text-align:right">Unit €</th>
-          <th style="text-align:right">Total €</th>
+          <th style="text-align:right">Paid / unit €</th>
+          <th style="text-align:right">Paid total €</th>
           <th>Weight kg / L</th>
           <th></th>
         </tr>
@@ -198,7 +208,7 @@ HTML = """
             <input type="text" class="edit-field" name="name_{{ loop.index0 }}"
                    value="{{ item.name }}" data-default-readonly="true" readonly>
             {% if item.needs_weight %}<span class="flag">⚖ weight</span>{% endif %}
-            {% if item.discount %}<br><span class="discount">-€{{ "%.2f"|format(item.discount) }} saved</span>{% endif %}
+            {% if item.discount %}<br><span class="discount">€{{ "%.2f"|format(item.discount) }} saved on this line, already taken off</span>{% endif %}
           </td>
           <td class="cat-cell">
             <input type="text" class="edit-field" name="category_{{ loop.index0 }}"
@@ -462,8 +472,10 @@ def confirm(receipt_id):
 
         category = request.form.get(f"category_{idx}", old.get("category", "")).strip()
         qty = _float(f"qty_{idx}", old.get("qty", 1.0) or 1.0)
-        unit_price = _float(f"unit_price_{idx}", old.get("unit_price", 0.0) or 0.0)
-        total_price = _float(f"total_price_{idx}", old.get("total_price", 0.0) or 0.0)
+        # The total is what was paid; the price per unit always follows from it
+        # (the form shows it rounded to cents).
+        total_price = dec(request.form.get(f"total_price_{idx}", "").strip() or old.get("total_price", 0))
+        unit_price = paid_per_unit(total_price, qty)
 
         weight_val = request.form.get(f"weight_{idx}", "").strip()
         weight_kg = weight_val if weight_val != "" else old.get("weight_kg", "")
@@ -471,9 +483,9 @@ def confirm(receipt_id):
         item = {
             "name": name,
             "qty": qty,
-            "unit_price": unit_price,
-            "total_price": total_price,
-            "discount": old.get("discount", 0.0),
+            "unit_price": csv_number(unit_price),
+            "total_price": csv_number(total_price),
+            "discount": csv_number(old.get("discount", 0)),
             "category": category,
             "needs_weight": old.get("needs_weight", False),
             "weight_kg": weight_kg,

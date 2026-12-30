@@ -19,6 +19,7 @@ BASE.mkdir(exist_ok=True)
 ITEMS_CSV = BASE / "items.csv"
 PENDING_JSON = BASE / "pending.json"
 
+# What each price field means: prices.py.
 FIELDNAMES = [
     "date", "store", "category", "name",
     "qty", "weight_kg", "unit_price", "total_price", "discount",
@@ -63,7 +64,7 @@ def load_pending() -> dict:
 
 def save_pending(pending: dict):
     with open(PENDING_JSON, "w", encoding="utf-8") as f:
-        json.dump(pending, f, indent=2, ensure_ascii=False)
+        json.dump(pending, f, indent=2, ensure_ascii=False, default=float)  # Decimal -> number
 
 
 def add_pending_receipt(receipt_id: str, meta: dict, items: list[dict]):

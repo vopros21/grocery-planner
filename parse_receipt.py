@@ -1,24 +1,33 @@
 """
-parse_receipt.py — extract line items from Continente (and future Lidl) PDF receipts.
+parse_receipt.py — extract line items from Continente and Lidl receipts.
 
-Returns a list of dicts:
-  {
-    "name": str,         # raw product name from receipt
-    "qty": float,        # unit count (1 if single)
-    "unit_price": float, # price per unit
-    "total_price": float,# qty * unit_price
-    "category": str,     # section header (Talho, Peixaria, …)
-    "needs_weight": bool,# True if weight must be filled in manually
-    "store": str,        # "Continente" | "Lidl"
-    "date": str,         # ISO date "YYYY-MM-DD"
-  }
+read_receipt(path) returns {"store", "date", "number", "items", "check"}:
+
+  items   list of dicts, one per product line. Money is Decimal and follows the
+          price model in prices.py:
+            name, category, qty, weight_kg, iva_band, store, date
+            total_price   paid for the whole line, after discounts
+            discount      saving on the whole line (already taken off), 0 if none
+            unit_price    total_price / qty
+            printed_total the amount printed on the item's own line
+            needs_weight  True if weight must be filled in manually
+  check   does it add up to the total on the receipt? See _check().
+
+parse_receipt(path) returns only the items.
+
+This is the only file that knows how each shop prints its discounts:
+  Lidl        prints the price BEFORE the discount, so the discount lines are subtracted.
+  Continente  prints the price PAID, so the savings are only recorded.
 """
 
 import re
 import sys
 import pdfplumber
 from datetime import datetime
+from decimal import Decimal
 from pathlib import Path
+
+from prices import ZERO, paid_per_unit
 
 # -------------------------------------------------------------------
 # Helpers
@@ -43,12 +52,16 @@ ITEM_LINE_RE = re.compile(
 # Item line with no price yet (next line will be "N X price  total")
 ITEM_NO_PRICE_RE = re.compile(r"^\(([ABC])\)\s+(.+)$")
 
-# Multi-unit continuation line:  "2 X 1,15  2,30"
+# Multi-unit continuation line:  "2 X 1,15  2,30", or weighed: "4,242 X 0,99 4,20"
 MULTI_UNIT_RE = re.compile(
-    r"^(\d+)\s+[Xx]\s+([\d]+[,.][\d]{2})\s+([\d]+[,.][\d]{2})$"
+    r"^(\d+(?:[,.]\d+)?)\s+[Xx]\s+([\d]+[,.][\d]{2})\s+([\d]+[,.][\d]{2})$"
 )
 
-POUPANCA_RE = re.compile(r"^POUPANCA\s+([\d]+[,.][\d]{2})$", re.I)
+# Savings on the item above, already taken off its printed price. "ACUMULA EM CARTAO"
+# is NOT one of them: that is card credit for a later purchase.
+SAVING_RE = re.compile(r"^(?:POUPANCA|DESCONTO\s+DIRETO)\s+([\d]+[,.][\d]{2})$", re.I)
+# Bottle/can deposit: "NS VALOR DE DEPOSITO 2UN  0,20", or with the price on the next line.
+CONTINENTE_DEPOSIT_RE = re.compile(r"^NS\s+VALOR\s+DE\s+DEPOSITO\b.*?(?:\s([\d]+[,.][\d]{2}))?$", re.I)
 SUBTOTAL_RE = re.compile(r"^SUBTOTAL\b", re.I)
 # Some receipts (e.g. Wells pharmacy, still under the Continente umbrella) have
 # no SUBTOTAL line at all — they go straight to TOTAL A PAGAR instead. Also
@@ -64,8 +77,25 @@ DATE_DDMMYYYY_RE = re.compile(r"\b(\d{2}/\d{2}/\d{4})\b")
 DATE_ISO_RE = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
 
 
-def _parse_price(s: str) -> float:
-    return float(s.replace(",", "."))
+AMOUNT = r"(\d{1,3}(?:\.\d{3})+,\d{2}|\d+[,.]\d{2})"  # 96,90 or 1.790,08
+
+
+def _parse_price(s: str) -> Decimal:
+    if "," in s:
+        s = s.replace(".", "").replace(",", ".")
+    return Decimal(s)
+
+
+def _item(name, qty, printed_total, iva, store, date, category="", needs_weight=False) -> dict:
+    return {"name": name, "qty": qty, "unit_price": ZERO, "total_price": printed_total,
+            "printed_total": printed_total, "discount": Decimal("0.00"), "category": category,
+            "needs_weight": needs_weight, "weight_kg": "", "store": store, "date": date, "iva_band": iva}
+
+
+def _finish(items: list[dict]) -> list[dict]:
+    for i in items:
+        i["unit_price"] = paid_per_unit(i["total_price"], i["qty"])
+    return items
 
 
 def _detect_store(lines: list[str]) -> str:
@@ -166,7 +196,7 @@ def extract_text_dedup(page, x_tolerance: float = 1, y_tolerance: float = 1) -> 
 #     This is the opposite convention from Continente's POUPANCA, where
 #     VALOR is already the paid price. To keep total_price meaning "amount
 #     actually paid" consistently across stores, the discount is subtracted
-#     here (Continente's is not — see POUPANCA handling above).
+#     here (Continente's is not, see SAVING_RE).
 #   - No SUBTOTAL line; item list ends at "Total    10,19"
 
 LIDL_ITEM_RE = re.compile(
@@ -180,7 +210,7 @@ LIDL_ITEM_RE = re.compile(
 # on the final PRICE + BAND at end of line), leaving qty stuck at 1.0 and
 # unit_price wrongly equal to total_price.
 LIDL_MULTI_UNIT_RE = re.compile(
-    r"^(.+?)\s+([\d]+[,.][\d]{2})\s+[Xx]\s+(\d+)\s+([\d]+[,.][\d]{2})\s+([A-Z])$"
+    r"^(.+?)\s+([\d]+[,.][\d]{2})\s+[Xx]\s*(\d+)\s+([\d]+[,.][\d]{2})\s+([A-Z])$"
 )
 
 # Fallback for the name/price-collision bug that extract_text_dedup() fixes
@@ -193,164 +223,128 @@ LIDL_MULTI_UNIT_RE = re.compile(
 # Checked after LIDL_MULTI_UNIT_RE fails to match. unit_price is recovered
 # as total_price / qty.
 LIDL_MULTI_UNIT_NO_UNITPRICE_RE = re.compile(
-    r"^(.+?)\s+[Xx]\s+(\d+)\s+([\d]+[,.][\d]{2})\s+([A-Z])$"
+    r"^(.+?)\s+[Xx]\s*(\d+)\s+([\d]+[,.][\d]{2})\s+([A-Z])$"
 )
 
 LIDL_WEIGHT_RE = re.compile(
     r"^([\d]+[,.]\d+)\s+kg\s+[Xx]\s+([\d]+[,.][\d]{2})\s+EUR/kg$", re.I
 )
 
-LIDL_DISCOUNT_RE = re.compile(
-    r"^DESCONTO\s+\d+%\s+-?([\d]+[,.][\d]{2})$", re.I
-)
+# Older layout: the item line has only the total, qty and unit price come below it:
+#   "SteamBrew Cerveja Artesanal 1,98 A"
+#   "2 x 0,99"
+LIDL_QTY_BELOW_RE = re.compile(r"^(\d+)\s*[Xx]\s*([\d]+[,.][\d]{2})$")
 
-# App/photo receipts (e.g. LidlPlus digital receipt) use a plain "Promoção"
-# line instead of PDF receipts' "DESCONTO N%" — same meaning (amount to
-# subtract from the item just above), different wording/no percent shown.
-LIDL_PROMOCAO_RE = re.compile(
-    r"^Promo[cç][aã]o\s+-?([\d]+[,.][\d]{2})$", re.I
+# Discount on the item above. Every label found in the receipts so far:
+#   "Promoção -0,20", "Promoção Lidl Plus -0,80", "DESCONTO 20% -0,71",
+#   "Promocao Pague1,65E -0,44", "PromocaoPague 1,39E -0,35",
+#   "Promocao 4e1Gratis -0,45", "Promocao L12P2,39E -0,37"
+# So: anything may stand between the first word and the amount at the end. The minus
+# may be missing only after the plain labels, where OCR can lose it.
+LIDL_DISCOUNT_RE = re.compile(
+    r"^(?:(?:Promo[cç][aã]o|DESCONTO).*?\s-\s?|(?:Promo[cç][aã]o(?:\s+Lidl\s+Plus)?|DESCONTO\s+\d+\s?%)\s+)"
+    r"([\d]+[,.][\d]{2})$", re.I
 )
 
 # Bottle/can deposit ("Depósito 0.10") — the 0,10€ is refundable via the
 # in-store return machine, not money actually spent on groceries. Excluded
 # from the item list entirely rather than categorised, per Mike.
-LIDL_DEPOSIT_RE = re.compile(r"^Dep[oó]sito\b", re.I)
+# Counted in the check against the total.
+LIDL_DEPOSIT_RE = re.compile(r"^Dep[oó]sito\b.*?([\d]+[,.][\d]{2})(?:\s+[A-Z])?$", re.I)
 
 # End-of-items marker: "Total    10,19" — must NOT match "Total Poupança"
 # (the savings-summary line further down), so it requires a number right
 # after "Total".
-LIDL_TOTAL_RE = re.compile(r"^Total\s+[\d]+[,.][\d]{2}$")
+LIDL_TOTAL_RE = re.compile(rf"^Total\s+{AMOUNT}$", re.I)
 
 
-def parse_lidl(lines: list[str], store: str, date: str) -> list[dict]:
-    items = []
+def parse_lidl(lines: list[str], store: str, date: str) -> tuple[list[dict], dict]:
+    """(items, facts for _check)"""
+    items, deposits, total = [], ZERO, None
+    after_deposit = False  # "2 x 0,10" below a deposit belongs to the deposit
 
-    for raw in lines:
+    end = len(lines)
+    for n, raw in enumerate(lines):
         line = raw.strip()
-        if not line:
-            continue
 
         # Stop at the Total line or MULTIBANCO — everything below is
         # payment/tax-summary info, not items. Lidl receipts have no
         # SUBTOTAL marker at all.
-        if LIDL_TOTAL_RE.match(line) or line.upper().startswith("MULTIBANCO"):
+        m = LIDL_TOTAL_RE.match(line)
+        if m or line.upper().startswith("MULTIBANCO"):
+            total, end = _parse_price(m.group(1)) if m else None, n
             break
 
-        # ── Weight continuation line — attach to the item just added ──
         m = LIDL_WEIGHT_RE.match(line)
         if m:
-            weight_kg = _parse_price(m.group(1))
             if items:
-                items[-1]["weight_kg"] = weight_kg
+                items[-1]["weight_kg"] = _parse_price(m.group(1))
             continue
 
-        # ── DESCONTO line — subtract from the item just added ─────────
+        # The printed price is before discount, so this is where it is taken off.
         m = LIDL_DISCOUNT_RE.match(line)
         if m:
-            discount = _parse_price(m.group(1))
             if items:
-                items[-1]["discount"] += discount
-                items[-1]["total_price"] -= discount
-                items[-1]["unit_price"] = items[-1]["total_price"]
+                items[-1]["discount"] += _parse_price(m.group(1))
+                items[-1]["total_price"] -= _parse_price(m.group(1))
             continue
 
-        # ── Promoção line (app/photo receipts) — same handling as DESCONTO ──
-        m = LIDL_PROMOCAO_RE.match(line)
+        m = LIDL_QTY_BELOW_RE.match(line)
         if m:
-            discount = _parse_price(m.group(1))
-            if items:
-                items[-1]["discount"] += discount
-                items[-1]["total_price"] -= discount
-                items[-1]["unit_price"] = items[-1]["total_price"]
+            qty = Decimal(m.group(1))
+            if items and not after_deposit and qty * _parse_price(m.group(2)) == items[-1]["printed_total"]:
+                items[-1]["qty"] = qty
             continue
 
-        # ── Bottle/can deposit — not a purchase, skip entirely ─────────
-        if LIDL_DEPOSIT_RE.match(line):
+        # ── Bottle/can deposit — not a purchase, but part of the total ──
+        m = LIDL_DEPOSIT_RE.match(line)
+        if m:
+            deposits += _parse_price(m.group(1))
+            after_deposit = True
             continue
 
-        # ── Multi-unit item line: "NAME  UNIT_PRICE x QTY  TOTAL_PRICE  BAND" ──
-        # Must be checked before the plain item pattern below (see comment
-        # on LIDL_MULTI_UNIT_RE) or the "x N" gets absorbed into the name.
+        # Multi-unit patterns come before the plain one (see LIDL_MULTI_UNIT_RE),
+        # or the "x N" gets absorbed into the name.
         m = LIDL_MULTI_UNIT_RE.match(line)
         if m:
-            name, unit_price_str, qty_str, total_price_str, iva = m.groups()
-            items.append({
-                "name": name.strip(),
-                "qty": float(qty_str),
-                "unit_price": _parse_price(unit_price_str),
-                "total_price": _parse_price(total_price_str),
-                "discount": 0.0,
-                "category": "",
-                "needs_weight": False,
-                "weight_kg": "",
-                "store": store,
-                "date": date,
-                "iva_band": iva,
-            })
-            continue
+            name, _unit, qty, printed, iva = m.groups()
+        elif m := LIDL_MULTI_UNIT_NO_UNITPRICE_RE.match(line):
+            name, qty, printed, iva = m.groups()
+        elif m := LIDL_ITEM_RE.match(line):
+            name, printed, iva = m.groups()
+            qty = 1
+        else:
+            continue  # headers, dashes
+        # Lidl prints no sections, so there is no category here. The review UI
+        # suggests one from category_overrides.json.
+        items.append(_item(name.strip(), Decimal(qty), _parse_price(printed), iva, store, date))
+        after_deposit = False
 
-        # ── Multi-unit item line, unit price missing (collision-dedup case) ──
-        m = LIDL_MULTI_UNIT_NO_UNITPRICE_RE.match(line)
-        if m:
-            name, qty_str, total_price_str, iva = m.groups()
-            qty = float(qty_str)
-            total_price = _parse_price(total_price_str)
-            items.append({
-                "name": name.strip(),
-                "qty": qty,
-                "unit_price": round(total_price / qty, 2),
-                "total_price": total_price,
-                "discount": 0.0,
-                "category": "",
-                "needs_weight": False,
-                "weight_kg": "",
-                "store": store,
-                "date": date,
-                "iva_band": iva,
-            })
-            continue
-
-        # ── Standard item line: "NAME   PRICE  BAND" ───────────────────
-        m = LIDL_ITEM_RE.match(line)
-        if m:
-            name, price_str, iva = m.group(1).strip(), m.group(2), m.group(3)
-            total_price = _parse_price(price_str)
-            items.append({
-                "name": name,
-                "qty": 1.0,
-                "unit_price": total_price,
-                "total_price": total_price,
-                "discount": 0.0,
-                # Lidl receipts print no per-item category/section headers.
-                # Left empty for now — plan is to map product names to
-                # categories via a lookup dict once one exists (Mike's
-                # basket is fairly repetitive, so it shouldn't need to be
-                # large). Revisit here once that dict is built.
-                "category": "",
-                "needs_weight": False,  # weight (if any) comes pre-filled below
-                "weight_kg": "",
-                "store": store,
-                "date": date,
-                "iva_band": iva,
-            })
-            continue
-
-        # Anything else (headers, dashes, totals table rows) — ignore
-
-    return items
+    # "¦ Total Poupança ¦" with "¦ 1,23EUR ¦" on the next line. A check, not a discount.
+    savings = None
+    for n in range(end, len(lines) - 1):
+        if re.search(r"Total\s+Poupan[cç]a", lines[n], re.I):
+            m = re.search(rf"{AMOUNT}\s*EUR", lines[n] + " " + lines[n + 1])
+            savings = _parse_price(m.group(1)) if m else None
+            break
+    # Returned bottles, used as payment: "DEPOSITO 0,70" below the total.
+    adjustments = [(m.group(0), _parse_price(m.group(1))) for line in lines[end:]
+                   if (m := LIDL_DEPOSIT_RE.match(line.strip()))]
+    return _finish(items), {"total": total, "deposits": deposits, "savings": savings, "adjustments": adjustments}
 
 
 # -------------------------------------------------------------------
 # Main parser
 # -------------------------------------------------------------------
 
-def parse_continente(lines: list[str], store: str, date: str) -> list[dict]:
-    items = []
+def parse_continente(lines: list[str], store: str, date: str) -> tuple[list[dict], dict]:
+    """(items, facts for _check)"""
+    items, deposits = [], ZERO
     current_category = "Uncategorised"
-    pending_item = None          # carries (iva, name) waiting for multi-unit line
-    last_item_idx = None         # index into items[] of the most recently added item
+    pending = None          # (iva, name) of an item, or "deposit", whose price is on the next line
 
-    for raw in lines:
+    end = len(lines)
+    for n, raw in enumerate(lines):
         line = raw.strip()
         if not line:
             continue
@@ -360,81 +354,93 @@ def parse_continente(lines: list[str], store: str, date: str) -> list[dict]:
         # Not every receipt has SUBTOTAL (e.g. Wells goes straight to TOTAL A
         # PAGAR), so all three markers are checked.
         if SUBTOTAL_RE.match(line) or TOTAL_RE.match(line) or IVA_TABLE_HEADER_RE.match(line):
+            end = n
             break
 
-        # ── Section header ───────────────────────────────────────────
         m = CATEGORY_RE.match(line)
         if m:
             current_category = m.group(1).strip()
-            pending_item = None
+            pending = None
             continue
 
-        # ── POUPANCA (discount) — attach to last item ────────────────
-        # VALOR on the receipt is already the discounted price paid.
-        # POUPANCA is the saving on top — record it separately, don't subtract.
-        m = POUPANCA_RE.match(line)
+        # The printed price is the price paid: the saving is recorded, never subtracted.
+        m = SAVING_RE.match(line)
         if m:
-            discount = _parse_price(m.group(1))
             if items:
-                items[-1]["discount"] = items[-1].get("discount", 0.0) + discount
-            pending_item = None
+                items[-1]["discount"] += _parse_price(m.group(1))
+            pending = None
+            continue
+
+        # Deposit — not a purchase, but part of the total.
+        m = CONTINENTE_DEPOSIT_RE.match(line)
+        if m:
+            if m.group(1):
+                deposits += _parse_price(m.group(1))
+            pending = None if m.group(1) else "deposit"
             continue
 
         # ── Multi-unit continuation  "2 X 1,15  2,30" ───────────────
-        if pending_item:
-            m = MULTI_UNIT_RE.match(line)
-            if m:
-                qty = int(m.group(1))
-                unit_price = _parse_price(m.group(2))
-                total_price = _parse_price(m.group(3))
-                iva, name = pending_item
-                needs_weight = bool(WEIGHT_SUFFIXES.search(name))
-                items.append({
-                    "name": name,
-                    "qty": float(qty),
-                    "unit_price": unit_price,
-                    "total_price": total_price,
-                    "discount": 0.0,
-                    "category": current_category,
-                    "needs_weight": needs_weight,
-                    "store": store,
-                    "date": date,
-                    "iva_band": iva,
-                })
-                pending_item = None
-                continue
+        m = MULTI_UNIT_RE.match(line) if pending else None
+        if m:
+            amount, printed = _parse_price(m.group(1)), _parse_price(m.group(3))
+            if pending == "deposit":
+                deposits += printed
+            else:
+                iva, name = pending
+                # "4,242 X 0,99" is one piece of 4.242 kg, not 4.242 pieces.
+                weighed = amount != amount.to_integral_value()
+                items.append(_item(name, Decimal(1) if weighed else amount, printed, iva, store, date, current_category,
+                                   not weighed and bool(WEIGHT_SUFFIXES.search(name))))
+                if weighed:
+                    items[-1]["weight_kg"] = amount
+            pending = None
+            continue
 
-        # ── Standard item line with price ────────────────────────────
         m = ITEM_LINE_RE.match(line)
         if m:
-            iva, name, price_str = m.group(1), m.group(2).strip(), m.group(3)
-            total_price = _parse_price(price_str)
-            needs_weight = bool(WEIGHT_SUFFIXES.search(name))
-            items.append({
-                "name": name,
-                "qty": 1.0,
-                "unit_price": total_price,
-                "total_price": total_price,
-                "discount": 0.0,
-                "category": current_category,
-                "needs_weight": needs_weight,
-                "store": store,
-                "date": date,
-                "iva_band": iva,
-            })
-            pending_item = None
+            iva, name, printed = m.group(1), m.group(2).strip(), m.group(3)
+            items.append(_item(name, Decimal(1), _parse_price(printed), iva, store, date, current_category,
+                               bool(WEIGHT_SUFFIXES.search(name))))
+            pending = None
             continue
 
-        # ── Item line without price (multi-unit, next line follows) ──
+        # Item line without price: a multi-unit line follows. Anything else
+        # ("ACUMULA EM CARTAO", notes) is not about the price paid.
         m = ITEM_NO_PRICE_RE.match(line)
-        if m:
-            pending_item = (m.group(1), m.group(2).strip())
-            continue
+        pending = (m.group(1), m.group(2).strip()) if m else None
 
-        # Anything else — reset pending
-        pending_item = None
+    facts = {"total": None, "deposits": deposits, "savings": None, "adjustments": []}
+    for raw in lines[end:]:
+        line = raw.strip()
+        if m := re.match(rf"^(?:SUBTOTAL|TOTAL\s+A\s+PAGAR)\s+{AMOUNT}$", line, re.I):
+            if facts["total"] is None:  # SUBTOTAL if there is one: it is before receipt-level discounts
+                facts["total"] = _parse_price(m.group(1))
+        elif m := re.match(rf"^Total\s+de\s+descontos\s+e\s+poupancas\s+{AMOUNT}$", line, re.I):
+            facts["savings"] = _parse_price(m.group(1))
+        elif m := re.match(rf"^Desconto\b.*?\s-?{AMOUNT}$", line, re.I):
+            facts["adjustments"].append((line, _parse_price(m.group(1))))
+    return _finish(items), facts
 
-    return items
+
+def _check(items: list[dict], facts: dict) -> dict:
+    """Compare the items with the totals printed on the receipt. "problems" is empty
+    when everything adds up; otherwise it is shown as a warning in the review UI.
+
+    "adjustments" are discounts or card balance used on the whole receipt, and returned
+    bottles. They are not spread over the items: the total compared here is before them."""
+    paid = sum((i["total_price"] for i in items), ZERO)
+    saved = sum((i["discount"] for i in items), ZERO)
+    problems = []
+    if facts["total"] is None:
+        problems.append("No total found on the receipt, so the prices could not be checked.")
+    elif paid + facts["deposits"] != facts["total"]:
+        deposits = f" + deposits €{facts['deposits']:.2f}" if facts["deposits"] else ""
+        problems.append(f"Items €{paid:.2f}{deposits} do not add up to the receipt total €{facts['total']:.2f} "
+                        f"(difference €{paid + facts['deposits'] - facts['total']:+.2f}).")
+    if facts["savings"] is not None and saved != facts["savings"]:
+        problems.append(f"Discounts on the items €{saved:.2f} differ from the savings printed on the receipt "
+                        f"€{facts['savings']:.2f}.")
+    return {"paid": paid, "discount": saved, **facts, "problems": problems}
 
 
 # -------------------------------------------------------------------
@@ -524,55 +530,40 @@ def extract_text_from_image(path: str) -> list[str]:
     return lines
 
 
-def parse_image(path: str) -> list[dict]:
-    lines = extract_text_from_image(path)
-    store = _detect_store(lines)
-    date = _detect_date(lines)
-
-    if store == "Continente":
-        return parse_continente(lines, store, date)
-    if store == "Lidl":
-        return parse_lidl(lines, store, date)
-
-    raise NotImplementedError(f"Parser not yet implemented for store: {store}")
-
-
 # -------------------------------------------------------------------
 # Entry point
 # -------------------------------------------------------------------
 
-def parse_pdf(path: str) -> list[dict]:
-    with pdfplumber.open(path) as pdf:
-        lines = []
-        for page in pdf.pages:
-            text = extract_text_dedup(page) or ""
-            lines.extend(text.splitlines())
-
-    store = _detect_store(lines)
-    date = _detect_date(lines)
-
-    if store == "Continente":
-        return parse_continente(lines, store, date)
-
-    if store == "Lidl":
-        return parse_lidl(lines, store, date)
-
-    raise NotImplementedError(f"Parser not yet implemented for store: {store}")
-
-
+PARSERS = {"Continente": parse_continente, "Lidl": parse_lidl}
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg"}
+RECEIPT_NUMBER_RE = re.compile(r"^N(?:o|ro)\s*:\s*(F[A-Z]\s?\w+/\d+)")
+
+
+def extract_text_from_pdf(path: str) -> list[str]:
+    with pdfplumber.open(path) as pdf:
+        return [line for page in pdf.pages for line in (extract_text_dedup(page) or "").splitlines()]
+
+
+def read_lines(lines: list[str]) -> dict:
+    """Parse the text of a receipt, wherever it came from."""
+    store, date = _detect_store(lines), _detect_date(lines)
+    if store not in PARSERS:
+        raise NotImplementedError(f"Parser not yet implemented for store: {store}")
+    items, facts = PARSERS[store](lines, store, date)
+    number = next((m.group(1) for line in lines if (m := RECEIPT_NUMBER_RE.match(line.strip()))), "")
+    return {"store": store, "date": date, "number": number, "items": items, "check": _check(items, facts)}
+
+
+def read_receipt(path: str) -> dict:
+    """Unified entry point for a PDF or a photo, with the check against the total."""
+    image = Path(path).suffix.lower() in IMAGE_EXTENSIONS
+    return read_lines(extract_text_from_image(path) if image else extract_text_from_pdf(path))
 
 
 def parse_receipt(path: str) -> list[dict]:
-    """Unified entry point — dispatches on extension. Use this from
-    watcher.py instead of calling parse_pdf/parse_image directly."""
-    ext = path.lower().rsplit(".", 1)[-1]
-    if f".{ext}" in IMAGE_EXTENSIONS:
-        return parse_image(path)
-    return parse_pdf(path)
+    return read_receipt(path)["items"]
 
 
 if __name__ == "__main__":
-    import sys, json
-    items = parse_receipt(sys.argv[1])
-    print(json.dumps(items, indent=2, ensure_ascii=False))
+    import json
+    print(json.dumps(read_receipt(sys.argv[1]), indent=2, ensure_ascii=False, default=float))

@@ -12,6 +12,7 @@ everything here is compared per ONE unit of qty, at the price before discount.
 """
 
 from analysis import _to_float, normalize_name
+from prices import original_total
 
 PRICE_DRIFT = 0.25
 
@@ -19,7 +20,7 @@ PRICE_DRIFT = 0.25
 def _list_price(row: dict) -> float:
     """Price of one unit before discount."""
     qty = _to_float(row.get("qty")) or 1.0
-    return (_to_float(row.get("total_price")) + _to_float(row.get("discount"))) / qty
+    return float(original_total(row)) / qty
 
 
 def _is_pack_size(kg: float) -> bool:

@@ -51,14 +51,27 @@ cd grocer
 | name         | Product name as printed on receipt         |
 | qty          | Unit count (1, 2, 6, …)                   |
 | weight_kg    | Filled in review for LS/FRAC items         |
-| unit_price   | Price per unit before discount             |
-| total_price  | Actual amount paid (after discount)        |
-| discount     | Amount saved on this item                  |
+| unit_price   | Paid price of one unit: total_price / qty  |
+| total_price  | Paid for the whole line, after discounts   |
+| discount     | Saved on the whole line, 0 if none. Already taken off total_price: never subtract it again |
 | iva_band     | A (6%) / B (13%) / C (23%)                |
 
-## Extending for Lidl
+## Prices and discounts
 
-Add a `parse_lidl()` function in `parse_receipt.py` and call it when `store == "Lidl"`. The store detection already looks for "LIDL" in the receipt header.
+Every price is the price **paid**. The model is in `prices.py`; the original price is `total_price + discount`.
+Only `parse_receipt.py` knows how each shop prints a discount: Lidl prints the price before it, so the discount lines
+are subtracted; Continente prints the price paid, so `POUPANCA` and `DESCONTO DIRETO` are only recorded.
+`ACUMULA EM CARTAO` is credit for later and is ignored. Discounts on the whole receipt (`Desconto Cartao Utilizado`)
+are not spread over the items.
+
+On import the items (plus bottle deposits) must add up to the receipt total, and the discounts to the printed savings.
+If not, the review page shows a warning.
+
+`backfill_prices.py` reads the receipts in `processed/` again and corrects the price fields of old rows. It only shows
+what it would do; `--apply` writes. Photos need macOS, or their saved text in
+`processed/.ocr/<file name>.txt`; without either they are listed and their rows stay as they are.
+
+Tests: `venv/bin/python -m pytest`.
 
 ## Analysing the data
 
