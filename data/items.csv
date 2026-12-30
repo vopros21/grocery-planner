@@ -1758,3 +1758,24 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band
 2026-12-29,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C
 2026-12-28,Lidl,Frutas e Legumes,CEBOLA,1.0,2,2.45,2.45,0.0,B
 2026-12-28,Lidl,Soft Drinks,Coca Cola Regular,1.0,3.5,3.79,3.79,0.5,A
+2026-12-30,Continente,Mercearia Salgada,ATUM AZEITE,1.0,0.251,6.99,6.99,0.0,A
+2026-12-30,Continente,Mercearia Salgada,MAIONESE,1.0,0.419,1.89,1.89,0.0,C
+2026-12-30,Continente,Mercearia Salgada,MILHO DOCE,1.0,0.45,1.99,1.99,0.0,C
+2026-12-30,Continente,Mercearia Salgada,KETCHUP PICANTE,1.0,0.56,1.49,1.49,0.0,C
+2026-12-30,Continente,Mercearia Salgada,PATE BOC CARANGUE LA PIARA 170G,1.0,0.17,3.39,3.39,0.0,C
+2026-12-30,Continente,Soft Drinks,NECTAR FRUT.VERME,1.0,1,1.19,1.19,0.0,A
+2026-12-30,Continente,Soft Drinks,NECTAR TUTTI FRUTTI,1.0,1,1.09,1.09,0.0,A
+2026-12-30,Continente,Limpeza do Lar,DETERGENTE LIQUIDO,1.0,3.6,11.99,11.99,18.0,C
+2026-12-30,Continente,Congelados,GEL NATA,3.0,1.5,2.69,8.07,0.0,C
+2026-12-30,Continente,Congelados,CAP MAR PESCANOVA S/GLUTEN 1KG,1.0,1,5.99,5.99,2.81,A
+2026-12-30,Continente,Charcutaria&Queijos,QJ VACA QUE RI,1.0,0.375,4.49,4.49,0.0,A
+2026-12-30,Continente,Pequeno Almoco,CAFE TORRADO GRAO DELTA PORTUGA,1.0,0.75,12.99,12.99,6.0,C
+2026-12-30,Continente,Frutas e Legumes,CLEMENTINA,1.0,0.698,1.74,1.74,0.0,A
+2026-12-30,Continente,Frutas e Legumes,PIMENTO VERMELHO,1.0,1.076,5.37,5.37,0.0,A
+2026-12-30,Continente,Frutas e Legumes,COUVE CHINESA,1.0,0.45,1.8,1.8,0.0,A
+2026-12-30,Continente,Frutas e Legumes,UVA BRANCA S/GRAINHA,2.0,1,2.99,5.98,0.0,A
+2026-12-30,Continente,Frutas e Legumes,ALHO SECO,1.0,0.15,1.49,1.49,0.0,A
+2026-12-30,Continente,Padaria,PAO HAMBURGUER,1.0,0.2,0.99,0.99,0.0,A
+2026-12-30,Continente,Vinho e Espirituosas,VT ENC.ESTREMOZ ALIC.B SIG REG,1.0,0.75,4.99,4.99,12.0,B
+2026-12-30,Continente,Vinho e Espirituosas,VT CAMPUS PET.VERDOT PREM REG,1.0,0.75,3.99,3.99,6.0,B
+2026-12-30,Continente,Vinho e Espirituosas,APERITIVO APEROL,1.0,0.6,8.99,8.99,0.0,C
