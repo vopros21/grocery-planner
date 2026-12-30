@@ -125,7 +125,7 @@ def named(receipt, start):
 
 
 def as_row(item, **changes):
-    row = {k: str(item[k]) for k in store.FIELDNAMES}
+    row = {k: str(item.get(k, "")) for k in store.FIELDNAMES}
     row.update({k: str(float(item[k])) for k in ("qty", "unit_price", "total_price", "discount")})
     return {**row, **changes}
 
@@ -204,6 +204,25 @@ class ImportCheck(unittest.TestCase):
         self.assertIn("difference €+0.50", lidl("LEITE 2,00 A", "Vale novo -0,50", total="1,50")["check"]["problems"][0])
         self.assertEqual(len(read_lines(LIDL_30.replace("1,23EUR", "1,53EUR").splitlines())["check"]["problems"]), 1)
         self.assertIn("No total", read_lines(["LIDL", "LEITE 2,00 A"])["check"]["problems"][0])
+
+    def test_a_suggested_weight_is_saved_as_suggested_unless_typed(self):
+        history = [{"date": f"2026-1{m}-01", "store": "Continente", "category": "Talho", "name": "PEITO FRANGO", "qty": "1.0", "weight_kg": kg,
+                    "unit_price": "", "total_price": eur, "discount": "0.0", "iva_band": "B"} for m, kg, eur in ((0, "1.05", "6.81"), (1, "0.503", "3.31"))]
+        item = {"name": "PEITO FRANGO", "qty": 1.0, "weight_kg": "", "unit_price": 9.4, "total_price": 9.4, "discount": 0, "category": "Talho",
+                "iva_band": "B", "needs_weight": True}
+        printed = {**item, "name": "MACA", "weight_kg": 0.5, "weight_source": "receipt", "needs_weight": False}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(store, "PENDING_JSON", Path(tmp) / "p.json"), \
+             patch.object(store, "ITEMS_CSV", Path(tmp) / "i.csv"), patch.object(store, "push_to_github"), \
+             patch.object(ui, "load_items", return_value=history), patch.object(ui, "save_category_overrides"):
+            client, saved = ui.app.test_client(), []
+            for typed in ({}, {"weight_0": "1.4", "source_of_weight_0": "typed"}):
+                store.add_pending_receipt("r", {"store": "Continente", "date": "2026-12-30", "total": 18.8}, [dict(item), dict(printed)])
+                html = client.get("/").get_data(as_text=True)
+                form = dict(re.findall(r'name="((?:source_of_)?weight_\d)"\s+value="([^"]*)"', html))
+                client.post("/confirm/r", data={**form, **typed})
+            saved = [(r["name"], bool(r["weight_kg"]), r["weight_source"]) for r in store.load_items()]
+        self.assertEqual(saved, [("PEITO FRANGO", True, "suggested"), ("MACA", True, "receipt"),
+                                 ("PEITO FRANGO", True, "typed"), ("MACA", True, "receipt")])
 
     def test_warning_reaches_the_review_page_and_the_paid_price_the_csv(self):
         bad = read_lines(LIDL_30.replace("Total 30,77", "Total 31,77").splitlines())

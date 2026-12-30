@@ -23,7 +23,7 @@ PENDING_JSON = BASE / "pending.json"
 FIELDNAMES = [
     "date", "store", "category", "name",
     "qty", "weight_kg", "unit_price", "total_price", "discount",
-    "iva_band",
+    "iva_band", "weight_source",
 ]
 
 

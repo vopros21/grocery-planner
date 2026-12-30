@@ -4,7 +4,9 @@
   "min_span_days": 60,
   "recent_dates": 3,
   "rising_pct": 5,
-  "good_price_percentile": 25,
+  "promo_min_dates": 2,
   "comparable_size_pct": 10,
-  "top": 10
+  "rank_days": 90,
+  "top": 10,
+  "promo_show": 10
 }

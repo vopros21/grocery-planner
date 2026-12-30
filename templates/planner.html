@@ -108,7 +108,13 @@
   dialog.history .tag.promo { display: inline-block; white-space: normal; margin-left: 0; }
   @media (max-width: 767px) { dialog.history th, dialog.history td { padding: 7px 5px; } }
   .staple-note { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
-  .staples-more { margin: 14px 0 8px; font-size: 13px; }
+  .staples-title { margin: 16px 0 8px; font-size: 14px; }
+  .staples-more { margin: 10px 0; }
+  .staples-more summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 13px; }
+  .staple-tags { flex: none; padding-top: 6px; }
+  .series { border-top: 1px solid var(--border); padding: 6px 0; }
+  .series-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .rising-note { margin: 14px 0 0; }
   .tag.rise { background: var(--low-bg); color: #a8330f; }
   .was { color: var(--muted); margin-left: 4px; }
   .tag.promo { background: #fff4d6; color: #8a5a00; margin-left: 6px; }
@@ -133,7 +139,7 @@
 </style>
 </head>
 <body>
-<div class="version-tag">v20261230-3</div>
+<div class="version-tag">v20261230-4</div>
 
 <datalist id="categoryOptions">
   {% for c in known_categories %}
@@ -163,7 +169,7 @@
 <div class="subtitle">Bulk-buy suggestions for stockable items (meat, frozen, canned/dry goods) — buffer target: {{ buffer_months }} month(s)</div>
 
 <div class="card">
-  <h2>Staples</h2>
+  <h2>Prices worth watching</h2>
   <div id="staplesBody"></div>
 </div>
 
@@ -299,7 +305,7 @@
   </div>
 </div>
 
-<script src="/staples.js?v=1"></script>
+<script src="/staples.js?v=2"></script>
 <script>
   renderStaples(document.getElementById("staplesBody"), {{ staple_data | tojson }}, {{ buffer_months }});
 

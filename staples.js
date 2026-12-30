@@ -20,12 +20,13 @@ function packSizes(items, liquid, wine) {
     const weighed = toFloat(r.weight_kg), printed = sizeFromName(r.name);
     return weighed > 0 ? [roundTo(weighed / qtyOf(r), 4), printed ? printed[1] : liquid ? "L" : "kg"] : printed;
   });
-  const loose = new Set();
+  const loose = new Set(), odd = new Set();
   for (const store of new Set(items.map(r => r.store || ""))) {
     const seen = new Set(items.flatMap((r, i) =>
       sizes[i] && sizes[i][1] === "kg" && (r.store || "") === store && toFloat(r.weight_kg) > 0 ? [sizes[i][0]] : []));
-    if (seen.size > 1 && [...seen].some(z => Math.abs(z * 200 - Math.round(z * 200)) > 0.002)) loose.add(store);
+    if ([...seen].some(z => Math.abs(z * 200 - Math.round(z * 200)) > 0.002)) (seen.size > 1 ? loose : odd).add(store);
   }
+  if (loose.size) odd.forEach(s => loose.add(s));
   const atPrice = new Map();
   items.forEach((r, i) => {
     if (!sizes[i]) return;
@@ -48,47 +49,53 @@ function medianOf(values) {
   return v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2;
 }
 
-function percentileOf(values, p) {
-  const v = [...values].sort((a, b) => a - b), at = (v.length - 1) * p / 100, low = Math.floor(at);
-  return v[low] + (v[Math.min(low + 1, v.length - 1)] - v[low]) * (at - low);
-}
+const WEIGHED_NAME_RE = /\b(ls|frac|kg)\b/;
 
 function stapleLine(r, pack) {
-  const qty = toFloat(r.qty) || 1, paid = toFloat(r.total_price);
+  const qty = toFloat(r.qty) || 1, paid = toFloat(r.total_price), discount = toFloat(r.discount);
   const size = !pack ? qty : pack.size === null ? toFloat(r.weight_kg) : pack.size * qty;
-  return { date: r.date, store: r.store || "", pack: pack ? pack.label : null, unit: pack ? pack.unit : "un", size: pack ? pack.size : null,
-           paid: paid / size, shelf: roundTo(paid + toFloat(r.discount), 4) / size, item: paid / qty };
+  return { date: r.date, store: r.store || "", pack: pack ? pack.label : "per item", unit: pack ? pack.unit : "un", size: pack ? pack.size : null,
+           paid: paid / size, shelf: roundTo(paid + discount, 4) / size, item: paid / qty, promo: discount > 0 };
 }
+
+const stapleGroup = (x) => [x.store, x.pack, x.unit, x.unit === "un" ? x.shelf.toFixed(2) : ""].join("|");
 
 function stapleSeries(lines, cfg) {
   const days = new Map();
   for (const x of lines) days.set(x.date, [...(days.get(x.date) || []), x.shelf]);
   const dates = [...days.keys()].sort(), last = lines[lines.length - 1];
-  const out = { store: last.store, pack: last.pack, unit: last.unit, size: last.size, dates: dates.length,
-                first: dates[0], last: dates[dates.length - 1], rising: null, target: null, target_kind: null, lowest: null, usual: null };
-  out.enough = dates.length >= cfg.min_dates && diffDays(parseISODate(out.first), parseISODate(out.last)) >= cfg.min_span_days;
-  if (!out.enough) return out;
+  const span = diffDays(parseISODate(dates[0]), parseISODate(dates[dates.length - 1]));
+  const enough = dates.length >= cfg.min_dates && span >= cfg.min_span_days;
+  const out = { store: last.store, pack: last.pack, unit: last.unit, size: last.size, dates: dates.length, span, first: dates[0], enough,
+                last: { date: last.date, paid: last.paid, shelf: last.shelf, item: last.item }, usual: medianOf(lines.map(x => x.paid)),
+                rising: null, lowest: null, promo: null };
 
-  const shelf = dates.map(d => medianOf(days.get(d)));
-  if (shelf.length > cfg.recent_dates) { // else there is nothing earlier to compare with
+  const promos = lines.filter(x => x.promo), promoDates = [...new Set(promos.map(x => x.date))].sort();
+  if (promoDates.length === 1) {
+    out.promo = { kind: "one", price: Math.min(...promos.map(x => x.paid)), date: promoDates[0], dates: 1 };
+  } else if (enough && promoDates.length >= cfg.promo_min_dates) {
+    const price = medianOf(promos.map(x => x.paid));
+    out.promo = { kind: "usual", price, date: promoDates[promoDates.length - 1], dates: promoDates.length, saving_pct: (1 - price / last.shelf) * 100 };
+  } else if (enough && !promos.length) {
+    out.promo = { kind: "none", price: null, date: null, dates: 0 };
+  }
+  if (!enough) return out;
+
+  const low = lines.reduce((a, b) => (cents(b.paid) < cents(a.paid) || (cents(b.paid) === cents(a.paid) && b.date > a.date) ? b : a));
+  out.lowest = { paid: low.paid, date: low.date };
+  if (dates.length > cfg.recent_dates && last.unit !== "un") {
+    const shelf = dates.map(d => medianOf(days.get(d)));
     const before = medianOf(shelf.slice(0, -cfg.recent_dates)), now = medianOf(shelf.slice(-cfg.recent_dates));
     const pct = (now / before - 1) * 100;
-    if (pct >= cfg.rising_pct - 1e-9) out.rising = { pct, before, now, from: out.first, to: out.last };
+    if (pct >= cfg.rising_pct - 1e-9) out.rising = { pct, before, now, from: dates[0], to: dates[dates.length - 1] };
   }
-
-  const paid = lines.map(x => x.paid);
-  out.usual = medianOf(paid);
-  const low = lines.reduce((a, b) => (cents(b.paid) < cents(a.paid) || (cents(b.paid) === cents(a.paid) && b.date > a.date) ? b : a));
-  out.lowest = { paid: low.paid, date: low.date, store: low.store };
-  out.target = percentileOf(paid, cfg.good_price_percentile);
-  out.target_kind = new Set(paid.map(cents)).size === 1 ? "constant" : cents(out.target) >= cents(medianOf(shelf)) ? "usual" : "price";
   return out;
 }
 
 function stapleBestStore(series, cfg) {
   let best = null;
   series.forEach((a, i) => series.slice(i + 1).forEach(b => {
-    if (!a.enough || !b.enough || a.store === b.store || a.unit !== b.unit) return;
+    if (!a.enough || !b.enough || a.unit === "un" || a.store === b.store || a.unit !== b.unit) return;
     const same = a.size === null || b.size === null ? a.size === b.size
       : Math.abs(a.size - b.size) <= Math.max(a.size, b.size) * cfg.comparable_size_pct / 100;
     if (same && (!best || a.dates + b.dates > best[0].dates + best[1].dates)) best = [a, b];
@@ -99,43 +106,44 @@ function stapleBestStore(series, cfg) {
 }
 
 function productSignals(rows, key, category, cfg, unverified) {
-  rows = rows.filter(r => parseISODate(r.date)).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  const order = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+  rows = rows.filter(r => parseISODate(r.date)).sort((a, b) => order(a.date, b.date));
   const packs = packSizes(rows, isLiquid(category, key), isWine(category, key));
-  const priced = rows.map((r, i) => [r, packs[i]]).filter(([r]) => toFloat(r.total_price) > 0);
-  const used = priced.filter(([r]) => r.date >= cfg.signals_from && !unverified.has(r));
+  const weighed = packs.some(p => p && p.label === "by weight") || WEIGHED_NAME_RE.test(key);
+  const priced = rows.map((r, i) => [r, packs[i]]).filter(([r, p]) => toFloat(r.total_price) > 0 && (p || !weighed));
+  const used = priced.filter(([r]) => r.date >= cfg.signals_from && !unverified.has(r) && r.weight_source !== "suggested");
+  const perItem = used.some(([, p]) => !p);
 
-  const out = { status: "ok", series: [], best_store: null, last: null, trend: [], trend_pack: null, trend_unit: null };
-  const lines = priced.map(([r, p]) => stapleLine(r, p));
-  if (lines.length) {
-    const { date, store, pack, unit, paid, item } = lines[lines.length - 1];
-    out.last = { date, store, pack, unit, paid, item };
+  const trends = new Map(), groups = new Map();
+  const put = (map, k, v) => map.has(k) ? map.get(k).push(v) : map.set(k, [v]);
+  for (const [r, p] of priced) {
+    if (!perItem && !p) continue;
+    const x = stapleLine(r, perItem ? null : p);
+    put(trends, stapleGroup(x), { date: x.date, paid: x.paid });
   }
-  if (used.some(([, p]) => !p)) out.status = "size_unknown";
-  else if (used.length) {
-    const groups = new Map();
-    for (const [r, p] of used) {
-      const k = [r.store || "", p.label, p.unit].join("|");
-      groups.set(k, [...(groups.get(k) || []), stapleLine(r, p)]);
-    }
-    const order = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
-    out.series = [...groups.values()].map(g => stapleSeries(g, cfg)).sort((a, b) =>
-      b.enough - a.enough || b.dates - a.dates || order(a.store, b.store) || order(a.pack, b.pack));
-    out.best_store = stapleBestStore(out.series, cfg);
+  for (const [r, p] of used) {
+    const x = stapleLine(r, perItem ? null : p);
+    put(groups, stapleGroup(x), x);
   }
-  if (out.status === "ok" && !out.series.some(s => s.enough)) out.status = "too_little";
-
-  if (lines.length) {
-    const main = out.series[0] || lines[lines.length - 1], perItem = out.status === "size_unknown";
-    out.trend_pack = perItem ? null : main.pack;
-    out.trend_unit = perItem ? "un" : main.unit;
-    out.trend_store = main.store;
-    out.trend = lines.filter(x => x.store === main.store && (perItem || (x.pack === main.pack && x.unit === main.unit)))
-      .map(x => ({ date: x.date, paid: perItem ? x.item : x.paid }));
-  }
-  return out;
+  const series = [...groups].map(([k, g]) => ({ ...stapleSeries(g, cfg), trend: trends.get(k) })).sort((a, b) =>
+    b.enough - a.enough || b.dates - a.dates || order(a.store, b.store) || order(a.pack, b.pack) || a.last.shelf - b.last.shelf);
+  return { per_item: perItem, series, best_store: stapleBestStore(series, cfg) };
 }
 
-function computeStaples(rows, products, categoryOverrides, unverified, cfg) {
+function promoOffer(item) {
+  // Size unknown, and a later shelf price in that shop is already as low as the promotion.
+  const outdated = (s) => s.unit === "un" && item.series.some(x => x.store === s.store && x.last.date > s.last.date && x.last.shelf < s.promo.price + 0.005);
+  const offers = item.series.filter(s => s.promo && s.promo.kind === "usual" && s.promo.saving_pct > 0 && !outdated(s));
+  if (!offers.length) return null;
+  const s = offers.reduce((a, b) => (b.promo.saving_pct > a.promo.saving_pct ? b : a));
+  const cheaper = item.series.filter(c => c !== s && s.unit !== "un" && c.unit === s.unit && c.last.paid < s.promo.price - 0.005);
+  const c = cheaper.length ? cheaper.reduce((a, b) => (b.last.paid < a.last.paid ? b : a)) : null;
+  return { store: s.store, pack: s.pack, unit: s.unit, size: s.size, price: s.promo.price, dates: s.promo.dates,
+           normal: s.last.shelf, normal_date: s.last.date, saving_pct: s.promo.saving_pct,
+           cheaper: c && { store: c.store, pack: c.pack, unit: c.unit, paid: c.last.paid, date: c.last.date } };
+}
+
+function computeStaples(rows, products, categoryOverrides, unverified, cfg, today) {
   const rowKey = (r) => [r.date, r.store, normalizeName(r.name), toFloat(r.qty), toFloat(r.total_price)].join("|");
   const left = new Map(), doubtful = new Set(), groups = new Map();
   for (const u of unverified) left.set(rowKey(u), (left.get(rowKey(u)) || 0) + 1);
@@ -145,19 +153,27 @@ function computeStaples(rows, products, categoryOverrides, unverified, cfg) {
     groups.get(key).push(r);
     if (left.get(id) > 0) { left.set(id, left.get(id) - 1); doubtful.add(r); }
   }
-  const staples = products.filter(p => p.stockable)
-    .sort((a, b) => b.purchaseDatesCount - a.purchaseDatesCount || (a.key < b.key ? -1 : 1));
-  const items = staples.map(p => ({
-    key: p.key, name: p.name, purchase_dates_count: p.purchaseDatesCount, suggested_buy: p.suggestedBuy, unit_type: p.unitType, running_low: p.runningLow,
-    ...productSignals(groups.get(p.key), p.key, resolveCategory(p.key, groups.get(p.key), categoryOverrides), cfg, doubtful),
-  }));
+  const since = addDays(today || utcToday(), -cfg.rank_days).toISOString().slice(0, 10);
+  const recent = new Map(products.map(p =>
+    [p.key, new Set(groups.get(p.key).filter(r => parseISODate(r.date) && r.date >= since).map(r => r.date)).size]));
+  const staples = products.filter(p => p.stockable).sort((a, b) =>
+    recent.get(b.key) - recent.get(a.key) || b.purchaseDatesCount - a.purchaseDatesCount || (a.key < b.key ? -1 : 1));
+  const items = staples.map(p => {
+    const item = { key: p.key, name: p.name, suggested_buy: p.suggestedBuy, unit_type: p.unitType, running_low: p.runningLow, recent_dates: recent.get(p.key),
+                   ...productSignals(groups.get(p.key), p.key, resolveCategory(p.key, groups.get(p.key), categoryOverrides), cfg, doubtful) };
+    return { ...item, offer: promoOffer(item) };
+  });
+  const promo = items.filter(i => i.offer && i.recent_dates)
+    .sort((a, b) => roundTo(b.offer.saving_pct, 6) - roundTo(a.offer.saving_pct, 6) || (a.key < b.key ? -1 : 1));
+  const top = items.filter(i => i.recent_dates && !promo.includes(i)).slice(0, cfg.top);
+  const rising = items.filter(i => i.series.some(s => s.rising));
   const used = staples.flatMap(p => groups.get(p.key)).filter(r => (r.date || "") >= cfg.signals_from);
-  const count = (status) => items.filter(i => i.status === status).length;
   return {
-    from: cfg.signals_from, to: used.reduce((m, r) => (m === null || r.date > m ? r.date : m), null),
+    from: cfg.signals_from, to: used.reduce((m, r) => (m === null || r.date > m ? r.date : m), null), rank_days: cfg.rank_days,
+    promo_show: cfg.promo_show, promo, top, rising: rising.filter(i => !promo.includes(i) && !top.includes(i)), rising_count: rising.length,
+    judged: items.filter(i => i.series.some(s => s.enough && s.unit !== "un")).length,
     unverified_rows: used.filter(r => doubtful.has(r)).length,
-    top: items.slice(0, cfg.top), rising: items.slice(cfg.top).filter(i => i.series.some(s => s.rising)),
-    skipped: { size_unknown: count("size_unknown"), too_little: count("too_little") },
+    suggested_rows: used.filter(r => r.weight_source === "suggested").length,
   };
 }
 
@@ -205,7 +221,7 @@ function el(tag, cls, ...children) {
 
 // The paid price over time. At least ±5% around the middle, so that cents do not look like a jump.
 function sparkline(points, what) {
-  const W = 96, H = 30, ns = "http://www.w3.org/2000/svg";
+  const W = 72, H = 22, ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   const add = (tag, attrs, text) => {
     const n = document.createElementNS(ns, tag);
@@ -227,61 +243,90 @@ function sparkline(points, what) {
   return svg;
 }
 
-function risingText(s) {
-  const r = s.rising;
-  return `${s.store}, ${s.pack}: shelf price ${perUnit(r.before, s.unit)} → ${perUnit(r.now, s.unit)} between ${day(r.from)} and ${day(r.to)}`;
+const wherePack = (s) => `${s.store}, ${s.pack}`;
+// What one pack costs, for comparing with the price tag.
+const packPrice = (x, s) => (s.size && s.pack !== "1 " + s.unit ? ` (${eur(x * s.size)} a pack)` : "");
+
+function buyLine(p, bufferMonths) {
+  if (!p.suggested_buy) return el("div", "muted", "No buy quantity yet: not bought often enough");
+  return el("div", "", `Buy now (${bufferMonths}mo): `, el("strong", "", `${p.suggested_buy} ${p.unit_type}`), " ",
+    el("span", "tag " + (p.running_low ? "low" : "ok"), p.running_low ? "running low" : "stocked"));
 }
 
-function stapleCard(p, bufferMonths) {
+function stapleHead(p, ...tags) {
   const name = el("button", "link staple-name", p.name);
   name.type = "button";
   name.dataset.key = p.key;
-  const left = el("div", "", name);
-  for (const s of p.series.filter(s => s.rising)) left.append(" ", el("span", "tag rise", `▲ rising +${s.rising.pct.toFixed(0)}%`));
-  const head = el("div", "staple-head", left);
-  const what = [p.trend_store, p.trend_pack].filter(Boolean).join(", ") + (p.trend_unit === "un" ? ", per item" : ", per " + p.trend_unit);
-  if (p.trend.length > 1) head.append(sparkline(p.trend, what));
-  const card = el("div", "staple", head);
+  for (const s of p.series.filter(s => s.rising)) tags.push(el("span", "tag rise", `▲ rising +${s.rising.pct.toFixed(0)}%`));
+  return el("div", "staple-head", name, el("span", "staple-tags", ...tags));
+}
 
-  if (p.last) {
-    const l = p.last;
-    const pack = l.unit !== "un" && l.pack !== "by weight" ? ` (${eur(l.item)} for ${l.pack})` : "";
-    card.append(el("div", "", `Last paid ${perUnit(l.paid, l.unit)}${pack}, ${l.store}, ${day(l.date)}`));
-  }
-  const known = p.series.filter(s => s.enough);
-  for (const s of known) {
-    const line = el("div", "", `${s.store}, ${s.pack}: `);
-    const pack = (x) => (s.size && s.pack !== "1 " + s.unit ? ` (${eur(x * s.size)} a pack)` : "");
-    const lowest = ` Lowest paid ${perUnit(s.lowest.paid, s.unit)}, ${day(s.lowest.date)}, ${s.lowest.store}.`;
-    if (s.target_kind === "constant") line.append(`no discounts seen, always ${perUnit(s.usual, s.unit)}${pack(s.usual)}.`);
-    else if (s.target_kind === "usual") line.append(`too few discounts for a target.${lowest}`);
-    else line.append(el("span", "target", `stock up at ${perUnit(s.target, s.unit)} or less${pack(s.target)}.`), lowest);
-    card.append(line);
-    if (s.rising) card.append(el("div", "", risingText(s) + "."));
-  }
-  if (p.status === "size_unknown") card.append(el("div", "muted", "Pack size unknown for some purchases, so no signals."));
-  else if (!known.length) card.append(el("div", "muted", "Not enough history."));
+function risingLines(p) {
+  return p.series.filter(s => s.rising).map(({ rising: r, ...s }) => el("div", "",
+    `${wherePack(s)}: shelf price ${perUnit(r.before, s.unit)} → ${perUnit(r.now, s.unit)} between ${day(r.from)} and ${day(r.to)}.`));
+}
+
+// One shop and pack size. Every price in here belongs to it.
+function seriesBlock(s) {
+  const head = el("div", "series-head", el("strong", "", wherePack(s) + (s.unit === "un" ? `, normally ${eur(s.last.shelf)}` : "")));
+  if (s.trend.length > 1) head.append(sparkline(s.trend, wherePack(s) + (s.unit === "un" ? "" : `, per ${s.unit}`)));
+  const promo = s.promo || {}, text = {
+    usual: () => el("span", "target", `usual promo price ${perUnit(promo.price, s.unit)}${packPrice(promo.price, s)}`),
+    one: () => `one promo seen: ${perUnit(promo.price, s.unit)}${packPrice(promo.price, s)} on ${day(promo.date)}`,
+    none: () => "no discounts seen",
+  }[promo.kind];
+  const box = el("div", "series", head, el("div", "", `Last paid ${perUnit(s.last.paid, s.unit)}${packPrice(s.last.paid, s)}, ${day(s.last.date)}`));
+  const line = el("div", "");
+  if (text) line.append(text());
+  if (s.lowest && promo.kind !== "none") line.append(` · lowest ${perUnit(s.lowest.paid, s.unit)}, ${day(s.lowest.date)}`);
+  if (!s.enough) line.append(el("span", "muted", `${text ? " · " : ""}not enough history (${s.dates} date${s.dates === 1 ? "" : "s"}, ${s.span} days)`));
+  box.append(line);
+  return box;
+}
+
+function stapleCard(p, bufferMonths) {
+  const card = el("div", "staple", stapleHead(p), ...p.series.map(seriesBlock));
+  if (!p.series.length) card.append(el("div", "muted", "No usable prices yet."));
+  if (p.per_item) card.append(el("div", "muted", "Pack size unknown: prices are per item."));
+  card.append(...risingLines(p));
   if (p.best_store) {
     const b = p.best_store;
     card.append(el("div", "", b.store
       ? `Best store: ${b.store}, usually ${perUnit(b.price, b.unit)} against ${perUnit(b.other_price, b.unit)} at ${b.other}`
       : `Same usual price in both stores: ${perUnit(b.price, b.unit)}`));
   }
-  const buy = el("div", "", p.suggested_buy ? `Buy now (${bufferMonths}mo): ` : "No buy quantity: not bought recently or often enough");
-  if (p.suggested_buy) buy.append(el("strong", "", `${p.suggested_buy} ${p.unit_type}`), " ",
-    el("span", "tag " + (p.running_low ? "low" : "ok"), p.running_low ? "running low" : "stocked"));
-  card.append(buy);
+  card.append(buyLine(p, bufferMonths));
+  return card;
+}
+
+function promoCard(p, bufferMonths) {
+  const o = p.offer;
+  const card = el("div", "staple", stapleHead(p, el("span", "tag ok", `save ${o.saving_pct.toFixed(0)}%`)),
+    el("div", "", `${wherePack(o)}: `, el("span", "target", `usual promo price ${perUnit(o.price, o.unit)}${packPrice(o.price, o)}`)),
+    el("div", "", `Normal price ${perUnit(o.normal, o.unit)}${packPrice(o.normal, o)}, last seen ${day(o.normal_date)} · ${o.dates} promos seen`));
+  if (o.cheaper) card.append(el("div", "", `Cheaper per ${o.cheaper.unit}: ${wherePack(o.cheaper)}, last paid ${perUnit(o.cheaper.paid, o.cheaper.unit)}, ${day(o.cheaper.date)}`));
+  card.append(...risingLines(p), buyLine(p, bufferMonths));
   return card;
 }
 
 function renderStaples(box, data, bufferMonths) {
-  const grid = (items) => el("div", "staples", ...items.map(p => stapleCard(p, bufferMonths)));
+  const grid = (items, card) => el("div", "staples", ...items.map(p => card(p, bufferMonths)));
+  const left = [data.unverified_rows && `${data.unverified_rows} without a readable receipt`,
+                data.suggested_rows && `${data.suggested_rows} with only a suggested weight`].filter(Boolean).join(" and ");
   const parts = [el("p", "staple-note",
-    `The ${data.top.length} long-life items you buy most often. Prices come from your receipts between ${day(data.from)} and ${day(data.to)}, ` +
-    `not from the shops today: compare the target with the shelf.` +
-    (data.unverified_rows ? ` ${data.unverified_rows} purchases without a readable receipt are left out.` : "")), grid(data.top)];
-  if (data.rising.length) parts.push(el("h3", "staples-more", "Other long-life items getting more expensive"), grid(data.rising));
-  else parts.push(el("p", "staple-note staples-more",
-    `No ${data.top.some(p => p.series.some(s => s.rising)) ? "other " : ""}long-life item with enough history is getting more expensive.`));
+    `Long-life items. Prices come from your receipts between ${day(data.from)} and ${day(data.to)}, not from the shops today: ` +
+    `compare them with the shelf.` + (left ? ` Left out: ${left}.` : ""))];
+
+  parts.push(el("h3", "staples-title", "Worth buying on promo"));
+  if (data.promo.length) parts.push(grid(data.promo.slice(0, data.promo_show), promoCard));
+  else parts.push(el("p", "staple-note", "No usual promo price yet: that needs two promotions of the same item."));
+  const more = data.promo.slice(data.promo_show);
+  if (more.length) parts.push(el("details", "staples-more", el("summary", "", `Show ${more.length} more`), grid(more, promoCard)));
+
+  parts.push(el("h3", "staples-title", "Staples"),
+    el("p", "staple-note", `The other long-life items you bought on most days in the last ${data.rank_days} days.`), grid(data.top, stapleCard));
+  if (data.rising.length) parts.push(el("h3", "staples-title", "Other items getting more expensive"), grid(data.rising, stapleCard));
+  const judged = `${data.judged} product${data.judged === 1 ? "" : "s"} with enough history`;
+  parts.push(el("p", "staple-note rising-note", `Rising prices: ${data.rising_count || "none"} of ${judged}.`));
   box.replaceChildren(...parts);
 }

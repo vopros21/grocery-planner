@@ -55,6 +55,7 @@ cd grocer
 | total_price  | Paid for the whole line, after discounts   |
 | discount     | Saved on the whole line, 0 if none. Already taken off total_price: never subtract it again |
 | iva_band     | A (6%) / B (13%) / C (23%)                |
+| weight_source | Where the weight came from (see Staples) |
 
 ## Prices and discounts
 
@@ -94,15 +95,23 @@ df[df["name"].str.contains("FRANGO")][["date","name","total_price"]]
 
 ## Staples
 
-The planner starts with the long-life items (the existing stockable flag) you buy on most days: last price paid, a price
-low enough to buy extra, which ones get more expensive, and the existing quantity to buy. Shops and pack sizes are never
-mixed. Rises are measured on the price before discount, good prices on the price paid.
+The planner starts with two lists of long-life items (the existing stockable flag), with the existing quantity to buy:
+
+- **Worth buying on promo:** bought in the last 90 days, with a usual promo price; biggest saving against the last shelf price first.
+- **Staples:** the 10 others bought on most days in the last 90 days.
+
+Every price names its shop and pack size, and these are never mixed. With 2 or more discounted dates, the usual promo price
+is the median of what was paid on them; with one it says "one promo seen". Rises are measured on the price before discount.
+A minimum history is needed for everything except "one promo seen".
 
 - **Thresholds:** `data/staples_config.json`, for both pages.
 - **Calculation:** `staples.py`, ported in `staples.js` for the public page: change both. `staples.js` also draws the section and
   the history chart on both pages.
-- **Pack size unknown:** no signals. Enter the weight or litres of a pack once in the review; earlier purchases at the same
-  price then get that size too.
+- **Pack size unknown:** prices are per item, one line for each shelf price, and no rising signal. Enter the weight or litres
+  of a pack once in the review; earlier purchases at the same price then get that size too.
+- **`weight_source` in `items.csv`:** where the weight came from: `receipt`, `typed`, `alias`, `history` (size of an earlier
+  pack) or `suggested` (price ÷ last price per kg, accepted without a change). Suggested weights are left out of the signals:
+  they hide a price change. To confirm one, type it again. Empty on purchases before 2026-12-30: unknown.
 - **`data/unverified_prices.json`:** purchases that no readable receipt confirms; left out of the signals.
   `backfill_prices.py --apply` shortens the list when it can read more receipts.
 - Tests: `venv/bin/python -m unittest test_staples`.

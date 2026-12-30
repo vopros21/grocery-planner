@@ -278,7 +278,7 @@ def parse_lidl(lines: list[str], store: str, date: str) -> tuple[list[dict], dic
         m = LIDL_WEIGHT_RE.match(line)
         if m:
             if items:
-                items[-1]["weight_kg"] = _parse_price(m.group(1))
+                items[-1].update(weight_kg=_parse_price(m.group(1)), weight_source="receipt")
             continue
 
         # The printed price is before discount, so this is where it is taken off.
@@ -392,7 +392,7 @@ def parse_continente(lines: list[str], store: str, date: str) -> tuple[list[dict
                 items.append(_item(name, Decimal(1) if weighed else amount, printed, iva, store, date, current_category,
                                    not weighed and bool(WEIGHT_SUFFIXES.search(name))))
                 if weighed:
-                    items[-1]["weight_kg"] = amount
+                    items[-1].update(weight_kg=amount, weight_source="receipt")
             pending = None
             continue
 

@@ -236,6 +236,9 @@ HTML = """
                    {% if item.weight_guess %}data-auto="1"{% endif %}
                    data-default-readonly="{{ 'false' if item.needs_weight or item.weight_guess else 'true' }}"
                    {% if not (item.needs_weight or item.weight_guess) %}readonly{% endif %}>
+            <input type="hidden" name="source_of_weight_{{ loop.index0 }}"
+                   value="{{ {'loose': 'suggested', 'pack': 'history'}[item.weight_guess.kind] if item.weight_guess
+                             else item.weight_source or ('alias' if item.weight_kg else '') }}">
             <div class="weight-hint {{ item.weight_guess.kind if item.weight_guess }}">
               {%- if item.weight_guess %}{{ '≈ from €/kg, check' if item.weight_guess.kind == 'loose' else 'from history' }}{% endif -%}
             </div>
@@ -293,6 +296,7 @@ async function refreshWeight(row) {
   if (row.dataset.seq !== seq || weight.dataset.touched) return;
   weight.value = guess ? guess.weight_kg : '';
   if (guess) weight.dataset.auto = '1'; else delete weight.dataset.auto;
+  field('source_of_weight').value = !guess ? '' : guess.kind === 'loose' ? 'suggested' : 'history';
   const hint = row.querySelector('.weight-hint');
   hint.className = 'weight-hint ' + (guess ? guess.kind : '');
   hint.textContent = !guess ? '' : guess.kind === 'loose' ? '≈ from €/kg, check' : 'from history';
@@ -301,6 +305,7 @@ async function refreshWeight(row) {
 document.addEventListener('input', e => {
   if (!e.target.matches('input[name^="weight_"]')) return;
   e.target.dataset.touched = '1';
+  e.target.closest('tr').querySelector('input[name^="source_of_weight_"]').value = 'typed';
   e.target.closest('tr').querySelector('.weight-hint').textContent = '';
 });
 document.addEventListener('change', e => {
@@ -340,7 +345,7 @@ function addManualRow(table) {
     <td style="text-align:center"><input type="number" step="0.01" class="edit-field" name="qty_${nextIdx}" value="1" oninput="recalcTotal(this)"></td>
     <td class="price-cell"><input type="number" step="0.01" class="edit-field" name="unit_price_${nextIdx}" placeholder="0.00" oninput="recalcTotal(this)"></td>
     <td class="price-cell"><input type="number" step="0.01" class="edit-field" name="total_price_${nextIdx}" placeholder="0.00"></td>
-    <td><input type="number" step="0.001" min="0" class="edit-field" name="weight_${nextIdx}" placeholder="0.000"><div class="weight-hint"></div></td>
+    <td><input type="number" step="0.001" min="0" class="edit-field" name="weight_${nextIdx}" placeholder="0.000"><input type="hidden" name="source_of_weight_${nextIdx}"><div class="weight-hint"></div></td>
     <td class="row-actions"><button type="button" class="icon-btn del" onclick="removeRow(this)">✕</button></td>
   `;
   table.querySelector('tbody').appendChild(tr);
@@ -480,6 +485,10 @@ def confirm(receipt_id):
         weight_val = request.form.get(f"weight_{idx}", "").strip()
         weight_kg = weight_val if weight_val != "" else old.get("weight_kg", "")
 
+        # Where the weight came from: "receipt", "typed", "alias", "history" (this pack's size) or
+        # "suggested" (price / last price per kg, not confirmed: no use for comparing prices).
+        source = request.form.get(f"source_of_weight_{idx}", old.get("weight_source", "")).strip()
+
         item = {
             "name": name,
             "qty": qty,
@@ -489,6 +498,7 @@ def confirm(receipt_id):
             "category": category,
             "needs_weight": old.get("needs_weight", False),
             "weight_kg": weight_kg,
+            "weight_source": source if weight_kg not in ("", None) else "",
             "store": meta.get("store", old.get("store", "")),
             "date": meta.get("date", old.get("date", "")),
             "iva_band": old.get("iva_band", ""),

@@ -164,12 +164,14 @@ def pack_sizes(items: list[dict], liquid: bool, wine: bool = False) -> list[dict
         return round(float(original_total(r)) / (_to_float(r.get("qty")) or 1.0), 2)
 
     sizes = [own(r) for r in items]
-    loose = set()
+    loose, odd = set(), set()
     for s in {shop(r) for r in items}:
         seen = {z[0] for r, z in zip(items, sizes) if z and z[1] == "kg" and shop(r) == s and _to_float(r.get("weight_kg")) > 0}
         # Packs come in steps of 5 g; scales print 0.826.
-        if len(seen) > 1 and any(abs(z * 200 - round(z * 200)) > 0.002 for z in seen):
-            loose.add(s)
+        if any(abs(z * 200 - round(z * 200)) > 0.002 for z in seen):
+            (loose if len(seen) > 1 else odd).add(s)
+    if loose:
+        loose |= odd  # one piece of 1.072 kg here, and sold by weight in the other shop
     at_price = defaultdict(set)
     for r, z in zip(items, sizes):
         if z:
