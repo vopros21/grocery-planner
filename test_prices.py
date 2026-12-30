@@ -244,15 +244,44 @@ class Downstream(unittest.TestCase):
         self.assertAlmostEqual(h["rows"][0]["price"], 4.99 / 0.75)
         self.assertAlmostEqual(h["rows"][0]["original_price"], 16.99 / 0.75)
 
+    free = {**bread, "date": "2026-12-31", "total_price": "0.0", "unit_price": "0.0", "discount": "3.98"}
+
+    def test_a_free_item_is_a_purchase_but_not_a_price(self):
+        rows = [self.bread, {**self.bread, "date": "2026-12-01", "store": "Continente", "total_price": "3.6", "discount": "0.0"}, self.free]
+        h = get_product_history(rows, "pao de chia e quinoa")
+        self.assertEqual((len(h["rows"]), h["rows"][0]["price"], h["rows"][0]["free"]), (3, 0, True))
+        s = h["summary"]
+        self.assertEqual((s["count"], s["priced_count"], s["free_count"]), (3, 2, 1))
+        self.assertAlmostEqual(s["min"], 5.3)
+        self.assertAlmostEqual(s["avg"], (5.3 + 6) / 2)
+        p = compute_product_stats(rows, {})[0]
+        self.assertEqual((p["total_spend"], p["total_units"], p["purchase_dates_count"], p["last_date"]), (6.78, 1.8, 3, "2026-12-31"))
+        self.assertTrue(p["enough_history"])
+        c = compare(rows)[0]
+        self.assertAlmostEqual(c["best"]["price"], 5.3)
+        self.assertEqual([(x["store"], x["date"].isoformat()) for x in c["stores"]], [("Lidl", "2026-12-30"), ("Continente", "2026-12-01")])
+        self.assertEqual((c["days"], c["free"], c["unknown"]), (3, 1, 0))
+
+    def test_only_free_purchases_have_no_price(self):
+        s = get_product_history([self.free], "pao de chia e quinoa")["summary"]
+        self.assertEqual((s["min"], s["avg"], s["count"]), (None, None, 1))
+        c = compare([self.free])[0]
+        self.assertEqual((c["best"], c["stores"], c["free"]), (None, [], 1))
+
+    def test_a_free_item_does_not_choose_the_unit(self):
+        rows = [{**self.bread, "weight_kg": ""}, self.free]
+        s = get_product_history(rows, "pao de chia e quinoa")["summary"]
+        self.assertEqual((s["price_unit"], s["min"]), ("un", 1.59))
+
     @unittest.skipUnless(shutil.which("node"), "node is not installed")
     def test_public_page_calculates_the_same(self):
         html = (BASE / "index.html").read_text(encoding="utf-8")
         script = max(re.findall(r"<script>(.*?)</script>", html, re.S), key=len).split("// Rendering\n")[0]
-        rows = [self.bread, {**self.bread, "weight_kg": "", "discount": "0.0"}, self.wine]
+        rows = [self.bread, {**self.bread, "weight_kg": "", "discount": "0.0"}, self.free, self.wine]
         for key in ("pao de chia e quinoa", self.wine["name"].lower()):
             js = f"{script}\nconsole.log(JSON.stringify(getProductHistory({json.dumps(rows)}, {json.dumps(key)}, {{}})));"
             out = subprocess.run(["node", "-"], input=js, capture_output=True, text=True, check=True).stdout
-            self.assertEqual(json.loads(out)["rows"], get_product_history(rows, key)["rows"])
+            self.assertEqual(json.loads(out), get_product_history(rows, key))
 
 
 class Backfill(unittest.TestCase):
@@ -291,6 +320,13 @@ class Backfill(unittest.TestCase):
         self.rows[5]["name"] = "OVOS"
         result, new = self.run_plan()
         self.assertEqual(([c["line"] for c in result["edited"]], new[5]["total_price"]), ([7], "2.5"))
+
+    def test_a_kept_row_never_changes(self):
+        keep = [{"date": "2026-12-01", "store": "Lidl", "name": "ovos  m 12"}, {"date": "2026-12-01", "store": "Lidl", "name": "GONE"}]
+        result = backfill.plan(self.rows, [self.receipt], {}, keep)  # without the list, line 7 is changed
+        self.assertEqual([c["line"] for c in result["changes"]], [3, 6])
+        self.assertEqual((result["kept"], result["edited"]), ([7], []))
+        self.assertEqual(result["keep_without_row"], [("2026-12-01", "Lidl", "gone")])
 
     def test_two_rows_that_fit_equally_stay(self):
         one = {**lidl("OVOS 3,00 B", "Promoção Lidl Plus -0,30", total="2,70"), "file": "b.pdf"}

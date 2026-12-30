@@ -11,7 +11,9 @@ while applying, so that nothing else writes to data/ at the same time.
 Reads every receipt in processed/ again and finds its rows by shop, date, order on the
 receipt, IVA band and the printed amounts; names count only as a hint, because they are
 often edited. Changes only total_price, discount and unit_price. A row is left as it is,
-and listed, when no stored receipt has it or its price was edited by hand.
+and listed, when no stored receipt has it, its price was edited by hand, or it is listed in data/backfill_keep.json:
+
+    [{"date": "2026-06-27", "store": "Continente", "name": "PEPINO", "reason": "..."}]
 
 How an untouched row is recognised: whatever discounts the parser knew when the row was
 saved, for Lidl total_price + discount is the printed price, and for Continente
@@ -36,6 +38,7 @@ from prices import csv_number, dec, paid_per_unit
 
 BASE = Path(__file__).resolve().parent
 ITEMS_CSV = BASE / "data" / "items.csv"
+KEEP_JSON = BASE / "data" / "backfill_keep.json"  # rows whose price must never be changed here
 PROCESSED = BASE / "processed"
 BACKUPS = Path.home() / "Backups" / "grocer"
 PRICE_FIELDS = ("total_price", "discount", "unit_price")
@@ -86,9 +89,15 @@ def align(rows: list[tuple[int, dict]], items: list[dict], aliases: dict) -> tup
     return best[n][m], pairs
 
 
-def plan(rows: list[dict], receipts: list[dict], aliases: dict) -> dict:
+def row_id(row: dict) -> tuple:
+    return row["date"], row["store"], normalize_name(row["name"])
+
+
+def plan(rows: list[dict], receipts: list[dict], aliases: dict, keep: list[dict] = ()) -> dict:
     """What to change. Nothing is written here."""
-    out = {"changes": [], "edited": [], "ambiguous": [], "lines_without_row": [], "owner": {}}
+    kept = {row_id(k) for k in keep}
+    out = {"kept": [n + 2 for n, r in enumerate(rows) if row_id(r) in kept],
+           "keep_without_row": sorted(kept - {row_id(r) for r in rows}), "changes": [], "edited": [], "ambiguous": [], "lines_without_row": [], "owner": {}}
     by_day = {}
     for n, r in enumerate(rows):
         by_day.setdefault((r["store"], r["date"]), []).append((n, r))
@@ -115,6 +124,8 @@ def plan(rows: list[dict], receipts: list[dict], aliases: dict) -> dict:
 
     for receipt, item, n in matched:
         row = rows[n]
+        if row_id(row) in kept:
+            continue
         note = {"line": n + 2, "file": receipt["file"], "receipt_name": item["name"], "printed": item["printed_total"],
                 "receipt_paid": item["total_price"], "receipt_discount": item["discount"], "row": row}
         new = {"total_price": item["total_price"], "discount": item["discount"],
@@ -212,7 +223,8 @@ def main() -> int:
         return 1
 
     found = read_all(PROCESSED)
-    result = plan(rows, found["receipts"], load_aliases())
+    keep = json.loads(KEEP_JSON.read_text(encoding="utf-8")) if KEEP_JSON.exists() else []
+    result = plan(rows, found["receipts"], load_aliases(), keep)
     new = apply_plan(rows, result)
     bad = verify(rows, new)
 
@@ -232,6 +244,9 @@ def main() -> int:
             r = c["row"]
             print(f"  line {c['line']}  {r['date']} {r['store']} {r['name']}: qty {r['qty']}, unit {r['unit_price']}, total {r['total_price']}, "
                   f"discount {r['discount']}; receipt {c['file']}: paid {c['receipt_paid']}, discount {c['receipt_discount']}")
+    print(f"Kept as they are (backfill_keep.json), lines: {result['kept']}")
+    for k in result["keep_without_row"]:
+        print(f"  WARNING, no such row any more: {' '.join(k)}")
     print(f"Receipt lines without a row: {len(result['lines_without_row'])}")
     for x in result["lines_without_row"]:
         print(f"  {x['date']} {x['store']} {x['name']} paid {x['paid']} discount {x['discount']} ({x['file']})")

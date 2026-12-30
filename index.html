@@ -107,7 +107,7 @@
 </style>
 </head>
 <body>
-<div class="version-tag">v20261230-1</div>
+<div class="version-tag">v20261230-2</div>
 
 <dialog id="historyDialog" class="history">
   <div class="history-inner">
@@ -502,17 +502,23 @@ function getProductHistory(rows, key, categoryOverrides) {
       original_price: discount > 0 ? roundTo(paid + discount, 4) / size : null,
       price_unit: isWeight ? unitType : "un",
       discount,
+      has_price: paid > 0,
+      free: paid === 0 && discount > 0,
     });
   }
 
   // Summary/chart unit = the unit most rows were sold in (ties -> kg, like unitType).
-  const sizedRows = history.filter(h => h.is_weight).length;
-  const priceUnit = sizedRows * 2 >= history.length ? unitType : "un";
-  const prices = history.filter(h => h.price_unit === priceUnit).map(h => h.price);
+  // Free items (coupon for the full price) are listed, but they are not a price.
+  const priced = history.filter(h => h.has_price);
+  const basis = priced.length ? priced : history;
+  const sizedRows = basis.filter(h => h.is_weight).length;
+  const priceUnit = sizedRows * 2 >= basis.length ? unitType : "un";
+  const prices = priced.filter(h => h.price_unit === priceUnit).map(h => h.price);
   const summary = {
     count: history.length,
     price_unit: priceUnit,
     priced_count: prices.length,
+    free_count: history.filter(h => h.free).length,
     min: prices.length ? Math.min(...prices) : null,
     max: prices.length ? Math.max(...prices) : null,
     avg: prices.length ? prices.reduce((s, p) => s + p, 0) / prices.length : null,
@@ -768,10 +774,11 @@ function renderHistory(h) {
   document.getElementById("historySummary").textContent =
     `${s.count} purchase${s.count === 1 ? "" : "s"}` +
     (s.min == null ? "" : ` · min ${fmtEur(s.min)}${suffix} · max ${fmtEur(s.max)}${suffix} · avg ${fmtEur(s.avg)}${suffix}`) +
-    (s.priced_count < s.count ? ` (prices from the ${s.priced_count} ${s.price_unit === "un" ? "per-item" : "per-" + s.price_unit} purchases)` : "");
+    (s.free_count ? ` · ${s.free_count} free with a coupon, not counted in the prices` : "") +
+    (s.min != null && s.priced_count < s.count - s.free_count ? ` (prices from the ${s.priced_count} ${s.price_unit === "un" ? "per-item" : "per-" + s.price_unit} purchases)` : "");
 
   // Price chart — desktop only; one line per store, prices in the product's main unit
-  const points = h.rows.filter(r => r.price_unit === s.price_unit);
+  const points = h.rows.filter(r => r.has_price && r.price_unit === s.price_unit);
   const chartBox = document.getElementById("historyChartBox");
   const chartNote = document.getElementById("historyChartNote");
   const enough = points.length >= 2;

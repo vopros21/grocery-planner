@@ -121,7 +121,7 @@
 </style>
 </head>
 <body>
-<div class="version-tag">v20261230-1</div>
+<div class="version-tag">v20261230-2</div>
 
 <datalist id="categoryOptions">
   {% for c in known_categories %}
@@ -453,10 +453,11 @@ function renderHistory(h) {
   document.getElementById("historySummary").textContent =
     `${s.count} purchase${s.count === 1 ? "" : "s"}` +
     (s.min == null ? "" : ` · min ${fmtEur(s.min)}${suffix} · max ${fmtEur(s.max)}${suffix} · avg ${fmtEur(s.avg)}${suffix}`) +
-    (s.priced_count < s.count ? ` (prices from the ${s.priced_count} ${s.price_unit === "un" ? "per-item" : "per-" + s.price_unit} purchases)` : "");
+    (s.free_count ? ` · ${s.free_count} free with a coupon, not counted in the prices` : "") +
+    (s.min != null && s.priced_count < s.count - s.free_count ? ` (prices from the ${s.priced_count} ${s.price_unit === "un" ? "per-item" : "per-" + s.price_unit} purchases)` : "");
 
   // Price chart — desktop only; one line per store, prices in the product's main unit
-  const points = h.rows.filter(r => r.price_unit === s.price_unit);
+  const points = h.rows.filter(r => r.has_price && r.price_unit === s.price_unit);
   const chartBox = document.getElementById("historyChartBox");
   const chartNote = document.getElementById("historyChartNote");
   const enough = points.length >= 2;

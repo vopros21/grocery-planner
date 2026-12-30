@@ -64,11 +64,15 @@ are subtracted; Continente prints the price paid, so `POUPANCA` and `DESCONTO DI
 `ACUMULA EM CARTAO` is credit for later and is ignored. Discounts on the whole receipt (`Desconto Cartao Utilizado`)
 are not spread over the items.
 
+An item that was free with a coupon (`total_price` 0) is a purchase but not a price: it counts in the history, spend
+and quantities, and is left out of lowest prices, best shop, target prices and average prices per unit
+(`has_price()` in `prices.py`, `has_price` in `index.html`).
+
 On import the items (plus bottle deposits) must add up to the receipt total, and the discounts to the printed savings.
 If not, the review page shows a warning.
 
 `backfill_prices.py` reads the receipts in `processed/` again and corrects the price fields of old rows. It only shows
-what it would do; `--apply` writes. Photos need macOS, or their saved text in
+what it would do; `--apply` writes. Rows in `data/backfill_keep.json` are never changed. Photos need macOS, or their saved text in
 `processed/.ocr/<file name>.txt`; without either they are listed and their rows stay as they are.
 
 Tests: `venv/bin/python -m pytest`.

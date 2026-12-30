@@ -16,6 +16,10 @@ Worked out when needed, not stored:
 Only the parsers in parse_receipt.py know how a shop prints its discounts (Lidl
 prints the price before, Continente after). Nothing after them does shop-specific maths.
 The saving can be larger than what was paid; that is normal.
+
+A line that a coupon covered completely has total_price 0. It is a purchase: it stays in
+the history, in spend and in quantities. It is not a price: leave it out of every lowest
+price, best shop, target price and average price per unit. Use has_price() for that.
 """
 
 from decimal import Decimal, InvalidOperation
@@ -35,6 +39,16 @@ def dec(value) -> Decimal:
 def original_total(row: dict) -> Decimal:
     """What the line would have cost without its discount."""
     return dec(row.get("total_price")) + dec(row.get("discount"))
+
+
+def has_price(row: dict) -> bool:
+    """May this line count in a price comparison or average? Not if it was free."""
+    return dec(row.get("total_price")) > 0
+
+
+def is_free(row: dict) -> bool:
+    """Fully covered by a discount."""
+    return dec(row.get("total_price")) == 0 and dec(row.get("discount")) > 0
 
 
 def paid_per_unit(total, qty) -> Decimal:

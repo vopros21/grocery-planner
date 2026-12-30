@@ -8,7 +8,8 @@ The size of a line comes from, in this order:
   2. the size printed in the name: "165G", "33CL", "6*1L", "2x180ml".
 A line with neither has no price per kg. It is counted, never guessed.
 
-The price is what was paid, after the discount.
+The price is what was paid, after the discount. An item that was free with a coupon still
+counts as bought, but is never the lowest price or the best shop.
 """
 
 import re
@@ -20,6 +21,7 @@ from flask import Blueprint, render_template
 
 from analysis import (_to_float, is_liquid, latest_name, load_category_overrides, load_items, normalize_name,
                       resolve_category, size_from_name)
+from prices import has_price, is_free
 
 cheapest_bp = Blueprint("cheapest", __name__, template_folder="templates")
 
@@ -36,7 +38,7 @@ def priced_line(row: dict, liquid: bool) -> dict | None:
     except ValueError:
         return None
     qty, paid = _to_float(row.get("qty")) or 1.0, _to_float(row.get("total_price"))
-    if paid <= 0 or qty <= 0:
+    if not has_price(row) or qty <= 0:
         return None
     printed, weighed = size_from_name(row.get("name") or ""), _to_float(row.get("weight_kg"))
     if weighed > 0:
@@ -65,9 +67,10 @@ def compare(rows: list[dict], category_overrides: dict | None = None, top: int =
         category = resolve_category(key, items, category_overrides or {})
         liquid = is_liquid(category, key)
         lines = [line for r in items if (line := priced_line(r, liquid))]
+        free = sum(1 for r in items if is_free(r))
         units = {line["unit"] for line in lines}
         product = {"name": latest_name([(r.get("date") or "", r) for r in items]), "days": shopping_days(items), "lines": len(items),
-                   "unknown": len(items) - len(lines), "odd": 0, "stores": [], "best": None}
+                   "unknown": len(items) - len(lines) - free, "free": free, "odd": 0, "stores": [], "best": None}
         if len(units) == 1:  # kg and L are never compared with each other
             mid = median(line["price"] for line in lines)
             usable = [line for line in lines if mid / ODD <= line["price"] <= mid * ODD]

@@ -28,7 +28,7 @@ from statistics import median
 from flask import Blueprint, render_template, request, redirect, url_for, jsonify, abort
 
 from github_sync import push_to_github
-from prices import original_total
+from prices import has_price, is_free, original_total
 
 BASE_DIR = Path(__file__).resolve().parent
 ITEMS_CSV = BASE_DIR / "data" / "items.csv"
@@ -424,14 +424,19 @@ def get_product_history(rows, key, category_overrides=None):
             "original_price": float(original_total(r)) / size if discount > 0 else None,
             "price_unit": unit_type if is_weight else "un",
             "discount": discount,
+            "has_price": has_price(r),
+            "free": is_free(r),
         })
 
     # Summary/chart unit = the unit most rows were sold in (ties -> kg, like
     # unit_type). A product bought 36x per-pack and once by weight must not
     # get a summary built from that single weighed row.
-    sized_rows = sum(1 for h in history if h["is_weight"])
-    price_unit = unit_type if sized_rows * 2 >= len(history) else "un"
-    prices = [h["price"] for h in history if h["price_unit"] == price_unit]
+    # Free items are listed, but they are not a price (see prices.py).
+    priced = [h for h in history if h["has_price"]]
+    basis = priced or history
+    sized_rows = sum(1 for h in basis if h["is_weight"])
+    price_unit = unit_type if sized_rows * 2 >= len(basis) else "un"
+    prices = [h["price"] for h in priced if h["price_unit"] == price_unit]
     # Plain left-to-right sum (not sum(), which is compensated on Python 3.12+)
     # so the average matches the JS port in index.html bit for bit.
     price_total = 0.0
@@ -441,6 +446,7 @@ def get_product_history(rows, key, category_overrides=None):
         "count": len(history),
         "price_unit": price_unit,
         "priced_count": len(prices),
+        "free_count": sum(1 for h in history if h["free"]),
         "min": min(prices) if prices else None,
         "max": max(prices) if prices else None,
         "avg": price_total / len(prices) if prices else None,

@@ -43,6 +43,7 @@
     <div class="muted">Lowest ever: {{ "%.2f"|format(p.best.price) }} €/{{ p.unit }} ({{ p.best.store }}, {{ size_text(p.best.size, p.unit) }}, {{ p.best.date.isoformat() }})
       {%- if p.sizes|length > 1 and p.sizes|length <= 4 %} · sizes bought: {% for z in p.sizes %}{{ size_text(z, p.unit) }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}
       {%- if p.unknown %} · {{ p.unknown }} of {{ p.lines }} purchases have no size{% endif %}
+      {%- if p.free %} · {{ p.free }} free with a coupon, not counted{% endif %}
       {%- if p.odd %} · {{ p.odd }} left out: the price per {{ p.unit }} is far off, check the weight{% endif %}</div>
     {% else %}
     <p class="muted" style="margin:8px 0 0">Size unknown: no weight in the receipts. Enter it once in the review, or add "unit_kg" in data/name_aliases.json.</p>
