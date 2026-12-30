@@ -102,12 +102,32 @@
   }
   .history-chart { position: relative; height: 240px; width: 100%; margin-bottom: 12px; }
   .history-summary { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .staples { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+  .staple { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.45; min-width: 0; }
+  .staple-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .staple-head button.link { font-size: 15px; font-weight: 600; padding: 4px 0; overflow-wrap: anywhere; }
+  .staple svg { flex: none; }
+  .staple .target { font-weight: 600; }
+  dialog.history td.muted { white-space: nowrap; }
+  dialog.history .tag.promo { display: inline-block; white-space: normal; margin-left: 0; }
+  @media (max-width: 767px) { dialog.history th, dialog.history td { padding: 7px 5px; } }
+  .staple-note { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+  .staples-more { margin: 14px 0 8px; font-size: 13px; }
+  .tag.rise { background: var(--low-bg); color: #a8330f; }
+  @media (max-width: 767px) {
+    dialog.history {
+      width: 100vw; max-width: 100vw; height: 92vh; max-height: 92vh;
+      margin: auto 0 0; border-radius: 16px 16px 0 0; border-bottom: 0;
+    }
+    .history-inner { padding: 16px; }
+    .history-chart { height: 210px; }
+  }
   .was { color: var(--muted); margin-left: 4px; }
   .tag.promo { background: #fff4d6; color: #8a5a00; margin-left: 6px; }
 </style>
 </head>
 <body>
-<div class="version-tag">v20261230-2</div>
+<div class="version-tag">v20261230-3</div>
 
 <dialog id="historyDialog" class="history">
   <div class="history-inner">
@@ -131,6 +151,11 @@
 <div class="subtitle" id="subtitle">Bulk-buy suggestions for stockable items — read-only, synced from GitHub</div>
 
 <div class="card" id="statusCard"><div class="loading">Loading latest data…</div></div>
+
+<div class="card" id="staplesCard" style="display:none">
+  <h2>Staples</h2>
+  <div id="staplesBody"></div>
+</div>
 
 <div class="card" id="shoppingCard" style="display:none">
   <h2>What to stock up on now</h2>
@@ -185,6 +210,7 @@
   </details>
 </div>
 
+<script src="staples.js?v=1"></script>
 <script>
 // ---------------------------------------------------------------------------
 // CONFIG — fill these in to point at your repo
@@ -195,6 +221,8 @@ const GITHUB_BRANCH = "main";
 const ITEMS_CSV_PATH          = "data/items.csv";
 const OVERRIDES_JSON_PATH     = "data/stockable_overrides.json";
 const CATEGORY_JSON_PATH      = "data/category_overrides.json";
+const STAPLES_CONFIG_PATH     = "data/staples_config.json";
+const UNVERIFIED_JSON_PATH    = "data/unverified_prices.json";
 
 const RAW_BASE = `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${GITHUB_BRANCH}/`;
 const ITEMS_URL         = RAW_BASE + ITEMS_CSV_PATH;
@@ -469,7 +497,9 @@ function getProductHistory(rows, key, categoryOverrides) {
 
   const category = resolveCategory(key, items, categoryOverrides);
   const liquid = isLiquid(category, key);
+  const packs = packSizes(items, liquid, isWine(category, key));
   if (liquid) items = fillLitres(items, isWine(category, key) ? WINE_BOTTLE : 0);
+  items = items.map((r, i) => ({ ...r, pack: packs[i] ? packs[i].label : null }));
 
   const datedItems = [];
   for (const r of items) {
@@ -496,6 +526,7 @@ function getProductHistory(rows, key, categoryOverrides) {
       date: d.toISOString().slice(0, 10),
       store: r.store || "",
       is_weight: isWeight,
+      pack: r.pack,
       qty: toFloat(r.qty),
       weight_kg: isWeight ? weightKg : null,
       price: paid / size,
@@ -540,14 +571,16 @@ function getProductHistory(rows, key, categoryOverrides) {
 let ALL_ROWS = [];
 let OVERRIDES = {};
 let CATEGORY_OVERRIDES = {};
+let STAPLES_CONFIG = {};
+let UNVERIFIED = null;
 let chartInstance = null;
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-// The purchase-history pop-up is desktop-only on this page: phones get the
-// product name as plain text (see the historyDesktop change listener).
+// In the tables the purchase-history pop-up is desktop-only: phones get the
+// product name as plain text there, and the pop-up from the staples (see the historyDesktop change listener).
 function productNameHtml(p) {
   return historyDesktop.matches
     ? `<button type="button" class="link" data-key="${esc(p.key)}">${esc(p.name)}</button>`
@@ -564,6 +597,14 @@ function render() {
   const staleCount = allProducts.filter(p => p.stale).length;
   const products = allProducts.filter(p => !p.stale);
   const monthlySpend = computeMonthlyCategorySpend(ALL_ROWS, CATEGORY_OVERRIDES);
+
+  // Staples: long-life items and their prices (staples.js)
+  const staplesCard = document.getElementById("staplesCard");
+  if (STAPLES_CONFIG.signals_from && Array.isArray(UNVERIFIED)) {
+    staplesCard.style.display = "";
+    renderStaples(document.getElementById("staplesBody"),
+      computeStaples(ALL_ROWS, products, CATEGORY_OVERRIDES, UNVERIFIED, STAPLES_CONFIG), bufferMonths);
+  }
 
   // Shopping list
   const shoppingList = products
@@ -717,7 +758,6 @@ function render() {
 // ---------------------------------------------------------------------------
 const historyDialog = document.getElementById("historyDialog");
 const historyDesktop = window.matchMedia("(min-width: 768px)");
-const STORE_COLORS = { Continente: "#d0451f", Lidl: "#0071e3" };
 let historyChart = null;
 
 function destroyHistoryChart() {
@@ -750,7 +790,7 @@ function renderHistory(h) {
     const tr = tbody.insertRow();
     historyCell(tr, r.date, "muted");
     historyCell(tr, r.store);
-    historyCell(tr, r.is_weight ? `${fmtNum(r.weight_kg)} ${r.price_unit}` : fmtNum(r.qty));
+    historyCell(tr, qtyText(r));
     const priceTd = historyCell(tr, fmtEur(r.price) + (r.is_weight ? "/" + r.price_unit : ""));
     if (r.discount > 0) {
       const was = document.createElement("s");
@@ -761,7 +801,7 @@ function renderHistory(h) {
       const tag = document.createElement("span");
       tag.className = "tag promo";
       tag.textContent = "promo −" + fmtEur(r.discount) + " on whole line";
-      priceTd.appendChild(tag);
+      priceTd.append(" ", tag);
     }
   }
   const wrap = document.createElement("div");
@@ -777,32 +817,17 @@ function renderHistory(h) {
     (s.free_count ? ` · ${s.free_count} free with a coupon, not counted in the prices` : "") +
     (s.min != null && s.priced_count < s.count - s.free_count ? ` (prices from the ${s.priced_count} ${s.price_unit === "un" ? "per-item" : "per-" + s.price_unit} purchases)` : "");
 
-  // Price chart — desktop only; one line per store, prices in the product's main unit
+  // Price chart, prices in the product's main unit
   const points = h.rows.filter(r => r.has_price && r.price_unit === s.price_unit);
   const chartBox = document.getElementById("historyChartBox");
   const chartNote = document.getElementById("historyChartNote");
   const enough = points.length >= 2;
   chartBox.hidden = !enough;
   chartNote.hidden = enough;
-  if (!enough || !historyDesktop.matches) return;
+  if (!enough) return;
 
-  const stores = Array.from(new Set(points.map(r => r.store))).sort();
-  const datasets = stores.map((store, i) => {
-    const color = STORE_COLORS[store] || `hsl(${((i * 137.508) % 360).toFixed(1)}, 55%, 45%)`;
-    return {
-      label: store || "(unknown store)",
-      data: points
-        .filter(r => r.store === store)
-        // Round to cents, like the table: total/weight division leaves noise
-        // (0.32999999999999996, 9.9869 vs 9.9886) that isn't a real price change.
-        .map(r => ({ x: Date.parse(r.date), y: Math.round(r.price * 100) / 100 }))
-        .sort((a, b) => a.x - b.x),
-      borderColor: color,
-      backgroundColor: color,
-      tension: 0,
-      pointRadius: 3,
-    };
-  });
+  // One line per shop and pack size: a bigger pack is not a price change (staples.js).
+  const datasets = packDatasets(points);
   // Keep the y-axis at least ±5% (min €0.05) around the prices, so per-kg
   // rounding noise (€9.9869 vs €9.9886) doesn't get zoomed into a steep line.
   const ys = datasets.flatMap(d => d.data.map(p => p.y));
@@ -825,7 +850,7 @@ function renderHistory(h) {
         },
       },
       plugins: {
-        legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+        legend: { position: "bottom", labels: { usePointStyle: true, font: { size: 11 } } },
         tooltip: {
           callbacks: {
             title: (items) => (items.length ? fmtDate(items[0].parsed.x) : ""),
@@ -850,11 +875,11 @@ historyDialog.querySelector(".history-close").addEventListener("click", () => hi
 historyDialog.addEventListener("click", (e) => { if (e.target === historyDialog) historyDialog.close(); });
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("button.link[data-key]");
-  if (btn) openHistory(btn.dataset.key);
+  if (btn) openHistory(btn.dataset.key, btn.classList.contains("staple-name"));
 });
 
-function openHistory(key) {
-  if (!historyDesktop.matches) return;
+function openHistory(key, onPhone) {
+  if (!historyDesktop.matches && !onPhone) return;
   const h = getProductHistory(ALL_ROWS, key, CATEGORY_OVERRIDES);
   if (!h) return;
   if (!historyDialog.open) historyDialog.showModal();
@@ -874,10 +899,12 @@ async function fetchJson(url) {
 async function init() {
   const statusCard = document.getElementById("statusCard");
   try {
-    const [itemsRes, overrides, categoryOverrides] = await Promise.all([
+    const [itemsRes, overrides, categoryOverrides, staplesConfig, unverified] = await Promise.all([
       fetch(ITEMS_URL, { cache: "no-store" }),
       fetchJson(OVERRIDES_URL),
       fetchJson(CATEGORY_URL),
+      fetchJson(RAW_BASE + STAPLES_CONFIG_PATH),
+      fetchJson(RAW_BASE + UNVERIFIED_JSON_PATH),
     ]);
     if (!itemsRes.ok) throw new Error(`Could not fetch items.csv (HTTP ${itemsRes.status})`);
     const csvText = await itemsRes.text();
@@ -885,6 +912,8 @@ async function init() {
     ALL_ROWS = loadItemsFromParsed(parsed.data);
     OVERRIDES = overrides;
     CATEGORY_OVERRIDES = categoryOverrides;
+    STAPLES_CONFIG = staplesConfig;
+    UNVERIFIED = unverified;
 
     const dates = ALL_ROWS.map(r => parseISODate(r.date)).filter(Boolean);
     const latest = dates.length ? new Date(Math.max(...dates.map(d => d.getTime()))) : null;

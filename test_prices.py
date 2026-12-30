@@ -277,6 +277,7 @@ class Downstream(unittest.TestCase):
     def test_public_page_calculates_the_same(self):
         html = (BASE / "index.html").read_text(encoding="utf-8")
         script = max(re.findall(r"<script>(.*?)</script>", html, re.S), key=len).split("// Rendering\n")[0]
+        script = (BASE / "staples.js").read_text(encoding="utf-8") + script
         rows = [self.bread, {**self.bread, "weight_kg": "", "discount": "0.0"}, self.free, self.wine]
         for key in ("pao de chia e quinoa", self.wine["name"].lower()):
             js = f"{script}\nconsole.log(JSON.stringify(getProductHistory({json.dumps(rows)}, {json.dumps(key)}, {{}})));"
@@ -314,6 +315,13 @@ class Backfill(unittest.TestCase):
         self.assertEqual((result["no_receipt"], new[0]), ([2], self.rows[0]))
         again, same = self.run_plan(new)
         self.assertEqual((again["changes"], same), ([], new))
+
+    def test_the_list_of_unverified_prices_only_gets_shorter(self):
+        def listed(old, result):
+            return backfill.unverified(self.rows, result, old)
+        some = listed(None, {"no_receipt": [2, 4], "edited": [], "ambiguous": []})
+        self.assertEqual([(u["date"], u["name"]) for u in some], [("2026-11-01", "LEITE"), ("2026-12-01", "LEITE")])
+        self.assertEqual(listed(some, {"no_receipt": [2, 5, 6], "edited": [], "ambiguous": []}), some[:1])
 
     def test_a_price_edited_by_hand_stays(self):
         self.rows[5]["total_price"] = "2.5"

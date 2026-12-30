@@ -25,7 +25,7 @@ from datetime import datetime, date, timedelta
 from pathlib import Path
 from statistics import median
 
-from flask import Blueprint, render_template, request, redirect, url_for, jsonify, abort
+from flask import Blueprint, render_template, request, redirect, url_for, jsonify, abort, send_from_directory
 
 from github_sync import push_to_github
 from prices import has_price, is_free, original_total
@@ -136,6 +136,57 @@ def fill_litres(items: list[dict], default: float = 0) -> list[dict]:
         return items
     return [r if _to_float(r.get("weight_kg")) > 0
             else {**r, "weight_kg": round((one(r) or usual) * (_to_float(r.get("qty")) or 1.0), 4)} for r in items]
+
+
+def size_label(size: float, unit: str) -> str:
+    """0.33 L -> "330 ml", 1.5 kg -> "1.5 kg"."""
+    return f"{round(size * 1000)} {'ml' if unit == 'L' else 'g'}" if size < 1 else f"{round(size, 3):g} {unit}"
+
+
+def pack_sizes(items: list[dict], liquid: bool, wine: bool = False) -> list[dict | None]:
+    """For each row of one product, the size of ONE pack: {"size", "unit", "label"}, or None
+    if it is not known. 2 x 0.33 L is a 330 ml pack. Goods sold by weight have size None
+    and the label "by weight": they are compared per kg whatever the piece weighs.
+
+    A size is the confirmed weight, or the size printed in the name. A row with neither
+    gets the size of a purchase in the same shop at the same price before discount, if
+    all of those agree. A wine nobody ever sized is a bottle, as in fill_litres."""
+    def own(r):
+        weighed, printed = _to_float(r.get("weight_kg")), size_from_name(r.get("name") or "")
+        if weighed > 0:
+            return round(weighed / (_to_float(r.get("qty")) or 1.0), 4), printed[1] if printed else ("L" if liquid else "kg")
+        return printed
+
+    def shop(r):
+        return r.get("store") or ""
+
+    def item_price(r):
+        return round(float(original_total(r)) / (_to_float(r.get("qty")) or 1.0), 2)
+
+    sizes = [own(r) for r in items]
+    loose = set()
+    for s in {shop(r) for r in items}:
+        seen = {z[0] for r, z in zip(items, sizes) if z and z[1] == "kg" and shop(r) == s and _to_float(r.get("weight_kg")) > 0}
+        # Packs come in steps of 5 g; scales print 0.826.
+        if len(seen) > 1 and any(abs(z * 200 - round(z * 200)) > 0.002 for z in seen):
+            loose.add(s)
+    at_price = defaultdict(set)
+    for r, z in zip(items, sizes):
+        if z:
+            at_price[shop(r), item_price(r)].add(z)
+
+    out = []
+    for r, z in zip(items, sizes):
+        if shop(r) in loose:
+            out.append({"size": None, "unit": "kg", "label": "by weight"} if _to_float(r.get("weight_kg")) > 0 else None)
+            continue
+        same = at_price.get((shop(r), item_price(r)), set())
+        if not z and len(same) == 1:
+            z = next(iter(same))
+        if not z and wine and not any(sizes):
+            z = (WINE_BOTTLE, "L")
+        out.append({"size": z[0], "unit": z[1], "label": size_label(*z)} if z else None)
+    return out
 
 
 def guess_stockable(category: str, name: str) -> bool:
@@ -388,8 +439,10 @@ def get_product_history(rows, key, category_overrides=None):
 
     category = resolve_category(key, items, category_overrides)
     liquid = is_liquid(category, key)
+    packs = pack_sizes(items, liquid, is_wine(category, key))
     if liquid:
         items = fill_litres(items, WINE_BOTTLE if is_wine(category, key) else 0)
+    items = [{**r, "pack": p["label"] if p else None} for r, p in zip(items, packs)]
 
     dated_items = []
     for r in items:
@@ -418,6 +471,7 @@ def get_product_history(rows, key, category_overrides=None):
             "date": d.isoformat(),
             "store": r.get("store", ""),
             "is_weight": is_weight,
+            "pack": r["pack"],
             "qty": _to_float(r.get("qty")),
             "weight_kg": weight_kg if is_weight else None,
             "price": _to_float(r.get("total_price")) / size,
@@ -495,6 +549,8 @@ def planner():
     all_products = compute_product_stats(rows, overrides, category_overrides, buffer_months, window_months,
                                           stale_months)
     monthly_spend = compute_monthly_category_spend(rows, category_overrides)
+    from staples import staples  # it builds on this file
+    staple_data = staples(rows, [p for p in all_products if not p["stale"]], category_overrides)
 
     stale_count = sum(1 for p in all_products if p["stale"])
     products = all_products if show_stale else [p for p in all_products if not p["stale"]]
@@ -521,6 +577,7 @@ def planner():
     return render_template(
         "planner.html",
         products=products,
+        staple_data=staple_data,
         shopping_list=shopping_list,
         buffer_months=buffer_months,
         window_months=window_months,
@@ -533,6 +590,12 @@ def planner():
         sort_by=sort_by,
         known_categories=known_categories,
     )
+
+
+@planner_bp.route("/staples.js")
+def staples_js():
+    """Shared with the public page, where GitHub Pages serves it."""
+    return send_from_directory(BASE_DIR, "staples.js", max_age=0)
 
 
 @planner_bp.route("/planner/history")

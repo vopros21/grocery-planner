@@ -98,6 +98,18 @@
   }
   .history-chart { position: relative; height: 240px; width: 100%; margin-bottom: 12px; }
   .history-summary { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .staples { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+  .staple { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.45; min-width: 0; }
+  .staple-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .staple-head button.link { font-size: 15px; font-weight: 600; padding: 4px 0; overflow-wrap: anywhere; }
+  .staple svg { flex: none; }
+  .staple .target { font-weight: 600; }
+  dialog.history td.muted { white-space: nowrap; }
+  dialog.history .tag.promo { display: inline-block; white-space: normal; margin-left: 0; }
+  @media (max-width: 767px) { dialog.history th, dialog.history td { padding: 7px 5px; } }
+  .staple-note { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+  .staples-more { margin: 14px 0 8px; font-size: 13px; }
+  .tag.rise { background: var(--low-bg); color: #a8330f; }
   .was { color: var(--muted); margin-left: 4px; }
   .tag.promo { background: #fff4d6; color: #8a5a00; margin-left: 6px; }
   @media (max-width: 767px) {
@@ -106,12 +118,12 @@
       margin: auto 0 0; border-radius: 16px 16px 0 0; border-bottom: 0;
     }
     .history-inner { padding: 16px; }
-    .history-chart-wrap { display: none; }
+    .history-chart { height: 210px; }
   }
   /* Same sheet, applied from JS when the *visual* viewport is narrow (see placeHistorySheet) */
   dialog.history.sheet { border-radius: 16px 16px 0 0; border-bottom: 0; }
   dialog.history.sheet .history-inner { padding: 16px; }
-  dialog.history.sheet .history-chart-wrap { display: none; }
+  dialog.history.sheet .history-chart { height: 210px; }
   .version-tag {
     position: fixed; bottom: 10px; right: 12px; z-index: 999;
     font-size: 11px; color: var(--muted); background: var(--card);
@@ -121,7 +133,7 @@
 </style>
 </head>
 <body>
-<div class="version-tag">v20261230-2</div>
+<div class="version-tag">v20261230-3</div>
 
 <datalist id="categoryOptions">
   {% for c in known_categories %}
@@ -149,6 +161,11 @@
 
 <h1>Shopping Planner</h1>
 <div class="subtitle">Bulk-buy suggestions for stockable items (meat, frozen, canned/dry goods) — buffer target: {{ buffer_months }} month(s)</div>
+
+<div class="card">
+  <h2>Staples</h2>
+  <div id="staplesBody"></div>
+</div>
 
 <div class="card">
   <h2>What to stock up on now</h2>
@@ -282,7 +299,10 @@
   </div>
 </div>
 
+<script src="/staples.js?v=1"></script>
 <script>
+  renderStaples(document.getElementById("staplesBody"), {{ staple_data | tojson }}, {{ buffer_months }});
+
   const months = {{ months | tojson }};
   const categories = {{ chart_categories | tojson }};
   const series = {{ chart_series | tojson }};
@@ -379,7 +399,6 @@
 // ---------------------------------------------------------------------------
 const historyDialog = document.getElementById("historyDialog");
 const historyDesktop = window.matchMedia("(min-width: 768px)");
-const STORE_COLORS = { Continente: "#d0451f", Lidl: "#0071e3" };
 let historyChart = null;
 
 function destroyHistoryChart() {
@@ -414,7 +433,7 @@ function fmtNum(x) { return String(+x.toFixed(3)); }
 
 function renderHistory(h) {
   destroyHistoryChart();
-  const narrow = placeHistorySheet();
+  placeHistorySheet();
   document.getElementById("historyTitle").textContent = h.title;
   document.getElementById("historyCategory").textContent = h.category;
 
@@ -429,7 +448,7 @@ function renderHistory(h) {
     const tr = tbody.insertRow();
     historyCell(tr, r.date, "muted");
     historyCell(tr, r.store);
-    historyCell(tr, r.is_weight ? `${fmtNum(r.weight_kg)} ${r.price_unit}` : fmtNum(r.qty));
+    historyCell(tr, qtyText(r));
     const priceTd = historyCell(tr, fmtEur(r.price) + (r.is_weight ? "/" + r.price_unit : ""));
     if (r.discount > 0) {
       const was = document.createElement("s");
@@ -440,7 +459,7 @@ function renderHistory(h) {
       const tag = document.createElement("span");
       tag.className = "tag promo";
       tag.textContent = "promo −" + fmtEur(r.discount) + " on whole line";
-      priceTd.appendChild(tag);
+      priceTd.append(" ", tag);
     }
   }
   const wrap = document.createElement("div");
@@ -456,32 +475,17 @@ function renderHistory(h) {
     (s.free_count ? ` · ${s.free_count} free with a coupon, not counted in the prices` : "") +
     (s.min != null && s.priced_count < s.count - s.free_count ? ` (prices from the ${s.priced_count} ${s.price_unit === "un" ? "per-item" : "per-" + s.price_unit} purchases)` : "");
 
-  // Price chart — desktop only; one line per store, prices in the product's main unit
+  // Price chart, prices in the product's main unit
   const points = h.rows.filter(r => r.has_price && r.price_unit === s.price_unit);
   const chartBox = document.getElementById("historyChartBox");
   const chartNote = document.getElementById("historyChartNote");
   const enough = points.length >= 2;
   chartBox.hidden = !enough;
   chartNote.hidden = enough;
-  if (!enough || narrow) return;
+  if (!enough) return;
 
-  const stores = Array.from(new Set(points.map(r => r.store))).sort();
-  const datasets = stores.map((store, i) => {
-    const color = STORE_COLORS[store] || `hsl(${((i * 137.508) % 360).toFixed(1)}, 55%, 45%)`;
-    return {
-      label: store || "(unknown store)",
-      data: points
-        .filter(r => r.store === store)
-        // Round to cents, like the table: total/weight division leaves noise
-        // (0.32999999999999996, 9.9869 vs 9.9886) that isn't a real price change.
-        .map(r => ({ x: Date.parse(r.date), y: Math.round(r.price * 100) / 100 }))
-        .sort((a, b) => a.x - b.x),
-      borderColor: color,
-      backgroundColor: color,
-      tension: 0,
-      pointRadius: 3,
-    };
-  });
+  // One line per shop and pack size: a bigger pack is not a price change (staples.js).
+  const datasets = packDatasets(points);
   // Keep the y-axis at least ±5% (min €0.05) around the prices, so per-kg
   // rounding noise (€9.9869 vs €9.9886) doesn't get zoomed into a steep line.
   const ys = datasets.flatMap(d => d.data.map(p => p.y));
@@ -504,7 +508,7 @@ function renderHistory(h) {
         },
       },
       plugins: {
-        legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+        legend: { position: "bottom", labels: { usePointStyle: true, font: { size: 11 } } },
         tooltip: {
           callbacks: {
             title: (items) => (items.length ? fmtDate(items[0].parsed.x) : ""),

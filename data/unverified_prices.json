@@ -1,0 +1,296 @@
+[
+ {
+  "date": "2026-07-15",
+  "store": "Lidl",
+  "name": "PAO DE CHIA E QUINOA",
+  "qty": "1.0",
+  "total_price": "1.89"
+ },
+ {
+  "date": "2026-07-15",
+  "store": "Lidl",
+  "name": "EMPANADA FRANGO E COGUMELOS",
+  "qty": "1.0",
+  "total_price": "3.59"
+ },
+ {
+  "date": "2026-07-15",
+  "store": "Lidl",
+  "name": "BEBIDAS BAHAMAS",
+  "qty": "1.0",
+  "total_price": "1.49"
+ },
+ {
+  "date": "2026-07-15",
+  "store": "Lidl",
+  "name": "SteamBrew Cerveja Artesanal",
+  "qty": "1.0",
+  "total_price": "0.79"
+ },
+ {
+  "date": "2026-07-15",
+  "store": "Lidl",
+  "name": "Queijo Fatiado Burguer",
+  "qty": "2.0",
+  "total_price": "2.58"
+ },
+ {
+  "date": "2026-07-15",
+  "store": "Lidl",
+  "name": "MORTADELA FATIADA",
+  "qty": "1.0",
+  "total_price": "0.99"
+ },
+ {
+  "date": "2026-07-15",
+  "store": "Lidl",
+  "name": "SALAME EXTRA FATIADO",
+  "qty": "1.0",
+  "total_price": "1.39"
+ },
+ {
+  "date": "2026-07-15",
+  "store": "Lidl",
+  "name": "MAXI WRAPS",
+  "qty": "1.0",
+  "total_price": "2.99"
+ },
+ {
+  "date": "2026-07-16",
+  "store": "Lidl",
+  "name": "BEBIDAS BAHAMAS",
+  "qty": "1.0",
+  "total_price": "1.49"
+ },
+ {
+  "date": "2026-08-05",
+  "store": "Lidl",
+  "name": "GELADO SANDWICH",
+  "qty": "2.0",
+  "total_price": "6.38"
+ },
+ {
+  "date": "2026-08-05",
+  "store": "Lidl",
+  "name": "PAO DE CHIA E QUINOA",
+  "qty": "1.0",
+  "total_price": "1.89"
+ },
+ {
+  "date": "2026-08-05",
+  "store": "Lidl",
+  "name": "Ralador Pega-0496550",
+  "qty": "1.0",
+  "total_price": "1.99"
+ },
+ {
+  "date": "2026-08-05",
+  "store": "Lidl",
+  "name": "MORTADELA FATIADA",
+  "qty": "1.0",
+  "total_price": "0.99"
+ },
+ {
+  "date": "2026-08-05",
+  "store": "Lidl",
+  "name": "Queijo Fatiado Burguer",
+  "qty": "1.0",
+  "total_price": "1.29"
+ },
+ {
+  "date": "2026-08-05",
+  "store": "Lidl",
+  "name": "BATATAS FRITAS MEL MOSTARDA",
+  "qty": "1.0",
+  "total_price": "1.49"
+ },
+ {
+  "date": "2026-08-19",
+  "store": "Lidl",
+  "name": "MONSTER ULTRA WHITE",
+  "qty": "1.0",
+  "total_price": "1.74"
+ },
+ {
+  "date": "2026-08-19",
+  "store": "Lidl",
+  "name": "MOCHI COCO",
+  "qty": "1.0",
+  "total_price": "2.89"
+ },
+ {
+  "date": "2026-08-29",
+  "store": "Lidl",
+  "name": "PAO DE CHIA E QUINOA",
+  "qty": "1.0",
+  "total_price": "1.89"
+ },
+ {
+  "date": "2026-09-03",
+  "store": "Lidl",
+  "name": "Bourbon Cola 5%",
+  "qty": "2.0",
+  "total_price": "2.98"
+ },
+ {
+  "date": "2026-09-13",
+  "store": "Lidl",
+  "name": "SteamBrew Cerveja Artesanal",
+  "qty": "2.0",
+  "total_price": "1.98"
+ },
+ {
+  "date": "2026-09-13",
+  "store": "Lidl",
+  "name": "Bourbon Cola 5%",
+  "qty": "2.0",
+  "total_price": "2.98"
+ },
+ {
+  "date": "2026-09-16",
+  "store": "Lidl",
+  "name": "IOGURTE GREGO NATURAL",
+  "qty": "1.0",
+  "total_price": "2.25"
+ },
+ {
+  "date": "2026-09-16",
+  "store": "Lidl",
+  "name": "MONSTER ULTRA WHITE",
+  "qty": "1.0",
+  "total_price": "1.39"
+ },
+ {
+  "date": "2026-09-21",
+  "store": "Lidl",
+  "name": "Strongbeer",
+  "qty": "1.0",
+  "total_price": "0.89"
+ },
+ {
+  "date": "2026-09-21",
+  "store": "Lidl",
+  "name": "SteamBrew Cerveja Artesanal",
+  "qty": "1.0",
+  "total_price": "0.99"
+ },
+ {
+  "date": "2026-09-21",
+  "store": "Lidl",
+  "name": "Bourbon Cola 5%",
+  "qty": "2.0",
+  "total_price": "2.98"
+ },
+ {
+  "date": "2026-09-21",
+  "store": "Lidl",
+  "name": "PIZZA FIAMBRE E QUEIJO",
+  "qty": "2.0",
+  "total_price": "2.98"
+ },
+ {
+  "date": "2026-09-29",
+  "store": "Lidl",
+  "name": "CROISSANT CHOCOLATE 80GR",
+  "qty": "1.0",
+  "total_price": "0.85"
+ },
+ {
+  "date": "2026-09-29",
+  "store": "Lidl",
+  "name": "MONSTER ULTRA WHITE",
+  "qty": "1.0",
+  "total_price": "1.74"
+ },
+ {
+  "date": "2026-10-01",
+  "store": "Continente",
+  "name": "Melties de Ananás",
+  "qty": "1.0",
+  "total_price": "3.49"
+ },
+ {
+  "date": "2026-10-03",
+  "store": "Lidl",
+  "name": "Coca Cola Regular",
+  "qty": "1.0",
+  "total_price": "3.99"
+ },
+ {
+  "date": "2026-10-20",
+  "store": "Lidl",
+  "name": "PAO DE CHIA E QUINOA",
+  "qty": "1.0",
+  "total_price": "1.99"
+ },
+ {
+  "date": "2026-11-15",
+  "store": "Lidl",
+  "name": "FOLHADO DE CARNE MISTO",
+  "qty": "2.0",
+  "total_price": "1.98"
+ },
+ {
+  "date": "2026-11-15",
+  "store": "Lidl",
+  "name": "Pyrex Daily Forma Bolo-0522773",
+  "qty": "1.0",
+  "total_price": "6.99"
+ },
+ {
+  "date": "2026-11-15",
+  "store": "Lidl",
+  "name": "SteamBrew Cerveja Artesanal",
+  "qty": "2.0",
+  "total_price": "1.98"
+ },
+ {
+  "date": "2026-11-15",
+  "store": "Lidl",
+  "name": "QUEIJO EMMENTAL",
+  "qty": "1.0",
+  "total_price": "3.39"
+ },
+ {
+  "date": "2026-11-15",
+  "store": "Lidl",
+  "name": "BANANA",
+  "qty": "1.0",
+  "total_price": "1.49"
+ },
+ {
+  "date": "2026-11-15",
+  "store": "Lidl",
+  "name": "RUFFLES PRESUNTO",
+  "qty": "1.0",
+  "total_price": "1.99"
+ },
+ {
+  "date": "2026-11-27",
+  "store": "Lidl",
+  "name": "FOLHADO DE CARNE MISTO",
+  "qty": "1.0",
+  "total_price": "0.99"
+ },
+ {
+  "date": "2026-12-12",
+  "store": "Lidl",
+  "name": "Nestle Kitkat Cereais",
+  "qty": "1.0",
+  "total_price": "2.94"
+ },
+ {
+  "date": "2026-12-12",
+  "store": "Lidl",
+  "name": "DELICIA DE MACA",
+  "qty": "2.0",
+  "total_price": "1.5"
+ },
+ {
+  "date": "2026-12-12",
+  "store": "Lidl",
+  "name": "ACUCAR MASCAVADO",
+  "qty": "1.0",
+  "total_price": "2.29"
+ }
+]

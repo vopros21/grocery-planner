@@ -39,6 +39,7 @@ from prices import csv_number, dec, paid_per_unit
 BASE = Path(__file__).resolve().parent
 ITEMS_CSV = BASE / "data" / "items.csv"
 KEEP_JSON = BASE / "data" / "backfill_keep.json"  # rows whose price must never be changed here
+UNVERIFIED_JSON = BASE / "data" / "unverified_prices.json"  # rows no receipt confirms: staples.py ignores their prices
 PROCESSED = BASE / "processed"
 BACKUPS = Path.home() / "Backups" / "grocer"
 PRICE_FIELDS = ("total_price", "discount", "unit_price")
@@ -171,6 +172,14 @@ def verify(old: list[dict], new: list[dict]) -> list[str]:
     return bad
 
 
+def unverified(rows: list[dict], result: dict, listed: list[dict] | None) -> list[dict]:
+    """Rows whose price no readable receipt confirms. An existing list only ever gets
+    shorter, so a computer that has just some of the receipts cannot fill it up."""
+    lines = sorted({*result["no_receipt"], *(c["line"] for k in ("edited", "ambiguous") for c in result[k])})
+    now = [{k: rows[n - 2][k] for k in ("date", "store", "name", "qty", "total_price")} for n in lines]
+    return now if listed is None else [u for u in listed if u in now]
+
+
 # ── Files ────────────────────────────────────────────────────────────
 
 def to_csv(fields: list[str], rows: list[dict]) -> str:
@@ -255,18 +264,22 @@ def main() -> int:
     if args.details:
         args.details.write_text(json.dumps({**result, "found": {k: v for k, v in found.items() if k != "receipts"}},
                                            indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+    listed = json.loads(UNVERIFIED_JSON.read_text(encoding="utf-8")) if UNVERIFIED_JSON.exists() else None
+    still = unverified(rows, result, listed)
+    print(f"Unverified prices: {len(still)}" + ("" if listed is None else f" (listed: {len(listed)})"))
     if bad:
         print("CHECKS FAILED, nothing written:\n  " + "\n  ".join(bad))
         return 1
     print("Checks passed: same rows, Lidl prices down by exactly the added discount, Continente paid prices unchanged.")
     if not args.apply:
         print("Dry run. Nothing written; --apply to write.")
-    elif result["changes"]:
+    elif result["changes"] or still != listed:
         backup = BACKUPS / f"{datetime.now():%Y%m%d-%H%M%S}"
         shutil.copytree(ITEMS_CSV.parent, backup)
         tmp = ITEMS_CSV.with_suffix(".tmp")
         tmp.write_text(to_csv(fields, new), encoding="utf-8")
         os.replace(tmp, ITEMS_CSV)
+        UNVERIFIED_JSON.write_text(json.dumps(still, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"Written. The data folder as it was: {backup}")
     else:
         print("Nothing to change.")

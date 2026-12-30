@@ -92,6 +92,21 @@ df.groupby("category")["total_price"].sum().sort_values(ascending=False)
 df[df["name"].str.contains("FRANGO")][["date","name","total_price"]]
 ```
 
+## Staples
+
+The planner starts with the long-life items (the existing stockable flag) you buy on most days: last price paid, a price
+low enough to buy extra, which ones get more expensive, and the existing quantity to buy. Shops and pack sizes are never
+mixed. Rises are measured on the price before discount, good prices on the price paid.
+
+- **Thresholds:** `data/staples_config.json`, for both pages.
+- **Calculation:** `staples.py`, ported in `staples.js` for the public page: change both. `staples.js` also draws the section and
+  the history chart on both pages.
+- **Pack size unknown:** no signals. Enter the weight or litres of a pack once in the review; earlier purchases at the same
+  price then get that size too.
+- **`data/unverified_prices.json`:** purchases that no readable receipt confirms; left out of the signals.
+  `backfill_prices.py --apply` shortens the list when it can read more receipts.
+- Tests: `venv/bin/python -m unittest test_staples`.
+
 ## Cheapest per kg
 
 `/cheapest` lists the 20 products you buy most often with pack size, the latest price per kg (or litre) in each shop and
