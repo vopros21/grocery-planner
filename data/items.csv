@@ -1792,3 +1792,8 @@ date,store,category,name,qty,weight_kg,unit_price,total_price,discount,iva_band,
 2026-12-31,Lidl,Padaria,PAO DE CHIA E QUINOA,1.0,0.3,1.59,1.59,0.4,B,history
 2026-12-31,Lidl,Soft Drinks,Coca Cola Zero,1.0,1,1.39,1.39,0.0,A,typed
 2026-12-31,Lidl,Soft Drinks,MONCHIQUE AGUA ALCALINA,1.0,5,1.65,1.65,0.0,C,history
+2026-12-15,Continente,Dermocosmetica,ESFOLIANTE CORPO CRUSHED CABERN,1.0,,20.9,20.9,0.0,C,
+2026-12-15,Continente,Dermocosmetica,BALSAMO DE CORPO CERAMIDAS REPA,1.0,,21.0,21.0,0.0,C,
+2026-12-15,Continente,Beleza,CONJUNTO DE BAN,1.0,,9.52,9.52,5.13,C,
+2026-12-15,Continente,Beleza,CONJUNTO LABIOS WINTER GLAMOUR,1.0,,5.99,5.99,2.0,C,
+2026-12-15,Continente,Servicos,SACO PEQUENO WELLS 2023,1.0,,0.1,0.1,0.0,C,
